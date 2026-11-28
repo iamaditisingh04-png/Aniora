@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.tmp/
+server/data/aniora.db*
+server/data/admin.json
+server/data/admin-initial-password.txt
+server/data/content.json
+server/data/audit.jsonl
+server/data/playback.jsonl
+server/data/media/
+server/storage/
+.env.local
+.DS_Store
