@@ -18,7 +18,7 @@ export interface AccountUser {
   id: string
   email: string
   name: string
-  role: 'user' | 'admin'
+  role: 'user' | 'admin' | 'owner'
   avatar: number
   bio: string
   provider: string
@@ -37,7 +37,7 @@ interface AuthContextValue {
   loading: boolean
   syncing: boolean
   lastSyncedAt: number | null
-  signIn: (email: string, password: string) => Promise<void>
+  signIn: (email: string, password: string) => Promise<AccountUser>
   signUp: (email: string, password: string, name: string) => Promise<void>
   signOut: () => Promise<void>
   requestReset: (email: string) => Promise<{ message: string; developmentToken?: string }>
@@ -212,12 +212,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signIn = useCallback(
     async (email: string, password: string) => {
       setError('')
-      await json<{ user: AccountUser }>('/api/auth/login', {
+      const payload = await json<{ user: AccountUser }>('/api/auth/login', {
         method: 'POST',
         body: JSON.stringify({ email, password }),
       })
-      const payload = await json<BootstrapPayload>('/api/me/bootstrap')
-      await hydrate(payload)
+      const bootstrap = await json<BootstrapPayload>('/api/me/bootstrap')
+      await hydrate(bootstrap)
+      return payload.user
     },
     [hydrate],
   )

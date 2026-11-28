@@ -9,6 +9,7 @@ import { AdminButton } from './ui'
 
 interface AdminSessionValue {
   email: string
+  role: 'owner' | 'admin'
   logout: () => Promise<void>
 }
 
@@ -20,11 +21,12 @@ export function useAdminSession(): AdminSessionValue {
   return value
 }
 
-const NAV = [
+const NAV: { to: string; label: string; end?: boolean; ownerOnly?: boolean }[] = [
   { to: '/admin', label: 'Overview', end: true },
   { to: '/admin/anime', label: 'Catalogue' },
-  { to: '/admin/media', label: 'Media' },
-  { to: '/admin/hero', label: 'Hero' },
+  { to: '/admin/media-control', label: 'Media control', ownerOnly: true },
+  { to: '/admin/media', label: 'Catalogue media' },
+  { to: '/admin/hero', label: 'Hero scenes', ownerOnly: true },
   { to: '/admin/community', label: 'Community' },
   { to: '/admin/audit', label: 'Audit log' },
 ]
@@ -33,6 +35,7 @@ export function AdminLayout() {
   usePrivatePage()
   const [state, setState] = useState<'loading' | 'anonymous' | 'ready'>('loading')
   const [email, setEmail] = useState('')
+  const [role, setRole] = useState<'owner' | 'admin'>('admin')
   const [error, setError] = useState('')
   const location = useLocation()
 
@@ -44,6 +47,7 @@ export function AdminLayout() {
         if (cancelled) return
         if (session.authenticated) {
           setEmail(session.email || '')
+          setRole(session.role === 'owner' ? 'owner' : 'admin')
           setState('ready')
         } else {
           setState('anonymous')
@@ -64,7 +68,8 @@ export function AdminLayout() {
     setState('anonymous')
   }, [])
 
-  const value = useMemo<AdminSessionValue>(() => ({ email, logout }), [email, logout])
+  const value = useMemo<AdminSessionValue>(() => ({ email, role, logout }), [email, role, logout])
+  const visibleNav = NAV.filter((item) => !item.ownerOnly || role === 'owner')
 
   if (state === 'loading') {
     return (
@@ -91,7 +96,7 @@ export function AdminLayout() {
             </div>
 
             <nav className="hidden flex-1 flex-col gap-1 lg:flex">
-              {NAV.map((item) => (
+              {visibleNav.map((item) => (
                 <NavLink
                   key={item.to}
                   to={item.to}
@@ -127,7 +132,7 @@ export function AdminLayout() {
                 }}
                 className="rounded-sm border border-white/12 bg-ink px-2 py-2 text-[10px] text-bone/70"
               >
-                {NAV.map((item) => (
+                {visibleNav.map((item) => (
                   <option key={item.to} value={item.to}>
                     {item.label}
                   </option>
@@ -137,7 +142,9 @@ export function AdminLayout() {
 
             <div className="hidden border-t border-white/[0.07] pt-4 lg:block">
               <p className="truncate text-[10px] text-bone/55">{email}</p>
-              <p className="mt-0.5 text-[8px] uppercase tracking-[0.2em] text-lav/50">Administrator</p>
+              <p className="mt-0.5 text-[8px] uppercase tracking-[0.2em] text-lav/50">
+                {role === 'owner' ? 'Owner' : 'Administrator'}
+              </p>
               <div className="mt-3 flex flex-col gap-2">
                 <a
                   href="/"

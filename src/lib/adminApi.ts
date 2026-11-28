@@ -11,6 +11,8 @@ import type {
   PlaybackSource,
   PublicWatchAnime,
   StorageInfo,
+  OwnerMedia,
+  OwnerMediaResponse,
 } from './adminTypes'
 
 export class ApiError extends Error {
@@ -63,7 +65,7 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
 /* -------------------------------------------------------------------------- */
 
 export const adminApi = {
-  session: () => request<{ authenticated: boolean; email?: string }>('/api/admin/session'),
+  session: () => request<{ authenticated: boolean; email?: string; role?: 'owner' | 'admin' }>('/api/admin/session'),
 
   login: (email: string, password: string) =>
     request<{ authenticated: boolean; email: string }>('/api/admin/login', {
@@ -152,6 +154,20 @@ export const adminApi = {
     request<null>(`/api/admin/episodes/${episodeId}/subtitles/${trackId}`, {
       method: 'DELETE',
     }),
+
+  ownerMedia: (params: { q?: string; category?: string; status?: string; sort?: string; collection?: string } = {}) => {
+    const query = new URLSearchParams()
+    Object.entries(params).forEach(([key, value]) => {
+      if (value) query.set(key, value)
+    })
+    return request<OwnerMediaResponse>(`/api/admin/owner-media${query.toString() ? `?${query}` : ''}`)
+  },
+
+  updateOwnerMedia: (id: string, body: Record<string, unknown>) =>
+    request<{ media: OwnerMedia }>(`/api/admin/owner-media/${id}`, { method: 'PATCH', body }),
+
+  deleteOwnerMedia: (id: string) =>
+    request<{ deleted: boolean }>(`/api/admin/owner-media/${id}`, { method: 'DELETE' }),
 }
 
 /* -------------------------------------------------------------------------- */
@@ -184,14 +200,21 @@ export interface UploadMeta {
   episodeId?: string
   language?: string
   label?: string
+  media?: Record<string, unknown>
+  replaceMediaId?: string
 }
 
-export function uploadAsset(
+export interface UploadResult {
+  asset: AdminAsset
+  media?: OwnerMedia
+}
+
+function uploadRequest(
   file: File,
   meta: UploadMeta,
   onProgress: (percent: number) => void,
   signal?: AbortSignal,
-): Promise<AdminAsset> {
+): Promise<UploadResult> {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest()
     xhr.open('POST', '/api/admin/media/upload')
@@ -205,12 +228,21 @@ export function uploadAsset(
     if (meta.episodeId) xhr.setRequestHeader('x-episode-id', meta.episodeId)
     if (meta.language) xhr.setRequestHeader('x-language', meta.language)
     if (meta.label) xhr.setRequestHeader('x-label', meta.label)
+    if (meta.media) {
+      const encoded = encodeURIComponent(JSON.stringify(meta.media))
+      if (encoded.length > 7800) {
+        reject(new ApiError('The media metadata is too large for one upload.', 413))
+        return
+      }
+      xhr.setRequestHeader('x-media-meta', encoded)
+    }
+    if (meta.replaceMediaId) xhr.setRequestHeader('x-replace-media-id', meta.replaceMediaId)
 
     xhr.upload.onprogress = (event) => {
       if (event.lengthComputable) onProgress(Math.round((event.loaded / event.total) * 100))
     }
     xhr.onload = () => {
-      let payload: { asset?: AdminAsset; error?: string; missing?: string[] } = {}
+      let payload: { asset?: AdminAsset; media?: OwnerMedia; error?: string; missing?: string[] } = {}
       try {
         payload = JSON.parse(xhr.responseText)
       } catch {
@@ -218,7 +250,7 @@ export function uploadAsset(
       }
       if (xhr.status >= 200 && xhr.status < 300 && payload.asset) {
         onProgress(100)
-        resolve(payload.asset)
+        resolve({ asset: payload.asset, media: payload.media })
       } else {
         reject(new ApiError(payload.error || `Upload failed (${xhr.status})`, xhr.status, payload.missing))
       }
@@ -229,4 +261,23 @@ export function uploadAsset(
     signal?.addEventListener('abort', () => xhr.abort())
     xhr.send(file)
   })
+}
+
+export async function uploadAsset(
+  file: File,
+  meta: UploadMeta,
+  onProgress: (percent: number) => void,
+  signal?: AbortSignal,
+): Promise<AdminAsset> {
+  const result = await uploadRequest(file, meta, onProgress, signal)
+  return result.asset
+}
+
+export function uploadOfficialMedia(
+  file: File,
+  meta: UploadMeta,
+  onProgress: (percent: number) => void,
+  signal?: AbortSignal,
+): Promise<UploadResult> {
+  return uploadRequest(file, meta, onProgress, signal)
 }

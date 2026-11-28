@@ -107,6 +107,7 @@ export interface AdminAsset {
   episodeId: string | null
   language: string | null
   label: string | null
+  collection?: string | null
   url: string | null
   createdAt: string
   processing: {
@@ -123,6 +124,7 @@ export interface AdminAsset {
 
 export interface AdminHeroMedia {
   id: string
+  mediaId?: string | null
   kind: AssetKind
   type: 'image' | 'video'
   filename: string
@@ -138,6 +140,71 @@ export interface AdminHeroMedia {
   isDefault: boolean
   createdAt: string
   processing: AdminAsset['processing']
+}
+
+export type OwnerMediaCategory = 'homepage' | 'trailer' | 'episode' | 'other'
+export type OwnerMediaStatus = 'draft' | 'published' | 'archived'
+
+export interface OwnerMedia {
+  id: string
+  assetId: string
+  category: OwnerMediaCategory
+  title: string
+  description: string
+  animeId: string | null
+  animeSourceId: string | null
+  animeTitle: string | null
+  seasonNumber: number | null
+  episodeNumber: number | null
+  language: string
+  collection: string
+  thumbnailAssetId: string | null
+  subtitleAssetIds: string[]
+  status: OwnerMediaStatus
+  licenseOwner: string
+  licenseType: string
+  distributionPermission: string
+  licenseExpiry: string | null
+  sourceAttribution: string
+  usageRestrictions: string
+  homepageSlot: '' | 'default' | 'seasonal' | 'event' | 'featured'
+  homepageFeatured: boolean
+  createdBy: string
+  createdAt: string
+  updatedAt: string
+  filename: string | null
+  kind: AssetKind | null
+  mime: string | null
+  bytes: number
+  provider: string | null
+  previewUrl: string | null
+  thumbnailUrl: string | null
+  processing: AdminAsset['processing']
+  assetExists: boolean
+}
+
+export interface OwnerMediaStats {
+  total: number
+  videos: number
+  backgrounds: number
+  trailers: number
+  episodes: number
+  licensedEpisodes: number
+  published: number
+  draft: number
+  archived: number
+  processing: number
+  failed: number
+  storageBytes: number
+  storageByProvider: Record<string, number>
+}
+
+export interface OwnerMediaResponse {
+  items: OwnerMedia[]
+  stats: OwnerMediaStats
+  storage: StorageInfo
+  limits: StorageInfo['rules']
+  owner: string
 }
 
 export interface AdminOverview {
@@ -176,6 +243,8 @@ export interface AuditEvent {
 export interface StorageProvider {
   name: string
   configured: boolean
+  available?: boolean
+  credentialsPresent?: boolean
   missing: string[]
   note: string
 }
@@ -189,6 +258,7 @@ export interface ProcessingStatus {
 
 export interface StorageInfo {
   active: string
+  requested?: string
   providers: StorageProvider[]
   processing: ProcessingStatus
   rules: { kind: AssetKind; category: string; maxBytes: number; extensions: string[] }[]
