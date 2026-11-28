@@ -538,17 +538,31 @@ export function updateUserProfile(id, patch) {
 }
 
 /** Optional: an operator can be promoted into the user table via env. */
+
 export function ensureEnvAdmin() {
   const email = process.env.ANIORA_ADMIN_EMAIL
   const password = process.env.ANIORA_ADMIN_PASSWORD
-  if (!email || !password) return
+  const resetPassword = process.env.ANIORA_ADMIN_RESET_PASSWORD
+
+  if (!email) return
+
   const existing = findUserByEmail(email)
+
   if (existing) {
     if (existing.role !== 'admin') {
       db.prepare('UPDATE users SET role = ? WHERE id = ?').run('admin', existing.id)
     }
+
+    if (resetPassword) {
+      setUserPassword(existing.id, resetPassword)
+      console.log('[aniora] Admin password reset from deployment environment.')
+    }
+
     return
   }
+
+  if (!password) return
+
   createUser({ email, password, name: 'ANIORA Operator', role: 'admin' })
 }
 
