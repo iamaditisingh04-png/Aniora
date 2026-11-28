@@ -426,7 +426,7 @@ export async function handleCommunity(req, res, ctx) {
             .all()
             .map((row) => requestRow(row, viewerId)),
         }),
-        200,
+        true
       )
     }
 
