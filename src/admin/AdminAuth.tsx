@@ -90,7 +90,7 @@ export function AdminLayout() {
           <aside className="sticky top-0 z-30 flex shrink-0 items-center justify-between gap-4 border-b border-white/[0.07] bg-[#08070c]/95 px-4 py-3 backdrop-blur-xl lg:h-screen lg:w-[228px] lg:flex-col lg:items-stretch lg:border-b-0 lg:border-r lg:px-5 lg:py-6">
             <div className="lg:mb-8">
               <Logo />
-              <p className="mt-2 hidden text-[8px] uppercase tracking-[0.3em] text-lav/50 lg:block">
+              <p className="mt-2 hidden text-[8px] uppercase tracking-[0.3em] text-lav lg:block">
                 Admin Studio
               </p>
             </div>
@@ -104,7 +104,7 @@ export function AdminLayout() {
                   className={({ isActive }) =>
                     cn(
                       'relative rounded-sm px-3 py-2.5 text-[10px] uppercase tracking-[0.18em] transition',
-                      isActive ? 'bg-white/[0.06] text-bone' : 'text-bone/40 hover:bg-white/[0.03] hover:text-bone/75',
+                      isActive ? 'bg-white/[0.06] text-bone' : 'text-tertiary hover:bg-white/[0.03] hover:text-secondary',
                     )
                   }
                 >
@@ -130,7 +130,7 @@ export function AdminLayout() {
                 onChange={(event) => {
                   window.location.href = event.target.value
                 }}
-                className="rounded-sm border border-white/12 bg-ink px-2 py-2 text-[10px] text-bone/70"
+                className="rounded-sm border border-white/12 bg-ink px-2 py-2 text-[10px] text-secondary"
               >
                 {visibleNav.map((item) => (
                   <option key={item.to} value={item.to}>
@@ -141,14 +141,14 @@ export function AdminLayout() {
             </div>
 
             <div className="hidden border-t border-white/[0.07] pt-4 lg:block">
-              <p className="truncate text-[10px] text-bone/55">{email}</p>
-              <p className="mt-0.5 text-[8px] uppercase tracking-[0.2em] text-lav/50">
+              <p className="truncate text-[10px] text-tertiary">{email}</p>
+              <p className="mt-0.5 text-[8px] uppercase tracking-[0.2em] text-lav">
                 {role === 'owner' ? 'Owner' : 'Administrator'}
               </p>
               <div className="mt-3 flex flex-col gap-2">
                 <a
                   href="/"
-                  className="text-[9px] uppercase tracking-[0.16em] text-bone/35 transition hover:text-bone"
+                  className="text-[9px] uppercase tracking-[0.16em] text-label transition hover:text-bone"
                 >
                   ← Public site
                 </a>
@@ -161,15 +161,15 @@ export function AdminLayout() {
 
           <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-9">
             <div className="mb-5 flex items-center justify-between lg:hidden">
-              <p className="text-[9px] uppercase tracking-[0.24em] text-lav/60">Admin Studio</p>
+              <p className="text-[9px] uppercase tracking-[0.24em] text-lav">Admin Studio</p>
               <div className="flex items-center gap-3">
-                <a href="/" className="text-[9px] uppercase tracking-[0.16em] text-bone/40">
+                <a href="/" className="text-[9px] uppercase tracking-[0.16em] text-tertiary">
                   Site
                 </a>
                 <button
                   type="button"
                   onClick={() => void logout()}
-                  className="text-[9px] uppercase tracking-[0.16em] text-bone/40"
+                  className="text-[9px] uppercase tracking-[0.16em] text-tertiary"
                 >
                   Sign out
                 </button>

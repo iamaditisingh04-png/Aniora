@@ -90,8 +90,8 @@ export function EditorsPick({ anime, loading }: { anime: Anime | null; loading: 
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/90 via-transparent to-transparent" />
             <div className="absolute inset-x-5 bottom-5 flex items-center justify-between">
               <div>
-                <p className="text-[8.5px] uppercase tracking-[0.28em] text-bone/45">Editor's pick</p>
-                <p className="mt-1 font-serif text-lg italic text-bone/90">{anime.title.romaji}</p>
+                <p className="text-[8.5px] uppercase tracking-[0.28em] text-tertiary">Editor's pick</p>
+                <p className="mt-1 font-serif text-lg italic text-bone">{anime.title.romaji}</p>
               </div>
               <button
                 type="button"
@@ -112,7 +112,7 @@ export function EditorsPick({ anime, loading }: { anime: Anime | null; loading: 
         {/* editorial */}
         <div>
           <div className="mb-5 flex items-center gap-4">
-            <span className="font-mono text-[10px] tracking-[0.3em] text-lav-dim/70">03</span>
+            <span className="font-mono text-[10px] tracking-[0.3em] text-lav-dim">03</span>
             <span className="eyebrow">Editor's pick · the long haul</span>
           </div>
 
@@ -125,14 +125,14 @@ export function EditorsPick({ anime, loading }: { anime: Anime | null; loading: 
           </h2>
 
           <div className="mt-6 flex items-start gap-4 border-l border-lav/25 pl-5">
-            <Quote size={20} className="mt-1 shrink-0 text-lav/35" />
-            <p className="max-w-lg font-serif text-lg italic leading-snug text-bone/75">
+            <Quote size={20} className="mt-1 shrink-0 text-lav" />
+            <p className="max-w-lg font-serif text-lg italic leading-snug text-secondary">
               A boy who refuses to become a footnote. Five hundred episodes of proof that the
               loudest promise in the room can be kept.
             </p>
           </div>
 
-          <p className="mt-6 max-w-xl text-[13px] leading-relaxed text-bone/50">
+          <p className="mt-6 max-w-xl text-[13px] leading-relaxed text-tertiary">
             {expanded ? synopsis : short}
           </p>
           {synopsis.length > 320 && (
@@ -153,8 +153,8 @@ export function EditorsPick({ anime, loading }: { anime: Anime | null; loading: 
               { label: 'Format', value: formatLabel(anime.format) ?? 'TV' },
             ].map((stat) => (
               <div key={stat.label}>
-                <dt className="text-[8.5px] uppercase tracking-[0.24em] text-bone/30">{stat.label}</dt>
-                <dd className="mt-1.5 flex items-center gap-1.5 font-display text-[15px] font-semibold text-bone/85">
+                <dt className="text-[8.5px] uppercase tracking-[0.24em] text-label">{stat.label}</dt>
+                <dd className="mt-1.5 flex items-center gap-1.5 font-display text-[15px] font-semibold text-bone">
                   {stat.icon}
                   <span className="truncate">{stat.value}</span>
                 </dd>
@@ -176,7 +176,7 @@ export function EditorsPick({ anime, loading }: { anime: Anime | null; loading: 
               onClick={() => {
                 if (!isSaved(anime.id)) add(seed, 'watching')
               }}
-              className="text-[10px] uppercase tracking-[0.2em] text-bone/40 transition hover:text-bone"
+              className="text-[10px] uppercase tracking-[0.2em] text-tertiary transition hover:text-bone"
             >
               {isSaved(anime.id) ? 'In your library' : 'Start watching'}
             </button>

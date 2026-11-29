@@ -132,7 +132,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
           <div className="shell flex h-[84px] items-center justify-end">
             <button
               onClick={onClose}
-              className="flex h-10 items-center gap-2 rounded-full border border-white/12 px-4 text-[10px] uppercase tracking-[0.2em] text-bone/60 transition hover:border-lav/40 hover:text-bone"
+              className="flex h-10 items-center gap-2 rounded-full border border-white/12 px-4 text-[10px] uppercase tracking-[0.2em] text-secondary transition hover:border-lav/40 hover:text-bone"
             >
               Close <Close size={14} />
             </button>
@@ -148,8 +148,8 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
               <p className="eyebrow mb-4 flex items-center gap-2">
                 <Sparkle size={12} /> Live search · AniList
               </p>
-              <div className="flex items-center gap-4 border-b border-white/15 pb-4">
-                <Search size={24} className="shrink-0 text-lav/60" />
+              <div className="flex items-center gap-4 rounded-2xl border border-white/30 bg-[#0d0a13] px-5 py-4 shadow-[0_18px_60px_rgba(0,0,0,0.55)] transition hover:border-lav/45 focus-within:border-lav/75 focus-within:ring-2 focus-within:ring-lav/20">
+                <Search size={24} className="shrink-0 text-lav" />
                 <input
                   ref={inputRef}
                   value={query}
@@ -157,7 +157,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
                   onKeyDown={onKeyDown}
                   placeholder="Search a title, a world, a feeling…"
                   aria-label="Search anime"
-                  className="w-full bg-transparent font-serif text-[clamp(1.4rem,3.4vw,2.4rem)] italic text-bone placeholder:text-bone/25 focus:outline-none"
+                  className="w-full bg-transparent font-serif text-[clamp(1.4rem,3.4vw,2.4rem)] italic text-bone placeholder:text-tertiary focus:outline-none"
                 />
                 {loading && (
                   <span className="h-4 w-4 shrink-0 animate-spin rounded-full border border-lav/30 border-t-lav" />
@@ -175,7 +175,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
                             <button
                               key={term}
                               onClick={() => setQuery(term)}
-                              className="rounded-full border border-white/10 px-3.5 py-1.5 text-xs text-bone/65 transition hover:border-lav/40 hover:text-bone"
+                              className="rounded-full border border-white/20 bg-white/[0.045] px-3.5 py-1.5 text-xs text-bone transition hover:border-lav/60 hover:bg-lav/[0.10] hover:text-white"
                             >
                               {term}
                             </button>
@@ -190,7 +190,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
                           <button
                             key={term}
                             onClick={() => setQuery(term)}
-                            className="rounded-full border border-white/10 px-3.5 py-1.5 text-xs text-bone/65 transition hover:border-lav/40 hover:text-bone"
+                            className="rounded-full border border-white/20 bg-white/[0.045] px-3.5 py-1.5 text-xs text-bone transition hover:border-lav/60 hover:bg-lav/[0.10] hover:text-white"
                           >
                             {term}
                           </button>
@@ -201,7 +201,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
                 )}
 
                 {query.trim().length >= 2 && !loading && results.length === 0 && (
-                  <p className="py-10 text-center text-sm text-bone/40">
+                  <p className="py-10 text-center text-sm text-tertiary">
                     Nothing reached the archive. Try a different spelling.
                   </p>
                 )}
@@ -222,16 +222,16 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
                           className="h-14 w-10 shrink-0 rounded-[2px]"
                         />
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-sm font-medium text-bone/90">
+                          <span className="block truncate text-sm font-medium text-bone">
                             {anime.title.english || anime.title.romaji}
                           </span>
-                          <span className="mt-0.5 block text-[10px] uppercase tracking-[0.18em] text-bone/35">
+                          <span className="mt-0.5 block text-[10px] uppercase tracking-[0.18em] text-label">
                             {[anime.seasonYear, formatLabel(anime.format), anime.averageScore ? `${(anime.averageScore / 10).toFixed(1)} ★` : null]
                               .filter(Boolean)
                               .join(' · ')}
                           </span>
                         </span>
-                        <ArrowRight size={15} className="shrink-0 text-bone/25" />
+                        <ArrowRight size={15} className="shrink-0 text-label" />
                       </button>
                     </li>
                   ))}

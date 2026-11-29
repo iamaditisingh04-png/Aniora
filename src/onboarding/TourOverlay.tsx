@@ -273,13 +273,13 @@ export function TourOverlay({ index, replay, onIndexChange, onFinish, onSkip }: 
         className="pointer-events-auto fixed z-[97] max-h-[72vh] overflow-y-auto rounded-[8px] border border-lav/25 bg-[#0c0912]/95 p-5 shadow-[0_40px_120px_-40px_rgba(0,0,0,0.95),0_0_40px_rgba(107,74,143,0.18)] outline-none backdrop-blur-2xl focus-visible:border-lav/60 sm:p-6"
       >
         <div className="flex items-start justify-between gap-4">
-          <p className="text-[8.5px] uppercase tracking-[0.26em] text-lav/75">
+          <p className="text-[8.5px] uppercase tracking-[0.26em] text-lav">
             {step.eyebrow} · {String(index + 1).padStart(2, '0')} of {String(TOUR_STEPS.length).padStart(2, '0')}
           </p>
           <button
             type="button"
             onClick={onSkip}
-            className="-mr-1 -mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-bone/35 transition hover:bg-white/5 hover:text-bone"
+            className="-mr-1 -mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-label transition hover:bg-white/5 hover:text-bone"
             aria-label="Skip tour"
           >
             <Close size={13} />
@@ -292,7 +292,7 @@ export function TourOverlay({ index, replay, onIndexChange, onFinish, onSkip }: 
         >
           {step.title}
         </h2>
-        <p id="aniora-tour-body" className="mt-2.5 text-[12px] leading-relaxed text-bone/55">
+        <p id="aniora-tour-body" className="mt-2.5 text-[12px] leading-relaxed text-tertiary">
           {step.body}
         </p>
 
@@ -315,7 +315,7 @@ export function TourOverlay({ index, replay, onIndexChange, onFinish, onSkip }: 
               <button
                 type="button"
                 onClick={goBack}
-                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/12 px-4 text-[9px] uppercase tracking-[0.16em] text-bone/60 transition hover:border-lav/40 hover:text-bone"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/12 px-4 text-[9px] uppercase tracking-[0.16em] text-secondary transition hover:border-lav/40 hover:text-bone"
               >
                 <ArrowLeft size={12} /> Back
               </button>
@@ -323,7 +323,7 @@ export function TourOverlay({ index, replay, onIndexChange, onFinish, onSkip }: 
             <button
               type="button"
               onClick={onSkip}
-              className="text-[8.5px] uppercase tracking-[0.16em] text-bone/30 transition hover:text-bone/70"
+              className="text-[8.5px] uppercase tracking-[0.16em] text-label transition hover:text-secondary"
             >
               Skip tour
             </button>
@@ -339,7 +339,7 @@ export function TourOverlay({ index, replay, onIndexChange, onFinish, onSkip }: 
           </button>
         </div>
 
-        <p className="mt-3 text-[7.5px] uppercase tracking-[0.18em] text-bone/20">
+        <p className="mt-3 text-[7.5px] uppercase tracking-[0.18em] text-label">
           {replay ? 'Replay · ' : ''}Esc to exit · arrow keys to move
         </p>
       </motion.div>

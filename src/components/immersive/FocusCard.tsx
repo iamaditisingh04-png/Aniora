@@ -115,7 +115,7 @@ export function FocusCard({
 
           <div className="absolute inset-x-0 bottom-0 p-3">
             {score != null && (
-              <span className="mb-1.5 inline-flex items-center gap-1 rounded-full border border-white/12 bg-ink/55 px-2 py-0.5 text-[9px] text-bone/85 backdrop-blur">
+              <span className="mb-1.5 inline-flex items-center gap-1 rounded-full border border-white/12 bg-ink/55 px-2 py-0.5 text-[9px] text-bone backdrop-blur">
                 <Star size={8} className="text-ember" /> {(score / 10).toFixed(1)}
               </span>
             )}
@@ -123,11 +123,11 @@ export function FocusCard({
               {title}
             </p>
             <div className="mt-1 max-h-0 overflow-hidden opacity-0 transition-all duration-500 group-hover:max-h-16 group-hover:opacity-100 group-focus-visible:max-h-16 group-focus-visible:opacity-100">
-              <p className="text-[8.5px] uppercase tracking-[0.16em] text-bone/45">
+              <p className="text-[8.5px] uppercase tracking-[0.16em] text-tertiary">
                 {meta || 'Anime'}
               </p>
               {genres.length > 0 && (
-                <p className="mt-1 line-clamp-1 text-[8.5px] uppercase tracking-[0.14em] text-lav/65">
+                <p className="mt-1 line-clamp-1 text-[8.5px] uppercase tracking-[0.14em] text-lav">
                   {genres.slice(0, 2).join(' · ')}
                 </p>
               )}

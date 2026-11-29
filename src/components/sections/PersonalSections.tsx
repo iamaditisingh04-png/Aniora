@@ -54,11 +54,11 @@ export function ContinueWatchingSection({
                           <ProgressBar current={entry.progress} total={entry.episodes} />
                           <div className="flex items-end justify-between gap-3">
                             <div className="min-w-0">
-                              <p className="text-[10px] uppercase tracking-[0.16em] text-bone/50">
+                              <p className="text-[10px] uppercase tracking-[0.16em] text-tertiary">
                                 Episode {entry.progress}
                                 {entry.episodes ? ` / ${entry.episodes}` : ''}
                               </p>
-                              <p className="mt-1 truncate text-[8px] uppercase tracking-[0.18em] text-bone/25">
+                              <p className="mt-1 truncate text-[8px] uppercase tracking-[0.18em] text-label">
                                 {entry.progress > 0
                                   ? `Last watched ${timeAgo(entry.lastEpisodeAt ?? entry.updatedAt)}`
                                   : 'Ready for the first episode'}
@@ -76,7 +76,7 @@ export function ContinueWatchingSection({
                               type="button"
                               onClick={() => stepProgress(seed, 1)}
                               aria-label={`Add one episode to ${entry.title}`}
-                              className="flex h-6 items-center gap-1 rounded-full border border-white/10 px-2.5 text-[8.5px] uppercase tracking-[0.14em] text-bone/45 transition hover:border-lav/35 hover:text-lav"
+                              className="flex h-6 items-center gap-1 rounded-full border border-white/10 px-2.5 text-[8.5px] uppercase tracking-[0.14em] text-tertiary transition hover:border-lav/35 hover:text-lav"
                             >
                               <Plus size={9} /> Log ep{' '}
                               {Math.min(entry.progress + 1, entry.episodes ?? entry.progress + 1)}
@@ -85,7 +85,7 @@ export function ContinueWatchingSection({
                               type="button"
                               onClick={() => remove(entry.id)}
                               aria-label={`Remove ${entry.title} from library`}
-                              className="text-[8.5px] uppercase tracking-[0.16em] text-bone/20 transition hover:text-bone/60"
+                              className="text-[8.5px] uppercase tracking-[0.16em] text-label transition hover:text-secondary"
                             >
                               Remove
                             </button>
@@ -102,13 +102,13 @@ export function ContinueWatchingSection({
               <div className="relative overflow-hidden rounded-sm border border-white/[0.08] bg-charcoal/40 p-6 md:p-9">
                 <div className="grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:items-center">
                   <div>
-                    <span className="flex h-11 w-11 items-center justify-center rounded-full border border-lav/25 text-lav/80">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-full border border-lav/25 text-lav">
                       <Layers size={17} />
                     </span>
                     <h3 className="mt-5 font-display text-xl font-semibold tracking-[-0.01em] text-bone">
                       Your thread is still blank.
                     </h3>
-                    <p className="mt-2 max-w-sm text-xs leading-relaxed text-bone/40">
+                    <p className="mt-2 max-w-sm text-xs leading-relaxed text-tertiary">
                       Add anything to the watchlist and start an episode count — ANIORA keeps the
                       bookmark, the progress and the statistics.
                     </p>
@@ -121,7 +121,7 @@ export function ContinueWatchingSection({
                   </div>
                   <div className="grid grid-cols-3 gap-3">
                     {suggestions.slice(0, 3).map((anime) => (
-                      <AnimeCard key={anime.id} anime={anime} showSave={false} />
+                      <AnimeCard key={anime.id} anime={anime} />
                     ))}
                   </div>
                 </div>

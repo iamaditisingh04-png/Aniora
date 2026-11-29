@@ -84,12 +84,12 @@ export default function WatchTogether() {
             <br />
             <span className="font-serif font-normal normal-case italic text-lav">Same room.</span>
           </h1>
-          <p className="mt-4 max-w-xl text-[12px] leading-relaxed text-bone/40">
+          <p className="mt-4 max-w-xl text-[12px] leading-relaxed text-tertiary">
             A private room with a host, a participant list, synchronized play, pause, seek and
             episode changes, plus chat and stickers. Rooms are limited to titles ANIORA is licensed
             to stream or a clearly labelled demo.
           </p>
-          <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-ember/25 bg-ember/[0.04] px-3 py-1.5 text-[8px] uppercase tracking-[0.14em] text-ember/70">
+          <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-ember/25 bg-ember/[0.04] px-3 py-1.5 text-[8px] uppercase tracking-[0.14em] text-ember">
             <Sparkle size={9} /> Synchronisation is real; the catalogue here is the demo test stream
           </p>
         </div>
@@ -109,14 +109,14 @@ export default function WatchTogether() {
                 <p className="eyebrow mb-1.5">Host a room</p>
                 <h2 className="font-display text-xl font-semibold text-bone">Open the screening</h2>
               </div>
-              <span className="text-[8px] uppercase tracking-[0.14em] text-bone/20">3 rooms / 30 min</span>
+              <span className="text-[8px] uppercase tracking-[0.14em] text-label">3 rooms / 30 min</span>
             </div>
 
             {!user ? (
               <div className="mt-4 rounded-[6px] border border-dashed border-white/12 p-8 text-center">
-                <User size={19} className="mx-auto text-lav/40" />
-                <p className="mt-3 font-display text-lg text-bone/70">Sign in to host or join</p>
-                <p className="mx-auto mt-1.5 max-w-sm text-[10.5px] leading-relaxed text-bone/30">
+                <User size={19} className="mx-auto text-lav" />
+                <p className="mt-3 font-display text-lg text-secondary">Sign in to host or join</p>
+                <p className="mx-auto mt-1.5 max-w-sm text-[10.5px] leading-relaxed text-label">
                   Rooms are tied to accounts so the host, participants and moderation trail are real.
                 </p>
                 <Link
@@ -130,9 +130,9 @@ export default function WatchTogether() {
               <div className="skeleton mt-4 h-64 rounded-[6px]" />
             ) : titles.length === 0 ? (
               <div className="mt-4 rounded-[6px] border border-dashed border-white/10 p-6">
-                <Film size={18} className="text-lav/40" />
-                <p className="mt-3 font-display text-lg text-bone/70">No licensed titles are ready yet.</p>
-                <p className="mt-1.5 max-w-md text-[10.5px] leading-relaxed text-bone/30">
+                <Film size={18} className="text-lav" />
+                <p className="mt-3 font-display text-lg text-secondary">No licensed titles are ready yet.</p>
+                <p className="mt-1.5 max-w-md text-[10.5px] leading-relaxed text-label">
                   Watch Together only synchronises content ANIORA owns or has cleared. An
                   administrator can attach a licensed source in the Admin Studio; the platform will
                   not fake a stream.
@@ -142,7 +142,7 @@ export default function WatchTogether() {
               <div className="mt-4 rounded-[6px] border border-white/[0.08] bg-white/[0.018] p-5">
                 <div className="grid gap-3 sm:grid-cols-2">
                   <label className="sm:col-span-2">
-                    <span className="mb-1 block text-[8px] uppercase tracking-[0.18em] text-bone/35">Title</span>
+                    <span className="mb-1 block text-[8px] uppercase tracking-[0.18em] text-label">Title</span>
                     <select
                       value={animeId}
                       onChange={(event) => {
@@ -150,7 +150,7 @@ export default function WatchTogether() {
                         setAnimeId(event.target.value)
                         setEpisodeId(next?.episodes[0]?.id || '')
                       }}
-                      className="w-full rounded-sm border border-white/12 bg-[#0b0911] px-3 py-2.5 text-[12px] text-bone/80 focus:border-lav/45 focus:outline-none"
+                      className="w-full rounded-sm border border-white/12 bg-[#0b0911] px-3 py-2.5 text-[12px] text-bone focus:border-lav/45 focus:outline-none"
                     >
                       {titles.map((title) => (
                         <option key={title.id} value={title.id}>
@@ -160,11 +160,11 @@ export default function WatchTogether() {
                     </select>
                   </label>
                   <label>
-                    <span className="mb-1 block text-[8px] uppercase tracking-[0.18em] text-bone/35">Episode</span>
+                    <span className="mb-1 block text-[8px] uppercase tracking-[0.18em] text-label">Episode</span>
                     <select
                       value={episodeId}
                       onChange={(event) => setEpisodeId(event.target.value)}
-                      className="w-full rounded-sm border border-white/12 bg-[#0b0911] px-3 py-2.5 text-[12px] text-bone/80 focus:border-lav/45 focus:outline-none"
+                      className="w-full rounded-sm border border-white/12 bg-[#0b0911] px-3 py-2.5 text-[12px] text-bone focus:border-lav/45 focus:outline-none"
                     >
                       {selected?.episodes.map((episode) => (
                         <option key={episode.id} value={episode.id}>
@@ -174,12 +174,12 @@ export default function WatchTogether() {
                     </select>
                   </label>
                   <label>
-                    <span className="mb-1 block text-[8px] uppercase tracking-[0.18em] text-bone/35">Room name</span>
+                    <span className="mb-1 block text-[8px] uppercase tracking-[0.18em] text-label">Room name</span>
                     <input
                       value={roomName}
                       onChange={(event) => setRoomName(event.target.value)}
                       placeholder="Friday screening"
-                      className="w-full rounded-sm border border-white/12 bg-[#0b0911] px-3 py-2.5 text-[12px] text-bone/80 focus:border-lav/45 focus:outline-none"
+                      className="w-full rounded-sm border border-white/12 bg-[#0b0911] px-3 py-2.5 text-[12px] text-bone focus:border-lav/45 focus:outline-none"
                     />
                   </label>
                 </div>
@@ -194,7 +194,7 @@ export default function WatchTogether() {
                           'rounded-full border px-3 py-1.5 text-[8px] uppercase tracking-[0.14em] transition',
                           privacy === option
                             ? 'border-lav/40 bg-lav/[0.07] text-lav'
-                            : 'border-white/10 text-bone/30',
+                            : 'border-white/10 text-label',
                         )}
                       >
                         {option === 'private' ? 'Private' : 'Invite link'}
@@ -205,7 +205,7 @@ export default function WatchTogether() {
                     {busy ? 'Opening…' : 'Create room'}
                   </Button>
                 </div>
-                <p className="mt-3 text-[9px] leading-relaxed text-bone/25">
+                <p className="mt-3 text-[9px] leading-relaxed text-label">
                   The invite link is the room code. Only signed-in members with the code can enter,
                   and the host controls playback.
                 </p>
@@ -216,7 +216,7 @@ export default function WatchTogether() {
           <aside className="space-y-5">
             <div className="rounded-[6px] border border-white/[0.08] bg-white/[0.018] p-5">
               <p className="eyebrow mb-2">Join with a code</p>
-              <p className="text-[10.5px] leading-relaxed text-bone/35">
+              <p className="text-[10.5px] leading-relaxed text-label">
                 Six characters, case-insensitive. The host shares it directly or through the invite
                 link.
               </p>
@@ -227,14 +227,14 @@ export default function WatchTogether() {
                   maxLength={12}
                   placeholder="A1B2C3"
                   aria-label="Room code"
-                  className="min-w-0 flex-1 rounded-sm border border-white/12 bg-[#0b0911] px-3 py-2.5 font-mono text-sm tracking-[0.2em] text-bone/85 uppercase placeholder:text-bone/20 focus:border-lav/45 focus:outline-none"
+                  className="min-w-0 flex-1 rounded-sm border border-white/12 bg-[#0b0911] px-3 py-2.5 font-mono text-sm tracking-[0.2em] text-bone uppercase placeholder:text-label focus:border-lav/45 focus:outline-none"
                 />
                 <Button size="sm" disabled={!user || joining || code.trim().length < 4} onClick={() => void join()}>
                   {joining ? 'Joining…' : 'Join'}
                 </Button>
               </div>
               {!user && (
-                <p className="mt-2 text-[8.5px] uppercase tracking-[0.12em] text-bone/25">
+                <p className="mt-2 text-[8.5px] uppercase tracking-[0.12em] text-label">
                   <Link to="/login" className="text-lav">Sign in</Link> before joining
                 </p>
               )}
@@ -242,21 +242,21 @@ export default function WatchTogether() {
 
             <div className="rounded-[6px] border border-white/[0.08] p-5">
               <p className="eyebrow mb-3">What syncs</p>
-              <ul className="space-y-2.5 text-[10.5px] leading-relaxed text-bone/40">
+              <ul className="space-y-2.5 text-[10.5px] leading-relaxed text-tertiary">
                 <li className="flex gap-2">
-                  <ArrowRight size={10} className="mt-1 shrink-0 text-lav/50" /> Play, pause, seek and
+                  <ArrowRight size={10} className="mt-1 shrink-0 text-lav" /> Play, pause, seek and
                   episode changes from the host.
                 </li>
                 <li className="flex gap-2">
-                  <ArrowRight size={10} className="mt-1 shrink-0 text-lav/50" /> Chat and stickers,
+                  <ArrowRight size={10} className="mt-1 shrink-0 text-lav" /> Chat and stickers,
                   rate-limited and persisted.
                 </li>
                 <li className="flex gap-2">
-                  <ArrowRight size={10} className="mt-1 shrink-0 text-lav/50" /> Connection state is
+                  <ArrowRight size={10} className="mt-1 shrink-0 text-lav" /> Connection state is
                   polled every two seconds; drift over 1.2 seconds is corrected.
                 </li>
                 <li className="flex gap-2">
-                  <ArrowRight size={10} className="mt-1 shrink-0 text-lav/50" /> Closing a room stops
+                  <ArrowRight size={10} className="mt-1 shrink-0 text-lav" /> Closing a room stops
                   membership; the transcript is retained for moderation.
                 </li>
               </ul>
@@ -264,8 +264,8 @@ export default function WatchTogether() {
 
             {selected?.demo && (
               <div className="rounded-[6px] border border-ember/20 bg-ember/[0.03] p-4">
-                <p className="text-[8px] uppercase tracking-[0.16em] text-ember/70">Demo disclosure</p>
-                <p className="mt-1.5 text-[10px] leading-relaxed text-bone/35">
+                <p className="text-[8px] uppercase tracking-[0.16em] text-ember">Demo disclosure</p>
+                <p className="mt-1.5 text-[10px] leading-relaxed text-label">
                   “{selected.title}” is a public engineering test pattern, not anime and not licensed
                   anime content. Real rooms use only titles with recorded distribution rights.
                 </p>
@@ -281,14 +281,14 @@ export default function WatchTogether() {
                 {title.poster ? (
                   <SmartImage src={title.poster} alt="" className="h-full w-full" />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center text-lav/30">
+                  <div className="flex h-full w-full items-center justify-center text-lav">
                     <Film size={14} />
                   </div>
                 )}
               </div>
               <div className="min-w-0">
-                <p className="truncate text-[11px] text-bone/70">{title.title}</p>
-                <p className="mt-1 text-[8px] uppercase tracking-[0.14em] text-bone/25">
+                <p className="truncate text-[11px] text-secondary">{title.title}</p>
+                <p className="mt-1 text-[8px] uppercase tracking-[0.14em] text-label">
                   {title.episodes.length} episode{title.episodes.length === 1 ? '' : 's'} ·{' '}
                   {title.demo ? 'demo' : title.licenseStatus}
                 </p>

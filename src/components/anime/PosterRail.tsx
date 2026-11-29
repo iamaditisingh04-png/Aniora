@@ -59,7 +59,7 @@ export function PosterRail({
         onClick={() => scrollBy(-1)}
         disabled={!canLeft}
         aria-label="Scroll left"
-        className="absolute left-1 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/12 bg-ink/70 text-bone/80 backdrop-blur-md transition hover:border-lav/45 hover:text-bone disabled:hidden md:flex"
+        className="absolute left-1 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/12 bg-ink/70 text-bone backdrop-blur-md transition hover:border-lav/45 hover:text-bone disabled:hidden md:flex"
       >
         <ChevronLeft size={16} />
       </button>
@@ -68,7 +68,7 @@ export function PosterRail({
         onClick={() => scrollBy(1)}
         disabled={!canRight}
         aria-label="Scroll right"
-        className="absolute right-1 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/12 bg-ink/70 text-bone/80 backdrop-blur-md transition hover:border-lav/45 hover:text-bone disabled:hidden md:flex"
+        className="absolute right-1 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/12 bg-ink/70 text-bone backdrop-blur-md transition hover:border-lav/45 hover:text-bone disabled:hidden md:flex"
       >
         <ChevronRight size={16} />
       </button>

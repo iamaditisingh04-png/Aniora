@@ -1,7 +1,31 @@
+
 export interface MediaTitle {
   romaji: string
   english: string | null
   native: string | null
+}
+
+export interface AnimeCharacter {
+  id: number
+  name: {
+    full: string
+    native: string | null
+  }
+  image: {
+    large: string | null
+    medium: string | null
+  }
+  description: string | null
+}
+
+export interface CharacterEdge {
+  id: number
+  role: string
+  node: AnimeCharacter
+}
+
+export interface CharacterConnection {
+  edges: CharacterEdge[]
 }
 
 export interface MediaCover {
@@ -36,7 +60,10 @@ export interface Anime {
   isAdult: boolean
   trailer: Trailer | null
   studios: { nodes: { name: string }[] } | null
-  nextAiringEpisode: { episode: number; timeUntilAiring: number } | null
+  nextAiringEpisode: {
+    episode: number
+    timeUntilAiring: number
+  } | null
 }
 
 export interface RelatedNode {
@@ -62,7 +89,13 @@ export interface RecommendationNode {
 export interface AnimeDetail extends Anime {
   relations: { edges: RelationEdge[] } | null
   recommendations: { nodes: RecommendationNode[] } | null
-  streamingEpisodes: { title: string; thumbnail: string; url: string; site: string }[] | null
+  streamingEpisodes: {
+    title: string
+    thumbnail: string
+    url: string
+    site: string
+  }[] | null
+  characters: CharacterConnection | null
 }
 
 export interface PageInfo {
@@ -77,7 +110,12 @@ export interface MediaPage {
   pageInfo: PageInfo
 }
 
-export type LibraryStatus = 'watching' | 'completed' | 'planned' | 'onhold' | 'dropped'
+export type LibraryStatus =
+  | 'watching'
+  | 'completed'
+  | 'planned'
+  | 'onhold'
+  | 'dropped'
 
 export interface LibraryEntry {
   id: number

@@ -92,13 +92,13 @@ export function MoodMatch({
                   >
                     <span
                       className={cn(
-                        'block text-[12px] font-semibold tracking-[0.02em] text-bone/90 transition-colors',
+                        'block text-[12px] font-semibold tracking-[0.02em] text-bone transition-colors',
                         selected && 'text-bone',
                       )}
                     >
                       {item.label}
                     </span>
-                    <span className="mt-1 block text-[9.5px] leading-snug text-bone/35">
+                    <span className="mt-1 block text-[9.5px] leading-snug text-label">
                       {item.line}
                     </span>
                     {selected && (
@@ -121,11 +121,11 @@ export function MoodMatch({
                   exit={{ opacity: 0, y: -6 }}
                   className="mt-5 border-l border-lav/30 pl-4"
                 >
-                  <p className="text-[11px] leading-relaxed text-bone/45">
-                    Reading <span className="text-bone/80">{active.label.toLowerCase()}</span> as{' '}
+                  <p className="text-[11px] leading-relaxed text-tertiary">
+                    Reading <span className="text-bone">{active.label.toLowerCase()}</span> as{' '}
                     {active.genres.map((g, i) => (
                       <span key={g}>
-                        <span className="text-lav/80">{g.toLowerCase()}</span>
+                        <span className="text-lav">{g.toLowerCase()}</span>
                         {i < active.genres.length - 2 ? ', ' : i === active.genres.length - 2 ? ' and ' : ''}
                       </span>
                     ))}
@@ -136,7 +136,7 @@ export function MoodMatch({
                 <motion.p
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  className="mt-5 border-l border-white/10 pl-4 text-[11px] leading-relaxed text-bone/30"
+                  className="mt-5 border-l border-white/10 pl-4 text-[11px] leading-relaxed text-label"
                 >
                   Nothing selected yet — pick a weather on the left and the shortlist appears here.
                 </motion.p>
@@ -154,7 +154,7 @@ export function MoodMatch({
                 <button
                   type="button"
                   onClick={() => setMood(null)}
-                  className="text-[9px] uppercase tracking-[0.2em] text-bone/30 transition hover:text-bone/70"
+                  className="text-[9px] uppercase tracking-[0.2em] text-label transition hover:text-secondary"
                 >
                   Clear
                 </button>
@@ -165,11 +165,11 @@ export function MoodMatch({
               {!active ? (
                 <div className="flex h-[240px] items-center justify-center rounded-[4px] border border-dashed border-white/[0.09]">
                   <div className="max-w-[260px] text-center">
-                    <Sparkle size={20} className="mx-auto text-lav/40" />
-                    <p className="mt-3 font-serif text-lg italic text-bone/45">
+                    <Sparkle size={20} className="mx-auto text-lav" />
+                    <p className="mt-3 font-serif text-lg italic text-tertiary">
                       Every mood has a catalogue.
                     </p>
-                    <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-bone/25">
+                    <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-label">
                       Select one to begin
                     </p>
                   </div>
@@ -194,7 +194,7 @@ export function MoodMatch({
                     )}
                   >
                     {picks.slice(0, compact ? 3 : 8).map((anime) => (
-                      <AnimeCard key={anime.id} anime={anime} className="w-full" showSave={false} />
+                      <AnimeCard key={anime.id} anime={anime} className="w-full" />
                     ))}
                   </motion.div>
                 </AnimatePresence>
@@ -210,7 +210,7 @@ export function MoodMatch({
             )}
             {!compact && picks.length > 0 && (
               <div className="mt-8 flex items-center gap-3 border-t border-white/[0.07] pt-5">
-                <p className="flex-1 text-[10px] uppercase tracking-[0.2em] text-bone/25">
+                <p className="flex-1 text-[10px] uppercase tracking-[0.2em] text-label">
                   Live from AniList · sorted for {active?.label.toLowerCase()}
                 </p>
                 <TextLink to={`/discover?genre=${encodeURIComponent(active?.genres[0] ?? '')}`} icon={<ArrowRight size={13} />}>

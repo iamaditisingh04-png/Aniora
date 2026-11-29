@@ -28,10 +28,10 @@ function Panel({
   return (
     <section className="rounded-[5px] border border-white/[0.08] bg-charcoal/30 p-5 md:p-6">
       <div className="flex items-baseline gap-3">
-        <span className="font-mono text-[9px] tracking-[0.24em] text-lav-dim/60">{index}</span>
+        <span className="font-mono text-[9px] tracking-[0.24em] text-lav-dim">{index}</span>
         <h2 className="font-display text-[15px] font-semibold tracking-[-0.01em] text-bone">{title}</h2>
       </div>
-      <p className="mt-1.5 max-w-md text-[10.5px] leading-relaxed text-bone/35">{description}</p>
+      <p className="mt-1.5 max-w-md text-[10.5px] leading-relaxed text-label">{description}</p>
       <div className="mt-5">{children}</div>
     </section>
   )
@@ -57,8 +57,8 @@ function Toggle({
       className="group flex w-full items-start justify-between gap-5 border-b border-white/[0.06] py-3.5 text-left last:border-0 last:pb-0"
     >
       <span className="min-w-0">
-        <span className="block text-[11.5px] text-bone/75">{label}</span>
-        <span className="mt-0.5 block text-[10px] leading-relaxed text-bone/35">{description}</span>
+        <span className="block text-[11.5px] text-secondary">{label}</span>
+        <span className="mt-0.5 block text-[10px] leading-relaxed text-label">{description}</span>
       </span>
       <span
         className={cn(
@@ -116,7 +116,7 @@ export default function Settings() {
               <br />
               <span className="font-serif font-normal normal-case italic text-lav">reading</span>
             </h1>
-            <p className="mt-5 max-w-lg text-sm leading-relaxed text-bone/45">
+            <p className="mt-5 max-w-lg text-sm leading-relaxed text-tertiary">
               These choices feed the recommendation engine, the personalized rows on the homepage
               and the way MoodMatch scores a night. They live on this device.
             </p>
@@ -125,7 +125,7 @@ export default function Settings() {
           <div className="flex flex-col items-start gap-3 md:items-end">
             <motion.span
               animate={flash ? { opacity: 1, y: 0 } : { opacity: 0.65, y: 0 }}
-              className="flex items-center gap-2 text-[9px] uppercase tracking-[0.18em] text-bone/40"
+              className="flex items-center gap-2 text-[9px] uppercase tracking-[0.18em] text-tertiary"
               aria-live="polite"
             >
               {flash ? (
@@ -165,7 +165,7 @@ export default function Settings() {
                       'rounded-full border px-3 py-1.5 text-[9px] uppercase tracking-[0.12em] transition',
                       active
                         ? 'border-lav/50 bg-lav/12 text-lav'
-                        : 'border-white/10 text-bone/40 hover:border-white/25 hover:text-bone/70',
+                        : 'border-white/10 text-tertiary hover:border-white/25 hover:text-secondary',
                     )}
                   >
                     {genre}
@@ -173,7 +173,7 @@ export default function Settings() {
                 )
               })}
             </div>
-            <p className="mt-4 text-[9px] uppercase tracking-[0.16em] text-bone/25">
+            <p className="mt-4 text-[9px] uppercase tracking-[0.16em] text-label">
               {prefs.genres.length ? `${prefs.genres.length} selected` : 'No genre bias'}
             </p>
           </Panel>
@@ -196,7 +196,7 @@ export default function Settings() {
                       'rounded-full border px-3 py-1.5 text-[9px] uppercase tracking-[0.12em] transition',
                       active
                         ? 'border-lav/50 bg-lav/12 text-lav'
-                        : 'border-white/10 text-bone/40 hover:border-white/25 hover:text-bone/70',
+                        : 'border-white/10 text-tertiary hover:border-white/25 hover:text-secondary',
                     )}
                   >
                     {format.label}
@@ -207,10 +207,10 @@ export default function Settings() {
 
             <div className="mt-6">
               <div className="flex items-baseline justify-between">
-                <span className="text-[8.5px] uppercase tracking-[0.2em] text-bone/35">
+                <span className="text-[8.5px] uppercase tracking-[0.2em] text-label">
                   Minimum rating
                 </span>
-                <span className="font-display text-[13px] text-bone/75">
+                <span className="font-display text-[13px] text-secondary">
                   {prefs.minScore ? `${(prefs.minScore / 10).toFixed(1)}+` : 'Any'}
                 </span>
               </div>
@@ -259,12 +259,12 @@ export default function Settings() {
                     )}
                   >
                     <span className="flex items-center justify-between">
-                      <span className="text-[10px] uppercase tracking-[0.12em] text-bone/75">
+                      <span className="text-[10px] uppercase tracking-[0.12em] text-secondary">
                         {appetite.label}
                       </span>
                       {active && <Check size={11} className="text-lav" />}
                     </span>
-                    <span className="mt-1.5 block text-[9px] leading-relaxed text-bone/35">
+                    <span className="mt-1.5 block text-[9px] leading-relaxed text-label">
                       {appetite.line}
                     </span>
                   </button>
@@ -319,10 +319,10 @@ export default function Settings() {
                         <Check size={9} />
                       </span>
                       <span>
-                        <span className="block text-[11px] uppercase tracking-[0.12em] text-bone/75">
+                        <span className="block text-[11px] uppercase tracking-[0.12em] text-secondary">
                           {option.label}
                         </span>
-                        <span className="mt-1 block text-[9.5px] leading-relaxed text-bone/35">
+                        <span className="mt-1 block text-[9.5px] leading-relaxed text-label">
                           {option.line}
                         </span>
                       </span>
@@ -358,7 +358,7 @@ export default function Settings() {
                         }}
                       />
                       <span className="flex items-center justify-between px-2.5 py-2">
-                        <span className="text-[9px] uppercase tracking-[0.14em] text-bone/60">
+                        <span className="text-[9px] uppercase tracking-[0.14em] text-secondary">
                           {theme.label}
                         </span>
                         {active && <Check size={10} className="text-lav" />}
@@ -367,7 +367,7 @@ export default function Settings() {
                   )
                 })}
               </div>
-              <p className="mt-3 text-[9px] leading-relaxed text-bone/25">
+              <p className="mt-3 text-[9px] leading-relaxed text-label">
                 {THEMES.find((theme) => theme.key === prefs.theme)?.line}
               </p>
             </Panel>
@@ -388,7 +388,7 @@ export default function Settings() {
               >
                 <Sparkle size={11} /> Replay app tour
               </button>
-              <p className="text-[9px] uppercase tracking-[0.14em] text-bone/25">
+              <p className="text-[9px] uppercase tracking-[0.14em] text-label">
                 Roughly 90 seconds · Esc leaves at any point
               </p>
             </div>
@@ -396,13 +396,13 @@ export default function Settings() {
         </div>
 
         <div className="mt-10 flex flex-col gap-4 border-t border-white/[0.07] pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-lg text-[9px] uppercase leading-relaxed tracking-[0.18em] text-bone/25">
+          <p className="max-w-lg text-[9px] uppercase leading-relaxed tracking-[0.18em] text-label">
             Recommendations run locally on the catalogue&rsquo;s metadata — no paid AI key, no
             external inference service.
           </p>
           {confirmReset ? (
             <div className="flex items-center gap-3">
-              <span className="text-[9px] uppercase tracking-[0.16em] text-bone/50">Reset everything?</span>
+              <span className="text-[9px] uppercase tracking-[0.16em] text-tertiary">Reset everything?</span>
               <button
                 type="button"
                 onClick={() => {
@@ -416,7 +416,7 @@ export default function Settings() {
               <button
                 type="button"
                 onClick={() => setConfirmReset(false)}
-                className="text-[9px] uppercase tracking-[0.16em] text-bone/40 transition hover:text-bone"
+                className="text-[9px] uppercase tracking-[0.16em] text-tertiary transition hover:text-bone"
               >
                 Cancel
               </button>
@@ -425,7 +425,7 @@ export default function Settings() {
             <button
               type="button"
               onClick={() => setConfirmReset(true)}
-              className="flex items-center gap-2 text-[9px] uppercase tracking-[0.16em] text-bone/25 transition hover:text-bone/60"
+              className="flex items-center gap-2 text-[9px] uppercase tracking-[0.16em] text-label transition hover:text-secondary"
             >
               <RotateCcw size={11} /> Reset preferences
             </button>

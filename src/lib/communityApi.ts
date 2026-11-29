@@ -407,6 +407,61 @@ export const communityApi = {
     }),
 
   admin: {
+    polls: () =>
+      request<{
+        polls: {
+          id: string
+          animeId: number
+          animeTitle: string
+          question: string
+          closed: boolean
+          createdAt: string
+          updatedAt: string
+          totalVotes: number
+          options: {
+            id: string
+            name: string
+            image: string | null
+            role: string
+            votes: number
+            percentage: number
+          }[]
+        }[]
+      }>('/api/admin/community/character-polls', { admin: true }),
+
+    createPoll: (body: {
+      animeId: number
+      animeTitle?: string
+      question?: string
+      closed?: boolean
+      options: { name: string; role?: string; image?: string; characterId?: number }[]
+    }) =>
+      request<{ poll: unknown }>('/api/admin/community/character-polls', {
+        method: 'POST',
+        body,
+        admin: true,
+      }),
+
+    updatePoll: (
+      id: string,
+      body: {
+        question?: string
+        closed?: boolean
+        options?: { name: string; role?: string; image?: string; characterId?: number }[]
+      },
+    ) =>
+      request<{ poll: unknown }>(`/api/admin/community/character-polls/${id}`, {
+        method: 'PATCH',
+        body,
+        admin: true,
+      }),
+
+    deletePoll: (id: string) =>
+      request<{ deleted: boolean }>(`/api/admin/community/character-polls/${id}`, {
+        method: 'DELETE',
+        admin: true,
+      }),
+
     stats: () =>
       request<{
         comments: number

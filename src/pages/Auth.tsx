@@ -110,47 +110,47 @@ export default function Auth({ mode }: { mode: Mode }) {
         <Link to="/" aria-label="ANIORA home">
           <Logo />
         </Link>
-        <p className="mt-7 text-[9px] uppercase tracking-[0.3em] text-lav/55">{copy.eyebrow}</p>
+        <p className="mt-7 text-[9px] uppercase tracking-[0.3em] text-lav">{copy.eyebrow}</p>
         <h1 className="mt-2 font-display text-[clamp(1.8rem,4vw,2.4rem)] font-semibold leading-tight tracking-[-0.03em] text-bone">
           {copy.title}
         </h1>
-        <p className="mt-2 text-[12px] leading-relaxed text-bone/40">{copy.line}</p>
+        <p className="mt-2 text-[12px] leading-relaxed text-tertiary">{copy.line}</p>
 
         <form onSubmit={(event) => void submit(event)} className="mt-6 space-y-3.5">
           {mode === 'register' && (
             <label className="block">
-              <span className="mb-1.5 block text-[8.5px] uppercase tracking-[0.2em] text-bone/40">Name</span>
+              <span className="mb-1.5 block text-[8.5px] uppercase tracking-[0.2em] text-tertiary">Name</span>
               <input
                 value={name}
                 onChange={(event) => setName(event.target.value)}
                 autoComplete="name"
                 required
                 maxLength={60}
-                className="w-full rounded-sm border border-white/12 bg-[#0c0912] px-3 py-2.5 text-[13px] text-bone/85 focus:border-lav/50 focus:outline-none"
+                className="w-full rounded-sm border border-white/12 bg-[#0c0912] px-3 py-2.5 text-[13px] text-bone focus:border-lav/50 focus:outline-none"
               />
             </label>
           )}
 
           {mode !== 'reset' || resetStage === 'request' ? (
             <label className="block">
-              <span className="mb-1.5 block text-[8.5px] uppercase tracking-[0.2em] text-bone/40">Email</span>
+              <span className="mb-1.5 block text-[8.5px] uppercase tracking-[0.2em] text-tertiary">Email</span>
               <input
                 type="email"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 autoComplete="email"
                 required
-                className="w-full rounded-sm border border-white/12 bg-[#0c0912] px-3 py-2.5 text-[13px] text-bone/85 focus:border-lav/50 focus:outline-none"
+                className="w-full rounded-sm border border-white/12 bg-[#0c0912] px-3 py-2.5 text-[13px] text-bone focus:border-lav/50 focus:outline-none"
               />
             </label>
           ) : (
             <label className="block">
-              <span className="mb-1.5 block text-[8.5px] uppercase tracking-[0.2em] text-bone/40">Reset token</span>
+              <span className="mb-1.5 block text-[8.5px] uppercase tracking-[0.2em] text-tertiary">Reset token</span>
               <input
                 value={token}
                 onChange={(event) => setToken(event.target.value)}
                 required
-                className="w-full rounded-sm border border-white/12 bg-[#0c0912] px-3 py-2.5 font-mono text-[12px] text-bone/85 focus:border-lav/50 focus:outline-none"
+                className="w-full rounded-sm border border-white/12 bg-[#0c0912] px-3 py-2.5 font-mono text-[12px] text-bone focus:border-lav/50 focus:outline-none"
               />
             </label>
           )}
@@ -158,7 +158,7 @@ export default function Auth({ mode }: { mode: Mode }) {
           {mode !== 'reset' || resetStage === 'confirm' ? (
             <>
               <label className="block">
-                <span className="mb-1.5 block text-[8.5px] uppercase tracking-[0.2em] text-bone/40">
+                <span className="mb-1.5 block text-[8.5px] uppercase tracking-[0.2em] text-tertiary">
                   {mode === 'reset' ? 'New password' : 'Password'}
                 </span>
                 <input
@@ -168,12 +168,12 @@ export default function Auth({ mode }: { mode: Mode }) {
                   autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
                   minLength={8}
                   required
-                  className="w-full rounded-sm border border-white/12 bg-[#0c0912] px-3 py-2.5 text-[13px] text-bone/85 focus:border-lav/50 focus:outline-none"
+                  className="w-full rounded-sm border border-white/12 bg-[#0c0912] px-3 py-2.5 text-[13px] text-bone focus:border-lav/50 focus:outline-none"
                 />
               </label>
               {(mode === 'register' || mode === 'reset') && (
                 <label className="block">
-                  <span className="mb-1.5 block text-[8.5px] uppercase tracking-[0.2em] text-bone/40">
+                  <span className="mb-1.5 block text-[8.5px] uppercase tracking-[0.2em] text-tertiary">
                     Confirm password
                   </span>
                   <input
@@ -183,7 +183,7 @@ export default function Auth({ mode }: { mode: Mode }) {
                     autoComplete="new-password"
                     minLength={8}
                     required
-                    className="w-full rounded-sm border border-white/12 bg-[#0c0912] px-3 py-2.5 text-[13px] text-bone/85 focus:border-lav/50 focus:outline-none"
+                    className="w-full rounded-sm border border-white/12 bg-[#0c0912] px-3 py-2.5 text-[13px] text-bone focus:border-lav/50 focus:outline-none"
                   />
                 </label>
               )}
@@ -196,7 +196,7 @@ export default function Auth({ mode }: { mode: Mode }) {
             </p>
           )}
           {notice && (
-            <p role="status" className="rounded-sm border border-lav/25 bg-lav/[0.06] px-3 py-2 text-[11px] text-lav/90">
+            <p role="status" className="rounded-sm border border-lav/25 bg-lav/[0.06] px-3 py-2 text-[11px] text-lav">
               {notice}
             </p>
           )}
@@ -220,18 +220,18 @@ export default function Auth({ mode }: { mode: Mode }) {
 
         {mode === 'login' && (
           <>
-            <div className="my-5 flex items-center gap-3 text-[8px] uppercase tracking-[0.2em] text-bone/25">
+            <div className="my-5 flex items-center gap-3 text-[8px] uppercase tracking-[0.2em] text-label">
               <span className="h-px flex-1 bg-white/10" /> or <span className="h-px flex-1 bg-white/10" />
             </div>
             {googleAvailable ? (
               <a
                 href="/api/auth/google/start"
-                className="flex h-10 w-full items-center justify-center gap-2 rounded-full border border-white/15 text-[10px] font-semibold uppercase tracking-[0.16em] text-bone/75 transition hover:border-lav/45 hover:text-bone"
+                className="flex h-10 w-full items-center justify-center gap-2 rounded-full border border-white/15 text-[10px] font-semibold uppercase tracking-[0.16em] text-secondary transition hover:border-lav/45 hover:text-bone"
               >
                 Continue with Google
               </a>
             ) : (
-              <p className="rounded-sm border border-white/[0.08] px-3 py-2.5 text-center text-[9.5px] leading-relaxed text-bone/30">
+              <p className="rounded-sm border border-white/[0.08] px-3 py-2.5 text-center text-[9.5px] leading-relaxed text-label">
                 Google sign-in becomes available when GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET and
                 GOOGLE_REDIRECT_URI are set on the server.
               </p>
@@ -239,7 +239,7 @@ export default function Auth({ mode }: { mode: Mode }) {
           </>
         )}
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-[9.5px] uppercase tracking-[0.16em] text-bone/35">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-[9.5px] uppercase tracking-[0.16em] text-label">
           {mode === 'login' ? (
             <>
               <Link to="/register" className="transition hover:text-bone">
@@ -260,7 +260,7 @@ export default function Auth({ mode }: { mode: Mode }) {
           )}
         </div>
 
-        <p className="mt-6 border-t border-white/[0.06] pt-4 text-[9px] leading-relaxed text-bone/20">
+        <p className="mt-6 border-t border-white/[0.06] pt-4 text-[9px] leading-relaxed text-label">
           Passwords are hashed with scrypt and never stored in the browser. Sessions use an HttpOnly
           cookie. Browsing without an account keeps everything in this browser only.
         </p>

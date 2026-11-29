@@ -45,7 +45,7 @@ export function EpisodeInput({ value, max, onCommit, label, className }: Episode
       }}
       aria-label={label}
       className={cn(
-        'h-7 w-11 rounded-[3px] border border-white/10 bg-black/25 px-1 text-center text-[10.5px] tabular-nums text-bone/80 transition [appearance:textfield] focus:border-lav/50 focus:outline-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none',
+        'h-7 w-11 rounded-[3px] border border-white/10 bg-black/25 px-1 text-center text-[10.5px] tabular-nums text-bone transition [appearance:textfield] focus:border-lav/50 focus:outline-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none',
         className,
       )}
     />

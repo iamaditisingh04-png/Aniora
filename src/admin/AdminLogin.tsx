@@ -47,11 +47,11 @@ export default function AdminLogin() {
         className="relative w-full max-w-sm rounded-[8px] border border-white/[0.09] bg-white/[0.02] p-7 backdrop-blur"
       >
         <Logo />
-        <p className="mt-6 text-[9px] uppercase tracking-[0.3em] text-lav/55">ANIORA Admin Studio</p>
+        <p className="mt-6 text-[9px] uppercase tracking-[0.3em] text-lav">ANIORA Admin Studio</p>
         <h1 className="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-bone">
           Operator sign in
         </h1>
-        <p className="mt-2 text-[11px] leading-relaxed text-bone/40">
+        <p className="mt-2 text-[11px] leading-relaxed text-tertiary">
           Content management, publishing and media operations. Every action is audited.
         </p>
 
@@ -81,9 +81,9 @@ export default function AdminLogin() {
           </AdminButton>
         </form>
 
-        <p className="mt-5 text-[9.5px] leading-relaxed text-bone/25">
+        <p className="mt-5 text-[9.5px] leading-relaxed text-label">
           The operator account is created on first server boot. Its one-time password is written to
-          <code className="mx-1 rounded bg-white/[0.06] px-1 py-0.5 text-[9px] text-bone/50">
+          <code className="mx-1 rounded bg-white/[0.06] px-1 py-0.5 text-[9px] text-tertiary">
             server/data/admin-initial-password.txt
           </code>
           on the host — never to the browser.
@@ -91,7 +91,7 @@ export default function AdminLogin() {
 
         <Link
           to="/"
-          className="mt-6 inline-block text-[9px] uppercase tracking-[0.18em] text-bone/30 transition hover:text-bone/70"
+          className="mt-6 inline-block text-[9px] uppercase tracking-[0.18em] text-label transition hover:text-secondary"
         >
           ← Back to ANIORA
         </Link>

@@ -25,6 +25,25 @@
     text-rendering: optimizeLegibility;
   }
 
+  /* Form controls: readable entered text and placeholder text everywhere,
+     including fields that do not set an explicit text colour. */
+  input,
+  textarea,
+  select {
+    color: #f3edf7;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #a298ae;
+    opacity: 1;
+  }
+
+  select option {
+    background: #0c0912;
+    color: #f3edf7;
+  }
+
   ::selection {
     background: rgba(203, 185, 232, 0.28);
     color: #fff;

@@ -11,7 +11,7 @@ export default function NotFound() {
         <br />
         <span className="font-serif font-normal normal-case italic text-lav">out of orbit</span>
       </h1>
-      <p className="mt-5 max-w-sm text-sm leading-relaxed text-bone/40">
+      <p className="mt-5 max-w-sm text-sm leading-relaxed text-tertiary">
         The record you were looking for is not in this archive. The rest of the universe is still
         where you left it.
       </p>

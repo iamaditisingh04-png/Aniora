@@ -53,6 +53,7 @@ export interface AdminSeason {
 
 export interface AdminAnime {
   id: string
+  sourceId: number | null
   title: string
   romajiTitle: string
   slug: string
@@ -91,6 +92,7 @@ export interface AdminAnimeSummary {
   episodes: number
   updatedAt: string
   demo: boolean
+  archived?: boolean
 }
 
 export interface AdminAsset {

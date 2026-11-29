@@ -216,7 +216,7 @@ export function CascadeStack({ items }: { items: Anime[] }) {
             type="button"
             onClick={() => step(-1)}
             aria-label="Previous poster in the cascade"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/12 text-bone/60 transition hover:border-lav/45 hover:text-bone"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/12 text-secondary transition hover:border-lav/45 hover:text-bone"
           >
             <ArrowLeft size={15} />
           </button>
@@ -243,7 +243,7 @@ export function CascadeStack({ items }: { items: Anime[] }) {
             type="button"
             onClick={() => step(1)}
             aria-label="Next poster in the cascade"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/12 text-bone/60 transition hover:border-lav/45 hover:text-bone"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/12 text-secondary transition hover:border-lav/45 hover:text-bone"
           >
             <ArrowRight size={15} />
           </button>
@@ -256,9 +256,9 @@ export function CascadeStack({ items }: { items: Anime[] }) {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-xl text-center"
         >
-          <p className="flex items-center justify-center gap-2 text-[9px] uppercase tracking-[0.2em] text-bone/40">
+          <p className="flex items-center justify-center gap-2 text-[9px] uppercase tracking-[0.2em] text-tertiary">
             {scoreOf(active) && (
-              <span className="flex items-center gap-1 text-bone/80">
+              <span className="flex items-center gap-1 text-bone">
                 <Star size={9} className="text-ember" /> {scoreOf(active)}
               </span>
             )}
@@ -268,7 +268,7 @@ export function CascadeStack({ items }: { items: Anime[] }) {
           <h3 className="mt-1.5 font-display text-xl font-semibold leading-tight text-bone">
             {active.title.english || active.title.romaji}
           </h3>
-          <p className="mt-1.5 line-clamp-2 text-[11.5px] leading-relaxed text-bone/40">
+          <p className="mt-1.5 line-clamp-2 text-[11.5px] leading-relaxed text-tertiary">
             {plainText(active.description) || 'No synopsis on record.'}
           </p>
           <div className="mt-3 flex flex-wrap items-center justify-center gap-2">

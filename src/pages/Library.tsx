@@ -57,7 +57,7 @@ function CompletionRing({ value }: { value: number }) {
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span className="font-display text-[1.4rem] font-semibold leading-none text-bone">{value}%</span>
-        <span className="mt-1 text-[7px] uppercase tracking-[0.2em] text-bone/30">complete</span>
+        <span className="mt-1 text-[7px] uppercase tracking-[0.2em] text-label">complete</span>
       </div>
     </div>
   )
@@ -141,7 +141,7 @@ export default function Library() {
                 <br />
                 <span className="font-serif font-normal normal-case italic text-lav">you built</span>
               </h1>
-              <p className="mt-5 max-w-md text-sm leading-relaxed text-bone/45">
+              <p className="mt-5 max-w-md text-sm leading-relaxed text-tertiary">
                 Everything you save lives here with its shelf, its episode count and your score —
                 stored on this device and carried between visits.
               </p>
@@ -157,8 +157,8 @@ export default function Library() {
                   { label: 'Episodes', value: stats.episodes },
                 ].map((stat) => (
                   <div key={stat.label}>
-                    <dt className="text-[8px] uppercase tracking-[0.22em] text-bone/30">{stat.label}</dt>
-                    <dd className="mt-1.5 font-display text-[1.45rem] font-semibold leading-none text-bone/90">
+                    <dt className="text-[8px] uppercase tracking-[0.22em] text-label">{stat.label}</dt>
+                    <dd className="mt-1.5 font-display text-[1.45rem] font-semibold leading-none text-bone">
                       {stat.value.toLocaleString()}
                     </dd>
                   </div>
@@ -176,11 +176,11 @@ export default function Library() {
               return (
                 <div key={shelf.key}>
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="flex items-center gap-1.5 text-[8.5px] uppercase tracking-[0.16em] text-bone/35">
+                    <span className="flex items-center gap-1.5 text-[8.5px] uppercase tracking-[0.16em] text-label">
                       <span className={cn('h-1 w-1 rounded-full', shelf.dot)} />
                       {shelf.label}
                     </span>
-                    <span className="font-display text-[11px] text-bone/70">{shelf.count}</span>
+                    <span className="font-display text-[11px] text-secondary">{shelf.count}</span>
                   </div>
                   <div className="mt-2 h-[2px] w-full overflow-hidden bg-white/[0.07]">
                     <motion.div
@@ -214,7 +214,7 @@ export default function Library() {
                       onClick={() => setTab(option.key)}
                       className={cn(
                         'relative shrink-0 rounded-full px-3 py-1.5 text-[9px] uppercase tracking-[0.14em] transition',
-                        active ? 'text-bone' : 'text-bone/40 hover:text-bone/75',
+                        active ? 'text-bone' : 'text-tertiary hover:text-secondary',
                       )}
                     >
                       {active && (
@@ -226,7 +226,7 @@ export default function Library() {
                       )}
                       <span className="relative">
                         {option.label}
-                        <span className="ml-1.5 text-bone/30">{countFor(option.key)}</span>
+                        <span className="ml-1.5 text-label">{countFor(option.key)}</span>
                       </span>
                     </button>
                   )
@@ -236,7 +236,7 @@ export default function Library() {
               <div className="relative w-full lg:w-[236px]">
                 <Search
                   size={13}
-                  className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-bone/30"
+                  className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-label"
                 />
                 <input
                   type="search"
@@ -244,14 +244,14 @@ export default function Library() {
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder="Search your library"
                   aria-label="Search your library"
-                  className="h-9 w-full rounded-full border border-white/10 bg-white/[0.03] pl-8 pr-8 text-[11px] text-bone/80 placeholder:text-bone/25 focus:border-lav/45 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+                  className="h-9 w-full rounded-full border border-white/10 bg-white/[0.03] pl-8 pr-8 text-[11px] text-bone placeholder:text-label focus:border-lav/45 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
                 />
                 {query && (
                   <button
                     type="button"
                     onClick={() => setQuery('')}
                     aria-label="Clear library search"
-                    className="absolute right-2.5 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full text-bone/35 transition hover:text-bone"
+                    className="absolute right-2.5 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full text-label transition hover:text-bone"
                   >
                     <Close size={11} />
                   </button>
@@ -260,7 +260,7 @@ export default function Library() {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-[8.5px] uppercase tracking-[0.2em] text-bone/25">
+              <p className="text-[8.5px] uppercase tracking-[0.2em] text-label">
                 {visible.length} {visible.length === 1 ? 'title' : 'titles'} on view
               </p>
               <div className="flex items-center gap-1.5">
@@ -268,7 +268,7 @@ export default function Library() {
                   value={genre}
                   onChange={(event) => setGenre(event.target.value)}
                   aria-label="Filter library by genre"
-                  className="cursor-pointer rounded-full border border-white/10 bg-ink px-3 py-1.5 text-[8.5px] uppercase tracking-[0.12em] text-bone/55 focus:border-lav/45 focus:outline-none"
+                  className="cursor-pointer rounded-full border border-white/10 bg-ink px-3 py-1.5 text-[8.5px] uppercase tracking-[0.12em] text-tertiary focus:border-lav/45 focus:outline-none"
                 >
                   <option value="all" className="bg-ink text-bone">
                     All genres
@@ -283,7 +283,7 @@ export default function Library() {
                   value={sort}
                   onChange={(event) => setSort(event.target.value as SortKey)}
                   aria-label="Sort library"
-                  className="cursor-pointer rounded-full border border-white/10 bg-ink px-3 py-1.5 text-[8.5px] uppercase tracking-[0.12em] text-bone/55 focus:border-lav/45 focus:outline-none"
+                  className="cursor-pointer rounded-full border border-white/10 bg-ink px-3 py-1.5 text-[8.5px] uppercase tracking-[0.12em] text-tertiary focus:border-lav/45 focus:outline-none"
                 >
                   {SORTS.map((option) => (
                     <option key={option.key} value={option.key} className="bg-ink text-bone">
@@ -302,13 +302,13 @@ export default function Library() {
           <div className="relative overflow-hidden rounded-sm border border-white/[0.08] bg-charcoal/30 px-6 py-20 text-center">
             <div className="pointer-events-none absolute left-1/2 top-0 h-[280px] w-[420px] -translate-x-1/2 rounded-full bg-purple/15 blur-[100px]" />
             <div className="relative">
-              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-lav/25 text-lav/70">
+              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-lav/25 text-lav">
                 <Bookmark size={22} />
               </span>
               <h2 className="mt-6 font-display text-2xl font-semibold tracking-[-0.02em] text-bone">
                 Nothing on the shelf yet.
               </h2>
-              <p className="mx-auto mt-2 max-w-sm text-xs leading-relaxed text-bone/40">
+              <p className="mx-auto mt-2 max-w-sm text-xs leading-relaxed text-tertiary">
                 Save a title from anywhere in ANIORA and it will appear here with its own thread —
                 episodes, score and shelf included.
               </p>
@@ -322,8 +322,8 @@ export default function Library() {
           </div>
         ) : visible.length === 0 ? (
           <div className="rounded-sm border border-white/[0.08] px-6 py-16 text-center">
-            <p className="font-serif text-2xl italic text-bone/60">Nothing matches this shelf.</p>
-            <p className="mx-auto mt-2 max-w-sm text-xs leading-relaxed text-bone/35">
+            <p className="font-serif text-2xl italic text-secondary">Nothing matches this shelf.</p>
+            <p className="mx-auto mt-2 max-w-sm text-xs leading-relaxed text-label">
               {filtersActive
                 ? `No saved title is ${genre !== 'all' ? `tagged ${genre} and ` : ''}matching “${search.trim()}”.`
                 : `Nothing is filed under “${tab === 'favorites' ? 'favorites' : STATUS_META[tab as LibraryStatus]?.label}” yet.`}
@@ -337,7 +337,7 @@ export default function Library() {
                     setSearch('')
                     setGenre('all')
                   }}
-                  className="rounded-full border border-white/15 px-5 py-2 text-[9.5px] uppercase tracking-[0.18em] text-bone/70 transition hover:border-lav/45 hover:text-bone"
+                  className="rounded-full border border-white/15 px-5 py-2 text-[9.5px] uppercase tracking-[0.18em] text-secondary transition hover:border-lav/45 hover:text-bone"
                 >
                   Clear filters
                 </button>
@@ -363,13 +363,13 @@ export default function Library() {
 
         {entries.length > 0 && (
           <div className="mt-16 flex flex-col items-start gap-4 border-t border-white/[0.07] pt-7 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-[9px] uppercase tracking-[0.2em] text-bone/25">
+            <p className="text-[9px] uppercase tracking-[0.2em] text-label">
               Stored on this device · no account required
             </p>
             <div className="flex items-center gap-3">
               {confirmClear ? (
                 <>
-                  <span className="text-[9px] uppercase tracking-[0.16em] text-bone/50">
+                  <span className="text-[9px] uppercase tracking-[0.16em] text-tertiary">
                     Remove every title?
                   </span>
                   <button
@@ -385,7 +385,7 @@ export default function Library() {
                   <button
                     type="button"
                     onClick={() => setConfirmClear(false)}
-                    className="text-[9px] uppercase tracking-[0.16em] text-bone/40 transition hover:text-bone"
+                    className="text-[9px] uppercase tracking-[0.16em] text-tertiary transition hover:text-bone"
                   >
                     Cancel
                   </button>
@@ -394,7 +394,7 @@ export default function Library() {
                 <button
                   type="button"
                   onClick={() => setConfirmClear(true)}
-                  className="flex items-center gap-2 text-[9px] uppercase tracking-[0.16em] text-bone/25 transition hover:text-bone/60"
+                  className="flex items-center gap-2 text-[9px] uppercase tracking-[0.16em] text-label transition hover:text-secondary"
                 >
                   <Trash size={11} /> Clear library
                 </button>

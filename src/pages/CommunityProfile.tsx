@@ -41,8 +41,8 @@ function ToggleRow({
       className="flex w-full items-start justify-between gap-4 border-b border-white/[0.06] py-3 text-left last:border-0"
     >
       <span>
-        <span className="block text-[10.5px] text-bone/70">{label}</span>
-        <span className="mt-0.5 block text-[9px] leading-relaxed text-bone/25">{note}</span>
+        <span className="block text-[10.5px] text-secondary">{label}</span>
+        <span className="mt-0.5 block text-[9px] leading-relaxed text-label">{note}</span>
       </span>
       <span
         className={cn(
@@ -138,12 +138,12 @@ export default function CommunityProfile() {
       <div className="shell flex min-h-[70vh] flex-col items-center justify-center py-24 text-center">
         <p className="eyebrow mb-3">Community profile</p>
         <h1 className="font-display text-3xl font-semibold text-bone">Nothing public here</h1>
-        <p className="mt-3 max-w-sm text-[11.5px] leading-relaxed text-bone/40">
+        <p className="mt-3 max-w-sm text-[11.5px] leading-relaxed text-tertiary">
           {error || 'This member keeps their community profile private.'}
         </p>
         <Link
           to="/community"
-          className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-[9px] uppercase tracking-[0.18em] text-bone/65 hover:border-lav/45"
+          className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-[9px] uppercase tracking-[0.18em] text-secondary hover:border-lav/45"
         >
           <ArrowLeft size={11} /> Community
         </Link>
@@ -176,12 +176,12 @@ export default function CommunityProfile() {
                 <h1 className="mt-2 font-display text-[clamp(1.8rem,4vw,3rem)] font-bold leading-none tracking-[-0.03em] text-bone">
                   {profile.user.name}
                 </h1>
-                <p className="mt-2 flex flex-wrap items-center gap-2 text-[8.5px] uppercase tracking-[0.16em] text-bone/30">
+                <p className="mt-2 flex flex-wrap items-center gap-2 text-[8.5px] uppercase tracking-[0.16em] text-label">
                   <span>member since {new Date(profile.memberSince).toLocaleDateString(undefined, { month: 'short', year: 'numeric' })}</span>
-                  {profile.user.role === 'admin' && <span className="text-lav/70">Archivist</span>}
-                  {!profile.settings.public && <span className="text-ember/60">private profile</span>}
+                  {profile.user.role === 'admin' && <span className="text-lav">Archivist</span>}
+                  {!profile.settings.public && <span className="text-ember">private profile</span>}
                 </p>
-                {profile.bio && <p className="mt-2 max-w-lg font-serif text-sm italic text-bone/45">{profile.bio}</p>}
+                {profile.bio && <p className="mt-2 max-w-lg font-serif text-sm italic text-tertiary">{profile.bio}</p>}
               </div>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -199,7 +199,7 @@ export default function CommunityProfile() {
                     'rounded-full border px-4 py-2 text-[8.5px] uppercase tracking-[0.16em] transition',
                     profile.blocked
                       ? 'border-lav/40 text-lav'
-                      : 'border-white/12 text-bone/40 hover:border-ember/35 hover:text-ember',
+                      : 'border-white/12 text-tertiary hover:border-ember/35 hover:text-ember',
                   )}
                 >
                   {profile.blocked ? 'Unblock member' : 'Block member'}
@@ -207,7 +207,7 @@ export default function CommunityProfile() {
               ) : null}
               <Link
                 to="/community"
-                className="rounded-full border border-white/12 px-4 py-2 text-[8.5px] uppercase tracking-[0.16em] text-bone/45 hover:text-bone"
+                className="rounded-full border border-white/12 px-4 py-2 text-[8.5px] uppercase tracking-[0.16em] text-tertiary hover:text-bone"
               >
                 Community
               </Link>
@@ -223,8 +223,8 @@ export default function CommunityProfile() {
               { label: 'Reactions', value: profile.stats.reactionsGiven },
             ].map((stat) => (
               <div key={stat.label}>
-                <p className="font-display text-2xl font-semibold leading-none text-bone/90">{stat.value}</p>
-                <p className="mt-1.5 text-[8px] uppercase tracking-[0.18em] text-bone/25">{stat.label}</p>
+                <p className="font-display text-2xl font-semibold leading-none text-bone">{stat.value}</p>
+                <p className="mt-1.5 text-[8px] uppercase tracking-[0.18em] text-label">{stat.label}</p>
               </div>
             ))}
           </div>
@@ -233,7 +233,7 @@ export default function CommunityProfile() {
 
       <div className="shell mt-8">
         {notice && (
-          <p role="status" className="mb-5 rounded-sm border border-lav/25 bg-lav/[0.05] px-4 py-3 text-[11px] text-lav/85">
+          <p role="status" className="mb-5 rounded-sm border border-lav/25 bg-lav/[0.05] px-4 py-3 text-[11px] text-lav">
             {notice}
           </p>
         )}
@@ -246,7 +246,7 @@ export default function CommunityProfile() {
         {editing && profile.self && (
           <section className="mb-6 rounded-[6px] border border-lav/20 bg-lav/[0.02] p-5">
             <p className="eyebrow mb-2">Privacy controls</p>
-            <p className="text-[10.5px] leading-relaxed text-bone/35">
+            <p className="text-[10.5px] leading-relaxed text-label">
               These switches control the public community page only. Your ANIORA account and shelf
               stay yours.
             </p>
@@ -278,25 +278,25 @@ export default function CommunityProfile() {
             </div>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <label>
-                <span className="mb-1 block text-[8px] uppercase tracking-[0.18em] text-bone/35">
+                <span className="mb-1 block text-[8px] uppercase tracking-[0.18em] text-label">
                   Favorite anime (comma separated)
                 </span>
                 <input
                   value={favorites}
                   onChange={(event) => setFavorites(event.target.value)}
                   placeholder="Frieren, Monogatari, …"
-                  className="w-full rounded-sm border border-white/12 bg-[#0b0911] px-3 py-2.5 text-[12px] text-bone/80 focus:border-lav/45 focus:outline-none"
+                  className="w-full rounded-sm border border-white/12 bg-[#0b0911] px-3 py-2.5 text-[12px] text-bone focus:border-lav/45 focus:outline-none"
                 />
               </label>
               <label>
-                <span className="mb-1 block text-[8px] uppercase tracking-[0.18em] text-bone/35">
+                <span className="mb-1 block text-[8px] uppercase tracking-[0.18em] text-label">
                   Favorite characters
                 </span>
                 <input
                   value={characters}
                   onChange={(event) => setCharacters(event.target.value)}
                   placeholder="Frieren, Luffy, …"
-                  className="w-full rounded-sm border border-white/12 bg-[#0b0911] px-3 py-2.5 text-[12px] text-bone/80 focus:border-lav/45 focus:outline-none"
+                  className="w-full rounded-sm border border-white/12 bg-[#0b0911] px-3 py-2.5 text-[12px] text-bone focus:border-lav/45 focus:outline-none"
                 />
               </label>
             </div>
@@ -320,18 +320,18 @@ export default function CommunityProfile() {
                 </div>
               </div>
               {profile.favorites.anime.length === 0 && profile.favorites.characters.length === 0 ? (
-                <p className="mt-4 text-[11px] leading-relaxed text-bone/30">
+                <p className="mt-4 text-[11px] leading-relaxed text-label">
                   No favorites listed yet.
                 </p>
               ) : (
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {profile.favorites.anime.map((item) => (
-                    <span key={item} className="rounded-full border border-lav/20 bg-lav/[0.05] px-3 py-1 text-[9px] uppercase tracking-[0.12em] text-lav/80">
+                    <span key={item} className="rounded-full border border-lav/20 bg-lav/[0.05] px-3 py-1 text-[9px] uppercase tracking-[0.12em] text-lav">
                       {item}
                     </span>
                   ))}
                   {profile.favorites.characters.map((item) => (
-                    <span key={item} className="rounded-full border border-ember/20 bg-ember/[0.04] px-3 py-1 text-[9px] uppercase tracking-[0.12em] text-ember/80">
+                    <span key={item} className="rounded-full border border-ember/20 bg-ember/[0.04] px-3 py-1 text-[9px] uppercase tracking-[0.12em] text-ember">
                       {item}
                     </span>
                   ))}
@@ -345,12 +345,12 @@ export default function CommunityProfile() {
                   <p className="eyebrow mb-1.5">Public list</p>
                   <h2 className="font-display text-xl font-semibold text-bone">On the shelf</h2>
                 </div>
-                <span className="text-[8px] uppercase tracking-[0.14em] text-bone/20">
+                <span className="text-[8px] uppercase tracking-[0.14em] text-label">
                   {profile.settings.showLibrary || profile.self ? `${profile.library.length} shown` : 'hidden'}
                 </span>
               </div>
               {profile.library.length === 0 ? (
-                <p className="mt-4 text-[11px] leading-relaxed text-bone/30">
+                <p className="mt-4 text-[11px] leading-relaxed text-label">
                   {profile.settings.showLibrary || profile.self
                     ? 'Nothing on the public shelf yet.'
                     : 'This member keeps their library private.'}
@@ -368,13 +368,13 @@ export default function CommunityProfile() {
                             imgClassName="transition duration-700 group-hover:scale-105"
                           />
                         ) : (
-                          <div className="flex h-full items-center justify-center text-lav/30">
+                          <div className="flex h-full items-center justify-center text-lav">
                             <Film size={16} />
                           </div>
                         )}
                       </div>
-                      <p className="mt-1.5 truncate text-[9.5px] text-bone/55 group-hover:text-lav">{entry.title}</p>
-                      <p className="text-[7.5px] uppercase tracking-[0.12em] text-bone/20">
+                      <p className="mt-1.5 truncate text-[9.5px] text-tertiary group-hover:text-lav">{entry.title}</p>
+                      <p className="text-[7.5px] uppercase tracking-[0.12em] text-label">
                         {entry.status} · {entry.progress}{entry.episodes ? `/${entry.episodes}` : ''}
                       </p>
                     </Link>
@@ -391,7 +391,7 @@ export default function CommunityProfile() {
                 </div>
               </div>
               {profile.activity.length === 0 ? (
-                <p className="mt-4 text-[11px] leading-relaxed text-bone/30">
+                <p className="mt-4 text-[11px] leading-relaxed text-label">
                   {profile.settings.showActivity || profile.self
                     ? 'No visible comments yet.'
                     : 'This member keeps their activity private.'}
@@ -400,10 +400,10 @@ export default function CommunityProfile() {
                 <ul className="mt-2">
                   {profile.activity.map((item) => (
                     <li key={item.id} className="border-b border-white/[0.05] py-3">
-                      <p className="text-[8px] uppercase tracking-[0.14em] text-bone/25">
+                      <p className="text-[8px] uppercase tracking-[0.14em] text-label">
                         {item.title} · {timeAgo(Date.parse(item.createdAt))}
                       </p>
-                      <p className="mt-1 line-clamp-2 text-[11.5px] leading-relaxed text-bone/50">{item.excerpt}</p>
+                      <p className="mt-1 line-clamp-2 text-[11.5px] leading-relaxed text-tertiary">{item.excerpt}</p>
                       <Link
                         to={
                           item.debateSlug
@@ -412,7 +412,7 @@ export default function CommunityProfile() {
                               ? titleHref(item.animeId)
                               : '/community'
                         }
-                        className="mt-1 inline-flex items-center gap-1 text-[8px] uppercase tracking-[0.14em] text-lav/45 hover:text-lav"
+                        className="mt-1 inline-flex items-center gap-1 text-[8px] uppercase tracking-[0.14em] text-lav hover:text-lav"
                       >
                         Open thread <ArrowRight size={9} />
                       </Link>
@@ -427,7 +427,7 @@ export default function CommunityProfile() {
             <section className="rounded-[6px] border border-white/[0.08] p-5">
               <p className="eyebrow mb-3">Badges</p>
               {profile.badges.length === 0 ? (
-                <p className="text-[10.5px] leading-relaxed text-bone/30">
+                <p className="text-[10.5px] leading-relaxed text-label">
                   No badges yet. They unlock from real activity: comments, arguments, votes,
                   completed titles, hosted rooms and filed requests.
                 </p>
@@ -435,14 +435,14 @@ export default function CommunityProfile() {
                 <ul className="space-y-2.5">
                   {profile.badges.map((badge) => (
                     <li key={badge.id} className="flex items-start gap-2.5">
-                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-lav/25 bg-lav/[0.06] text-lav/70">
+                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-lav/25 bg-lav/[0.06] text-lav">
                         <Star size={10} />
                       </span>
                       <span>
-                        <span className="block text-[10px] font-semibold uppercase tracking-[0.1em] text-bone/65">
+                        <span className="block text-[10px] font-semibold uppercase tracking-[0.1em] text-secondary">
                           {badge.label}
                         </span>
-                        <span className="block text-[9px] leading-relaxed text-bone/25">{badge.line}</span>
+                        <span className="block text-[9px] leading-relaxed text-label">{badge.line}</span>
                       </span>
                     </li>
                   ))}
@@ -452,13 +452,13 @@ export default function CommunityProfile() {
 
             <section className="rounded-[6px] border border-white/[0.08] p-5">
               <p className="eyebrow mb-2">Safety</p>
-              <p className="text-[10px] leading-relaxed text-bone/35">
+              <p className="text-[10px] leading-relaxed text-label">
                 Blocking hides a member's comments and room messages from your view. Use the report
                 action inside any comment to send it to the moderation queue.
               </p>
               <Link
                 to="/community/guidelines"
-                className="mt-3 inline-flex items-center gap-1.5 text-[8.5px] uppercase tracking-[0.14em] text-lav/55 hover:text-lav"
+                className="mt-3 inline-flex items-center gap-1.5 text-[8.5px] uppercase tracking-[0.14em] text-lav hover:text-lav"
               >
                 Community guidelines <ArrowRight size={10} />
               </Link>
@@ -466,10 +466,10 @@ export default function CommunityProfile() {
 
             {profile.self && (
               <section className="rounded-[6px] border border-lav/20 bg-lav/[0.03] p-5">
-                <p className="flex items-center gap-2 text-[8px] uppercase tracking-[0.16em] text-lav/70">
+                <p className="flex items-center gap-2 text-[8px] uppercase tracking-[0.16em] text-lav">
                   <Check size={10} /> This is your public page
                 </p>
-                <p className="mt-2 text-[10px] leading-relaxed text-bone/35">
+                <p className="mt-2 text-[10px] leading-relaxed text-label">
                   Others see exactly what is rendered here. Toggle privacy to change it.
                 </p>
                 <button

@@ -19,11 +19,11 @@ import { TrailerModal } from '../ui/TrailerModal'
  * scene with the wrong title.
  */
 const ART_BY_ID: Record<number, string> = {
-  1735: '/art/hero-1.jpg',
-  16498: '/art/hero-2.jpg',
-  113415: '/art/hero-3.jpg',
-  154587: '/art/hero-4.jpg',
-  101922: '/art/hero-5.jpg',
+  1735: '/art/hero-1.webp',
+  16498: '/art/hero-2.webp',
+  113415: '/art/hero-3.webp',
+  154587: '/art/hero-4.webp',
+  101922: '/art/hero-5.webp',
 }
 
 const EASE = [0.22, 1, 0.36, 1] as const
@@ -141,8 +141,8 @@ export function Hero({ featured }: { featured: Anime[] }) {
   const ownerMedia = active ? media[String(active.id)] : undefined
   const fallbackArt =
     active?.id != null
-      ? ART_BY_ID[active.id] ?? active.bannerImage ?? active.coverImage.extraLarge ?? '/art/hero-1.jpg'
-      : '/art/hero-1.jpg'
+      ? ART_BY_ID[active.id] ?? active.bannerImage ?? active.coverImage.extraLarge ?? '/art/hero-1.webp'
+      : '/art/hero-1.webp'
   const ownerImage = ownerMedia?.type === 'image' ? ownerMedia.url : null
   const showVideo = ownerMedia?.type === 'video' && !videoFailed
 
@@ -320,7 +320,7 @@ export function Hero({ featured }: { featured: Anime[] }) {
             onClick={() => setVideoPlaying((value) => !value)}
             aria-label={videoPlaying ? 'Pause background video' : 'Play background video'}
             title={videoPlaying ? 'Pause background video' : 'Play background video'}
-            className="flex h-9 items-center gap-2 rounded-full border border-white/15 bg-ink/40 px-3 text-[9px] uppercase tracking-[0.18em] text-bone/70 backdrop-blur transition hover:border-lav/45 hover:text-bone"
+            className="flex h-9 items-center gap-2 rounded-full border border-white/15 bg-ink/40 px-3 text-[9px] uppercase tracking-[0.18em] text-secondary backdrop-blur transition hover:border-lav/45 hover:text-bone"
           >
             {videoPlaying ? <Pause size={11} /> : <Play size={10} />}
             <span className="hidden sm:inline">{videoPlaying ? 'Pause scene' : 'Play scene'}</span>
@@ -346,11 +346,11 @@ export function Hero({ featured }: { featured: Anime[] }) {
                     <Sparkle size={11} /> Featured orbit
                   </span>
                   <span className="h-px w-8 bg-white/20" />
-                  <span className="font-mono text-[10px] tracking-[0.22em] text-bone/35">
+                  <span className="font-mono text-[10px] tracking-[0.22em] text-label">
                     {String(index + 1).padStart(2, '0')} / {String(featured.length).padStart(2, '0')}
                   </span>
                   {active.seasonYear && (
-                    <span className="text-[10px] uppercase tracking-[0.22em] text-bone/35">
+                    <span className="text-[10px] uppercase tracking-[0.22em] text-label">
                       {active.seasonYear}
                     </span>
                   )}
@@ -367,7 +367,7 @@ export function Hero({ featured }: { featured: Anime[] }) {
 
                 {originalTitle && (
                   <FadeLine delay={0.5} className="mt-4">
-                    <p className="font-serif text-sm italic tracking-[0.08em] text-bone/35">
+                    <p className="font-serif text-sm italic tracking-[0.08em] text-label">
                       {originalTitle}
                       {active.studios?.nodes?.[0] ? ` — ${active.studios.nodes[0].name}` : ''}
                     </p>
@@ -376,9 +376,9 @@ export function Hero({ featured }: { featured: Anime[] }) {
 
                 <FadeLine delay={0.56} className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
                   {score && (
-                    <span className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-bone/90">
+                    <span className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-bone">
                       <Star size={12} className="text-ember" /> {score}
-                      <span className="font-normal text-bone/35">/ 10</span>
+                      <span className="font-normal text-label">/ 10</span>
                     </span>
                   )}
                   {[
@@ -391,7 +391,7 @@ export function Hero({ featured }: { featured: Anime[] }) {
                     .map((item) => (
                       <span
                         key={String(item)}
-                        className="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-bone/45"
+                        className="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-tertiary"
                       >
                         <span className="h-1 w-1 rounded-full bg-lav/40" />
                         {item}
@@ -409,7 +409,7 @@ export function Hero({ featured }: { featured: Anime[] }) {
                 </FadeLine>
 
                 <FadeLine delay={0.63}>
-                  <p className="mt-5 max-w-[520px] text-[13.5px] leading-relaxed text-bone/60 line-clamp-3">
+                  <p className="mt-5 max-w-[520px] text-[13.5px] leading-relaxed text-secondary line-clamp-3">
                     {synopsis || 'A story still being written. Open the archive for the full record.'}
                   </p>
                 </FadeLine>
@@ -444,7 +444,7 @@ export function Hero({ featured }: { featured: Anime[] }) {
                     <button
                       type="button"
                       onClick={goDiscover}
-                      className="group ml-1 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-bone/55 transition hover:text-bone"
+                      className="group ml-1 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-tertiary transition hover:text-bone"
                     >
                       Explore anime
                       <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" />
@@ -452,7 +452,7 @@ export function Hero({ featured }: { featured: Anime[] }) {
                   )}
                   <Link
                     to={`/anime/${active.id}`}
-                    className="group inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-bone/55 transition hover:text-bone"
+                    className="group inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-tertiary transition hover:text-bone"
                   >
                     View details
                     <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" />
@@ -464,7 +464,7 @@ export function Hero({ featured }: { featured: Anime[] }) {
                     <Link
                       key={genre}
                       to={`/discover?genre=${encodeURIComponent(genre)}`}
-                      className="rounded-full border border-white/[0.12] px-3 py-1 text-[9px] uppercase tracking-[0.2em] text-bone/50 transition hover:border-lav/45 hover:text-bone"
+                      className="rounded-full border border-white/[0.12] px-3 py-1 text-[9px] uppercase tracking-[0.2em] text-tertiary transition hover:border-lav/45 hover:text-bone"
                     >
                       {genre}
                     </Link>
@@ -504,21 +504,21 @@ export function Hero({ featured }: { featured: Anime[] }) {
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-transparent" />
               <div className="absolute inset-x-4 bottom-4 flex items-end justify-between">
                 <div>
-                  <p className="text-[9px] uppercase tracking-[0.26em] text-bone/45">Now featuring</p>
-                  <p className="mt-1 font-serif text-lg italic leading-tight text-bone/90">
+                  <p className="text-[9px] uppercase tracking-[0.26em] text-tertiary">Now featuring</p>
+                  <p className="mt-1 font-serif text-lg italic leading-tight text-bone">
                     {active.title.romaji}
                   </p>
                 </div>
-                <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-ink/40 text-bone/80 backdrop-blur">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-ink/40 text-bone backdrop-blur">
                   <ArrowRight size={14} />
                 </span>
               </div>
             </Link>
             <div className="mt-4 flex items-start gap-3 border-l border-white/12 pl-3">
-              <p className="text-[9px] uppercase leading-relaxed tracking-[0.2em] text-bone/30">
+              <p className="text-[9px] uppercase leading-relaxed tracking-[0.2em] text-label">
                 Curated by ANIORA
                 <br />
-                <span className="text-bone/50">{active.genres.slice(0, 2).join(' · ')}</span>
+                <span className="text-tertiary">{active.genres.slice(0, 2).join(' · ')}</span>
               </p>
             </div>
           </motion.div>
@@ -540,11 +540,11 @@ export function Hero({ featured }: { featured: Anime[] }) {
                   aria-current={isActive}
                   className={cn(
                     'group relative flex min-w-[132px] shrink-0 flex-col gap-2.5 px-3 pb-2 pt-1 text-left transition-colors',
-                    isActive ? 'text-bone' : 'text-bone/40 hover:text-bone/75',
+                    isActive ? 'text-bone' : 'text-tertiary hover:text-secondary',
                   )}
                 >
                   <span className="flex items-baseline gap-2">
-                    <span className="font-mono text-[9px] tracking-[0.2em] text-lav/60">
+                    <span className="font-mono text-[9px] tracking-[0.2em] text-lav">
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <span className="max-w-[124px] truncate text-[10px] font-medium uppercase tracking-[0.14em]">
@@ -576,7 +576,7 @@ export function Hero({ featured }: { featured: Anime[] }) {
           <button
             type="button"
             onClick={goDiscover}
-            className="group flex items-center gap-3 self-start pb-2 text-[9px] uppercase tracking-[0.26em] text-bone/40 transition hover:text-bone md:self-auto"
+            className="group flex items-center gap-3 self-start pb-2 text-[9px] uppercase tracking-[0.26em] text-tertiary transition hover:text-bone md:self-auto"
           >
             Enter the universe
             <span className="relative block h-8 w-px overflow-hidden bg-white/15">

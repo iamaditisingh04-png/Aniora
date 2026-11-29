@@ -391,12 +391,12 @@ export function VideoPlayer({
 
       {error && (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-ink/85 px-6 text-center">
-          <p className="max-w-sm font-serif text-xl italic text-bone/80">The stream stopped.</p>
-          <p className="max-w-md text-xs leading-relaxed text-bone/45">{error}</p>
+          <p className="max-w-sm font-serif text-xl italic text-bone">The stream stopped.</p>
+          <p className="max-w-md text-xs leading-relaxed text-tertiary">{error}</p>
           <button
             type="button"
             onClick={retry}
-            className="rounded-full border border-white/20 px-5 py-2 text-[9px] uppercase tracking-[0.18em] text-bone/75 hover:border-lav/50 hover:text-bone"
+            className="rounded-full border border-white/20 px-5 py-2 text-[9px] uppercase tracking-[0.18em] text-secondary hover:border-lav/50 hover:text-bone"
           >
             Retry source
           </button>
@@ -407,7 +407,7 @@ export function VideoPlayer({
         <motion.div
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="absolute left-4 top-4 rounded-full border border-white/15 bg-ink/75 px-3 py-1.5 text-[9px] uppercase tracking-[0.16em] text-bone/70 backdrop-blur"
+          className="absolute left-4 top-4 rounded-full border border-white/15 bg-ink/75 px-3 py-1.5 text-[9px] uppercase tracking-[0.16em] text-secondary backdrop-blur"
         >
           Resumed at {formatTime(resumedAt)}
         </motion.div>
@@ -438,7 +438,7 @@ export function VideoPlayer({
           />
         </div>
 
-        <div className="flex items-center gap-2 text-bone/80">
+        <div className="flex items-center gap-2 text-bone">
           <button
             type="button"
             onClick={togglePlay}
@@ -462,7 +462,7 @@ export function VideoPlayer({
               if (video) video.muted = !video.muted
             }}
             aria-label={muted ? 'Unmute' : 'Mute'}
-            className="hidden h-8 w-8 items-center justify-center rounded-full text-bone/70 hover:text-bone sm:flex"
+            className="hidden h-8 w-8 items-center justify-center rounded-full text-secondary hover:text-bone sm:flex"
           >
             {muted || volume === 0 ? (
               <span className="text-[10px]">MUTE</span>
@@ -482,7 +482,7 @@ export function VideoPlayer({
             className="hidden w-20 cursor-pointer accent-lav sm:block"
           />
 
-          <span className="ml-1 font-mono text-[10px] tabular-nums text-bone/60">
+          <span className="ml-1 font-mono text-[10px] tabular-nums text-secondary">
             {formatTime(current)} / {formatTime(duration)}
           </span>
 
@@ -492,7 +492,7 @@ export function VideoPlayer({
                 type="button"
                 onClick={onPrevious}
                 aria-label="Previous episode"
-                className="flex h-8 w-8 items-center justify-center rounded-full text-bone/70 hover:bg-white/10 hover:text-bone"
+                className="flex h-8 w-8 items-center justify-center rounded-full text-secondary hover:bg-white/10 hover:text-bone"
               >
                 <ArrowLeft size={14} />
               </button>
@@ -502,7 +502,7 @@ export function VideoPlayer({
                 type="button"
                 onClick={onNext}
                 aria-label="Next episode"
-                className="flex h-8 w-8 items-center justify-center rounded-full text-bone/70 hover:bg-white/10 hover:text-bone"
+                className="flex h-8 w-8 items-center justify-center rounded-full text-secondary hover:bg-white/10 hover:text-bone"
               >
                 <ArrowRight size={14} />
               </button>
@@ -515,7 +515,7 @@ export function VideoPlayer({
                 aria-label="Playback settings and subtitles"
                 aria-expanded={showSettings}
                 className={cn(
-                  'flex h-8 w-8 items-center justify-center rounded-full text-bone/70 hover:bg-white/10 hover:text-bone',
+                  'flex h-8 w-8 items-center justify-center rounded-full text-secondary hover:bg-white/10 hover:text-bone',
                   showSettings && 'bg-white/10 text-bone',
                 )}
               >
@@ -530,12 +530,12 @@ export function VideoPlayer({
                     className="absolute bottom-10 right-0 z-20 w-56 rounded-[6px] border border-white/12 bg-[#0d0a13] p-3 shadow-2xl"
                   >
                     <div className="mb-2 flex items-center justify-between">
-                      <span className="text-[9px] uppercase tracking-[0.2em] text-bone/40">Speed</span>
+                      <span className="text-[9px] uppercase tracking-[0.2em] text-tertiary">Speed</span>
                       <select
                         value={rate}
                         onChange={(event) => setRate(Number(event.target.value))}
                         aria-label="Playback speed"
-                        className="rounded-sm border border-white/12 bg-ink px-2 py-1 text-[11px] text-bone/80"
+                        className="rounded-sm border border-white/12 bg-ink px-2 py-1 text-[11px] text-bone"
                       >
                         {RATES.map((option) => (
                           <option key={option} value={option}>
@@ -545,7 +545,7 @@ export function VideoPlayer({
                       </select>
                     </div>
                     <div>
-                      <span className="mb-1 block text-[9px] uppercase tracking-[0.2em] text-bone/40">
+                      <span className="mb-1 block text-[9px] uppercase tracking-[0.2em] text-tertiary">
                         Subtitles
                       </span>
                       <div className="max-h-40 space-y-0.5 overflow-y-auto">
@@ -556,7 +556,7 @@ export function VideoPlayer({
                             'block w-full rounded-sm px-2 py-1.5 text-left text-[11px]',
                             activeSubtitle === 'off'
                               ? 'bg-white/10 text-bone'
-                              : 'text-bone/60 hover:bg-white/5',
+                              : 'text-secondary hover:bg-white/5',
                           )}
                         >
                           Off
@@ -570,14 +570,14 @@ export function VideoPlayer({
                               'block w-full rounded-sm px-2 py-1.5 text-left text-[11px]',
                               activeSubtitle === track.id
                                 ? 'bg-white/10 text-bone'
-                                : 'text-bone/60 hover:bg-white/5',
+                                : 'text-secondary hover:bg-white/5',
                             )}
                           >
-                            {track.label} <span className="text-bone/30">({track.language})</span>
+                            {track.label} <span className="text-label">({track.language})</span>
                           </button>
                         ))}
                         {subtitles.length === 0 && (
-                          <p className="px-2 py-1 text-[10px] text-bone/35">
+                          <p className="px-2 py-1 text-[10px] text-label">
                             No subtitle tracks attached to this episode.
                           </p>
                         )}
@@ -592,7 +592,7 @@ export function VideoPlayer({
               type="button"
               onClick={() => void toggleFullscreen()}
               aria-label={fullscreen ? 'Exit fullscreen' : 'Fullscreen'}
-              className="flex h-8 w-8 items-center justify-center rounded-full text-bone/70 hover:bg-white/10 hover:text-bone"
+              className="flex h-8 w-8 items-center justify-center rounded-full text-secondary hover:bg-white/10 hover:text-bone"
             >
               {fullscreen ? <Close size={14} /> : <span className="text-[11px]">⤢</span>}
             </button>

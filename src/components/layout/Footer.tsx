@@ -41,10 +41,10 @@ export function Footer() {
         <div className="grid gap-14 lg:grid-cols-[1.15fr_0.85fr]">
           <div>
             <Logo className="mb-6" />
-            <p className="max-w-sm font-serif text-2xl italic leading-snug text-bone/70">
+            <p className="max-w-sm font-serif text-2xl italic leading-snug text-secondary">
               Your anime universe. Your story.
             </p>
-            <p className="mt-4 max-w-sm text-xs leading-relaxed text-bone/35">
+            <p className="mt-4 max-w-sm text-xs leading-relaxed text-label">
               ANIORA is a personal lens on the medium — a quiet place to find the next story that
               rearranges you, and to remember the ones that already did.
             </p>
@@ -67,7 +67,7 @@ export function Footer() {
                     <li key={link.label}>
                       <Link
                         to={link.to}
-                        className="text-[12.5px] text-bone/50 transition-colors hover:text-bone"
+                        className="text-[12.5px] text-tertiary transition-colors hover:text-bone"
                       >
                         {link.label}
                       </Link>
@@ -85,7 +85,7 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="mt-8 flex flex-col gap-4 border-t border-white/[0.07] py-6 text-[10px] uppercase tracking-[0.2em] text-bone/30 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-4 border-t border-white/[0.07] py-6 text-[10px] uppercase tracking-[0.2em] text-label sm:flex-row sm:items-center sm:justify-between">
           <span>© {new Date().getFullYear()} Aniora — a fan-made universe</span>
           <div className="flex items-center gap-5">
             <span>Cinematic discovery</span>

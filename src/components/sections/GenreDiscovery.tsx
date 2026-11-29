@@ -64,15 +64,15 @@ export function GenreDiscovery() {
                     <span className="block font-display text-[15px] font-semibold tracking-[-0.01em] text-bone md:text-[17px]">
                       {genre.name}
                     </span>
-                    <span className="mt-1 block font-serif text-[11.5px] italic text-bone/40">
+                    <span className="mt-1 block font-serif text-[11.5px] italic text-tertiary">
                       {genre.line}
                     </span>
                   </span>
                   <span className="relative flex items-center justify-between">
-                    <span className="text-[8.5px] uppercase tracking-[0.22em] text-bone/25">
+                    <span className="text-[8.5px] uppercase tracking-[0.22em] text-label">
                       Enter
                     </span>
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full border border-white/12 text-bone/40 transition duration-500 group-hover:border-lav/50 group-hover:text-lav">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full border border-white/12 text-tertiary transition duration-500 group-hover:border-lav/50 group-hover:text-lav">
                       <ArrowUpRight size={12} />
                     </span>
                   </span>

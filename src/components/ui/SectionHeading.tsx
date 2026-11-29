@@ -40,7 +40,7 @@ export function SectionHeading({
       >
         <div className="max-w-3xl">
           <div className="mb-4 flex items-center gap-4">
-            <span className="font-mono text-[10px] tracking-[0.3em] text-lav-dim/70">{index}</span>
+            <span className="font-mono text-[10px] tracking-[0.3em] text-lav-dim">{index}</span>
             <span className="eyebrow">{eyebrow}</span>
           </div>
           <motion.h2
@@ -53,7 +53,7 @@ export function SectionHeading({
             {title}
           </motion.h2>
           {description && (
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-bone/50">{description}</p>
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-tertiary">{description}</p>
           )}
         </div>
         {action && (

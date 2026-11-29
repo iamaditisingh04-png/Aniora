@@ -5,13 +5,13 @@ import { cn } from '../../lib/cn'
 type Variant = 'primary' | 'outline' | 'ghost' | 'subtle'
 
 const BASE =
-  'group/btn relative inline-flex select-none items-center justify-center gap-2.5 overflow-hidden rounded-full text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors duration-300 disabled:pointer-events-none disabled:opacity-40'
+  'group/btn relative inline-flex select-none items-center justify-center gap-2.5 overflow-hidden rounded-full text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors duration-300 disabled:pointer-events-none disabled:opacity-55'
 
 const VARIANTS: Record<Variant, string> = {
   primary: 'bg-bone text-ink hover:bg-white',
   outline: 'border border-white/18 text-bone hover:border-lav/55 hover:bg-white/[0.06]',
-  ghost: 'text-bone/80 hover:text-bone',
-  subtle: 'border border-white/10 bg-white/[0.04] text-bone/85 hover:bg-white/[0.08]',
+  ghost: 'text-bone hover:text-bone',
+  subtle: 'border border-white/10 bg-white/[0.04] text-bone hover:bg-white/[0.08]',
 }
 
 interface CommonProps {

@@ -60,7 +60,7 @@ export function WelcomeScreen({ signedIn, steps, onStart, onSkip }: WelcomeScree
       <div
         aria-hidden
         className="absolute inset-0 bg-cover bg-center opacity-45"
-        style={{ backgroundImage: "url('/art/hero-1.jpg')" }}
+        style={{ backgroundImage: "url('/art/hero-1.webp')" }}
       />
       <div
         aria-hidden
@@ -81,7 +81,7 @@ export function WelcomeScreen({ signedIn, steps, onStart, onSkip }: WelcomeScree
         type="button"
         onClick={onSkip}
         aria-label="Skip the welcome"
-        className="absolute right-5 top-5 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/12 text-bone/50 transition hover:border-lav/40 hover:text-bone"
+        className="absolute right-5 top-5 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/12 text-tertiary transition hover:border-lav/40 hover:text-bone"
       >
         <Close size={16} />
       </button>
@@ -92,7 +92,7 @@ export function WelcomeScreen({ signedIn, steps, onStart, onSkip }: WelcomeScree
         transition={{ duration: 0.9, ease: EASE, delay: 0.15 }}
         className="relative z-10 w-full max-w-3xl px-6 pb-10 pt-24 sm:px-10 sm:pb-16 sm:pt-20"
       >
-        <p className="flex items-center gap-2 text-[9px] uppercase tracking-[0.32em] text-lav/70">
+        <p className="flex items-center gap-2 text-[9px] uppercase tracking-[0.32em] text-lav">
           <Sparkle size={12} /> First visit · a short tour
         </p>
         <h1
@@ -103,7 +103,7 @@ export function WelcomeScreen({ signedIn, steps, onStart, onSkip }: WelcomeScree
           <span className="font-serif font-normal italic tracking-[-0.02em] text-lav">anime</span>{' '}
           universe.
         </h1>
-        <p className="mt-5 max-w-xl font-serif text-base italic leading-relaxed text-bone/55 sm:text-lg">
+        <p className="mt-5 max-w-xl font-serif text-base italic leading-relaxed text-tertiary sm:text-lg">
           Discover stories, find your next obsession, and build your own anime world.
         </p>
 
@@ -120,13 +120,13 @@ export function WelcomeScreen({ signedIn, steps, onStart, onSkip }: WelcomeScree
           <button
             type="button"
             onClick={onSkip}
-            className="h-12 rounded-full border border-white/15 px-7 text-[10px] uppercase tracking-[0.18em] text-bone/60 transition hover:border-lav/40 hover:text-bone"
+            className="h-12 rounded-full border border-white/15 px-7 text-[10px] uppercase tracking-[0.18em] text-secondary transition hover:border-lav/40 hover:text-bone"
           >
             Skip for now
           </button>
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-[8.5px] uppercase tracking-[0.2em] text-bone/30">
+        <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-[8.5px] uppercase tracking-[0.2em] text-label">
           <span>About 90 seconds</span>
           <span aria-hidden className="h-1 w-1 rounded-full bg-bone/20" />
           <span>{steps} steps</span>

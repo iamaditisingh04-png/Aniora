@@ -110,7 +110,7 @@ export function StickerPicker({
               <div>
                 <p className="eyebrow">ANIORA reactions</p>
                 <h2 className="mt-1.5 font-display text-xl font-semibold text-bone">{title}</h2>
-                <p className="mt-1 text-[10.5px] leading-relaxed text-bone/35">
+                <p className="mt-1 text-[10.5px] leading-relaxed text-label">
                   Original in-house sticker art. Favorites are saved to your account.
                 </p>
               </div>
@@ -118,7 +118,7 @@ export function StickerPicker({
                 type="button"
                 onClick={onClose}
                 aria-label="Close sticker picker"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/12 text-bone/55 hover:text-bone"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/12 text-tertiary hover:text-bone"
               >
                 <Close size={14} />
               </button>
@@ -134,7 +134,7 @@ export function StickerPicker({
                     'shrink-0 rounded-full border px-3 py-1.5 text-[9px] uppercase tracking-[0.16em] transition',
                     category === item
                       ? 'border-lav/45 bg-lav/10 text-lav'
-                      : 'border-white/10 text-bone/40 hover:text-bone/75',
+                      : 'border-white/10 text-tertiary hover:text-secondary',
                   )}
                 >
                   {item}
@@ -143,8 +143,8 @@ export function StickerPicker({
             </div>
 
             {loading ? (
-              <p className="flex items-center gap-2 py-10 text-[11px] text-bone/35">
-                <Sparkle size={12} className="animate-spin text-lav/60" /> Loading the sticker book…
+              <p className="flex items-center gap-2 py-10 text-[11px] text-label">
+                <Sparkle size={12} className="animate-spin text-lav" /> Loading the sticker book…
               </p>
             ) : (
               <div className="mt-4 grid grid-cols-4 gap-2 sm:grid-cols-6">
@@ -159,7 +159,7 @@ export function StickerPicker({
                       className="flex w-full flex-col items-center gap-1.5 rounded-sm border border-white/[0.07] p-2 transition hover:border-lav/35 hover:bg-white/[0.04]"
                     >
                       <StickerGlyph sticker={sticker} size="lg" className="transition group-hover:scale-105" />
-                      <span className="line-clamp-1 text-center text-[8px] uppercase tracking-[0.1em] text-bone/40">
+                      <span className="line-clamp-1 text-center text-[8px] uppercase tracking-[0.1em] text-tertiary">
                         {sticker.name}
                       </span>
                     </button>
@@ -169,7 +169,7 @@ export function StickerPicker({
                       onClick={() => void toggleFavorite(sticker)}
                       className={cn(
                         'absolute right-0.5 top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-ink/70 transition',
-                        favorites.includes(sticker.id) ? 'text-ember' : 'text-bone/20 hover:text-bone/60',
+                        favorites.includes(sticker.id) ? 'text-ember' : 'text-label hover:text-secondary',
                       )}
                     >
                       <Star size={9} />

@@ -46,7 +46,7 @@ export default function CommunityGuidelines() {
       <div className="shell max-w-4xl">
         <Link
           to="/community"
-          className="inline-flex items-center gap-2 text-[9px] uppercase tracking-[0.2em] text-bone/35 transition hover:text-bone"
+          className="inline-flex items-center gap-2 text-[9px] uppercase tracking-[0.2em] text-label transition hover:text-bone"
         >
           <ArrowLeft size={12} /> Community
         </Link>
@@ -61,7 +61,7 @@ export default function CommunityGuidelines() {
             <br />
             <span className="font-serif font-normal normal-case italic text-lav">worth entering.</span>
           </h1>
-          <p className="mt-5 max-w-2xl text-[13px] leading-[1.85] text-bone/45">
+          <p className="mt-5 max-w-2xl text-[13px] leading-[1.85] text-tertiary">
             ANIORA's community is for people who want to talk about anime with care and wit. These
             rules apply to comments, replies, debates, arguments, requests, feedback and watch-room
             chat. Moderators can hide or delete content, and repeated abuse can close an account's
@@ -80,12 +80,12 @@ export default function CommunityGuidelines() {
               className="rounded-[5px] border border-white/[0.08] bg-white/[0.018] p-5 sm:p-6"
             >
               <div className="flex items-start gap-4">
-                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-lav/25 bg-lav/[0.05] text-lav/70">
+                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-lav/25 bg-lav/[0.05] text-lav">
                   <Check size={12} />
                 </span>
                 <div>
-                  <h2 className="font-display text-base font-semibold text-bone/85">{rule.title}</h2>
-                  <p className="mt-1.5 text-[11.5px] leading-relaxed text-bone/40">{rule.body}</p>
+                  <h2 className="font-display text-base font-semibold text-bone">{rule.title}</h2>
+                  <p className="mt-1.5 text-[11.5px] leading-relaxed text-tertiary">{rule.body}</p>
                 </div>
               </div>
             </motion.section>
@@ -93,13 +93,13 @@ export default function CommunityGuidelines() {
         </div>
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-6">
-          <p className="flex items-center gap-2 text-[9px] uppercase tracking-[0.16em] text-bone/25">
-            <Sparkle size={11} className="text-lav/40" /> Report from the comment itself — every report
+          <p className="flex items-center gap-2 text-[9px] uppercase tracking-[0.16em] text-label">
+            <Sparkle size={11} className="text-lav" /> Report from the comment itself — every report
             is queued for a moderator
           </p>
           <Link
             to="/community"
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2 text-[9px] uppercase tracking-[0.18em] text-bone/65 transition hover:border-lav/45 hover:text-bone"
+            className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2 text-[9px] uppercase tracking-[0.18em] text-secondary transition hover:border-lav/45 hover:text-bone"
           >
             Back to community <ArrowRight size={11} />
           </Link>

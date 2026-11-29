@@ -48,7 +48,7 @@ export default function AdminDashboard() {
   if (error && !data) {
     return (
       <div className="rounded-[6px] border border-white/[0.08] p-8 text-center">
-        <p className="font-serif text-xl italic text-bone/70">The studio could not read the catalogue.</p>
+        <p className="font-serif text-xl italic text-secondary">The studio could not read the catalogue.</p>
         <ErrorNote>{error}</ErrorNote>
         <AdminButton className="mt-4" onClick={load}>
           Retry
@@ -65,11 +65,11 @@ export default function AdminDashboard() {
     <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-[9px] uppercase tracking-[0.3em] text-lav/55">Admin Studio · overview</p>
+          <p className="text-[9px] uppercase tracking-[0.3em] text-lav">Admin Studio · overview</p>
           <h1 className="mt-2 font-display text-[clamp(1.7rem,3vw,2.5rem)] font-semibold tracking-[-0.03em] text-bone">
             The state of the archive
           </h1>
-          <p className="mt-1.5 text-[11px] text-bone/40">
+          <p className="mt-1.5 text-[11px] text-tertiary">
             Every figure is read from stored records and the playback log — nothing is decorative.
           </p>
         </div>
@@ -105,7 +105,7 @@ export default function AdminDashboard() {
         <Stat
           label="Registered users"
           value={totals.registeredUsers}
-          note="Public accounts are not enabled yet"
+          note="Live accounts in the users table"
         />
         <Stat
           label="Playback sessions"
@@ -144,7 +144,7 @@ export default function AdminDashboard() {
           {data.playback.some((day) => day.views > 0) ? (
             <AreaChart data={data.playback} valueKey="seconds" label="Seconds watched" suffix="s" />
           ) : (
-            <p className="py-8 text-center text-[11px] leading-relaxed text-bone/30">
+            <p className="py-8 text-center text-[11px] leading-relaxed text-label">
               No playback events recorded yet. Start the test pattern from a title&apos;s Watch page and
               this chart fills with real telemetry.
             </p>
@@ -153,7 +153,7 @@ export default function AdminDashboard() {
 
         <AdminCard title="Most watched">
           {data.popular.length === 0 ? (
-            <p className="py-8 text-center text-[11px] text-bone/30">Nothing watched yet.</p>
+            <p className="py-8 text-center text-[11px] text-label">Nothing watched yet.</p>
           ) : (
             <ul className="space-y-3">
               {data.popular.map((item) => {
@@ -161,8 +161,8 @@ export default function AdminDashboard() {
                 return (
                   <li key={item.title}>
                     <div className="flex items-baseline justify-between gap-3 text-[11px]">
-                      <span className="truncate text-bone/70">{item.title}</span>
-                      <span className="font-mono text-[9px] text-bone/35">
+                      <span className="truncate text-secondary">{item.title}</span>
+                      <span className="font-mono text-[9px] text-label">
                         {Math.round(item.seconds)}s · {item.events} events
                       </span>
                     </div>
@@ -184,24 +184,24 @@ export default function AdminDashboard() {
         <AdminCard
           title="Recent activity"
           action={
-            <Link to="/admin/audit" className="text-[9px] uppercase tracking-[0.16em] text-lav/60 hover:text-bone">
+            <Link to="/admin/audit" className="text-[9px] uppercase tracking-[0.16em] text-lav hover:text-bone">
               Full audit log →
             </Link>
           }
         >
           {data.recent.length === 0 ? (
-            <p className="py-6 text-center text-[11px] text-bone/30">No content changes yet.</p>
+            <p className="py-6 text-center text-[11px] text-label">No content changes yet.</p>
           ) : (
             <ul className="divide-y divide-white/[0.05]">
               {data.recent.slice(0, 8).map((event) => (
                 <li key={event.id} className="flex items-start justify-between gap-4 py-2.5">
                   <div className="min-w-0">
-                    <p className="truncate text-[11px] text-bone/70">
-                      <span className="text-lav/70">{event.action}</span> · {event.detail || event.target}
+                    <p className="truncate text-[11px] text-secondary">
+                      <span className="text-lav">{event.action}</span> · {event.detail || event.target}
                     </p>
-                    <p className="mt-0.5 truncate text-[9px] text-bone/25">{event.actor}</p>
+                    <p className="mt-0.5 truncate text-[9px] text-label">{event.actor}</p>
                   </div>
-                  <span className="shrink-0 text-[9px] text-bone/25">{timeAgo(new Date(event.at).getTime())}</span>
+                  <span className="shrink-0 text-[9px] text-label">{timeAgo(new Date(event.at).getTime())}</span>
                 </li>
               ))}
             </ul>
@@ -213,21 +213,21 @@ export default function AdminDashboard() {
             {storage.providers.map((provider) => (
               <li key={provider.name} className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-[11px] capitalize text-bone/70">
+                  <p className="text-[11px] capitalize text-secondary">
                     {provider.name}
                     {provider.name === storage.active && (
-                      <span className="ml-2 rounded-full border border-lav/30 px-1.5 py-0.5 text-[7px] uppercase tracking-[0.14em] text-lav/70">
+                      <span className="ml-2 rounded-full border border-lav/30 px-1.5 py-0.5 text-[7px] uppercase tracking-[0.14em] text-lav">
                         active
                       </span>
                     )}
                   </p>
-                  <p className="mt-0.5 text-[9px] leading-relaxed text-bone/25">{provider.note}</p>
+                  <p className="mt-0.5 text-[9px] leading-relaxed text-label">{provider.note}</p>
                 </div>
                 <span
                   className={
                     provider.configured
                       ? 'shrink-0 rounded-full bg-lav/10 px-2 py-0.5 text-[7.5px] uppercase tracking-[0.14em] text-lav'
-                      : 'shrink-0 rounded-full bg-ember/10 px-2 py-0.5 text-[7.5px] uppercase tracking-[0.14em] text-ember/80'
+                      : 'shrink-0 rounded-full bg-ember/10 px-2 py-0.5 text-[7.5px] uppercase tracking-[0.14em] text-ember'
                   }
                 >
                   {provider.configured ? 'ready' : 'missing keys'}
@@ -235,16 +235,16 @@ export default function AdminDashboard() {
               </li>
             ))}
           </ul>
-          <p className="mt-4 border-t border-white/[0.06] pt-3 text-[9.5px] leading-relaxed text-bone/30">
+          <p className="mt-4 border-t border-white/[0.06] pt-3 text-[9.5px] leading-relaxed text-label">
             {storage.processing.note}
           </p>
-          <Link to="/admin/media" className="mt-3 inline-block text-[9px] uppercase tracking-[0.16em] text-lav/60 hover:text-bone">
+          <Link to="/admin/media" className="mt-3 inline-block text-[9px] uppercase tracking-[0.16em] text-lav hover:text-bone">
             Open media centre →
           </Link>
         </AdminCard>
       </div>
 
-      <p className="text-[9.5px] leading-relaxed text-bone/25">{data.usersNote}</p>
+      <p className="text-[9.5px] leading-relaxed text-label">{data.usersNote}</p>
     </div>
   )
 }

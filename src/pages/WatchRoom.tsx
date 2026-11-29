@@ -148,9 +148,9 @@ function SyncScreen({
         />
         {!ready && (
           <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-plum via-ink to-black px-6 text-center">
-            <Film size={24} className="text-lav/40" />
-            <p className="mt-3 font-display text-lg text-bone/70">{room.titleInfo?.title || room.title}</p>
-            <p className="mt-2 max-w-sm text-[10px] leading-relaxed text-bone/35">
+            <Film size={24} className="text-lav" />
+            <p className="mt-3 font-display text-lg text-secondary">{room.titleInfo?.title || room.title}</p>
+            <p className="mt-2 max-w-sm text-[10px] leading-relaxed text-label">
               {sourceError || 'Preparing the synchronized preview…'}
             </p>
           </div>
@@ -164,25 +164,25 @@ function SyncScreen({
             className="absolute inset-0 flex flex-col items-center justify-center bg-ink/55 text-center backdrop-blur-sm"
           >
             <Play size={22} className="text-lav" />
-            <span className="mt-3 text-[9px] uppercase tracking-[0.18em] text-bone/70">
+            <span className="mt-3 text-[9px] uppercase tracking-[0.18em] text-secondary">
               Tap to join playback
             </span>
-            <span className="mt-1 text-[8px] uppercase tracking-[0.14em] text-bone/30">
+            <span className="mt-1 text-[8px] uppercase tracking-[0.14em] text-label">
               Your browser paused autoplay
             </span>
           </button>
         )}
         <div className="absolute left-3 top-3 flex flex-wrap items-center gap-1.5">
-          <span className="rounded-full border border-white/20 bg-ink/70 px-2 py-1 text-[7.5px] uppercase tracking-[0.14em] text-bone/60 backdrop-blur">
+          <span className="rounded-full border border-white/20 bg-ink/70 px-2 py-1 text-[7.5px] uppercase tracking-[0.14em] text-secondary backdrop-blur">
             {room.status === 'open' ? 'live room' : 'closed'}
           </span>
           {room.titleInfo?.demo && (
-            <span className="rounded-full border border-ember/30 bg-ink/70 px-2 py-1 text-[7.5px] uppercase tracking-[0.14em] text-ember/80 backdrop-blur">
+            <span className="rounded-full border border-ember/30 bg-ink/70 px-2 py-1 text-[7.5px] uppercase tracking-[0.14em] text-ember backdrop-blur">
               demo stream · not anime
             </span>
           )}
         </div>
-        <div className="absolute bottom-3 right-3 rounded-full border border-white/15 bg-ink/70 px-2.5 py-1 font-mono text-[10px] tabular-nums text-bone/70 backdrop-blur">
+        <div className="absolute bottom-3 right-3 rounded-full border border-white/15 bg-ink/70 px-2.5 py-1 font-mono text-[10px] tabular-nums text-secondary backdrop-blur">
           {clock(position)}
         </div>
       </div>
@@ -195,22 +195,22 @@ function SyncScreen({
                 type="button"
                 disabled={sending || room.status !== 'open'}
                 onClick={() => void send(room.playback.action === 'play' ? 'pause' : 'play')}
-                className="flex h-9 items-center gap-2 rounded-full border border-lav/35 bg-lav/[0.08] px-4 text-[8.5px] uppercase tracking-[0.16em] text-lav disabled:opacity-35"
+                className="flex h-9 items-center gap-2 rounded-full border border-lav/35 bg-lav/[0.08] px-4 text-[8.5px] uppercase tracking-[0.16em] text-lav disabled:opacity-55"
               >
                 <Play size={11} /> {room.playback.action === 'play' ? 'Pause for all' : 'Play for all'}
               </button>
-              <span className="text-[8px] uppercase tracking-[0.14em] text-bone/25">
+              <span className="text-[8px] uppercase tracking-[0.14em] text-label">
                 You are the host · controls sync everyone
               </span>
             </div>
             {episodes.length > 1 && (
               <label className="mt-3 flex flex-wrap items-center gap-2">
-                <span className="text-[8px] uppercase tracking-[0.14em] text-bone/25">Episode</span>
+                <span className="text-[8px] uppercase tracking-[0.14em] text-label">Episode</span>
                 <select
                   value={episodeId}
                   disabled={sending || room.status !== 'open'}
                   onChange={(event) => void send('episode', 0, event.target.value)}
-                  className="rounded-sm border border-white/12 bg-[#0b0911] px-2.5 py-1.5 text-[10px] text-bone/70 focus:border-lav/45 focus:outline-none"
+                  className="rounded-sm border border-white/12 bg-[#0b0911] px-2.5 py-1.5 text-[10px] text-secondary focus:border-lav/45 focus:outline-none"
                 >
                   {episodes.map((episode) => (
                     <option key={episode.id} value={episode.id}>
@@ -237,10 +237,10 @@ function SyncScreen({
           </>
         ) : (
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-[8.5px] uppercase tracking-[0.14em] text-bone/35">
+            <p className="text-[8.5px] uppercase tracking-[0.14em] text-label">
               Host-controlled playback · you are synced to {room.playback.by}
             </p>
-            <p className="font-mono text-[9px] text-bone/25">{clock(position)}</p>
+            <p className="font-mono text-[9px] text-label">{clock(position)}</p>
           </div>
         )}
       </div>
@@ -366,10 +366,10 @@ export default function WatchRoom() {
   if (!user) {
     return (
       <div className="shell flex min-h-[70vh] flex-col items-center justify-center py-24 text-center">
-        <User size={22} className="text-lav/40" />
+        <User size={22} className="text-lav" />
         <p className="eyebrow mt-4">Watch Together</p>
         <h1 className="mt-2 font-display text-3xl font-semibold text-bone">Sign in to enter room {roomCode}</h1>
-        <p className="mt-3 max-w-sm text-[11.5px] leading-relaxed text-bone/40">
+        <p className="mt-3 max-w-sm text-[11.5px] leading-relaxed text-tertiary">
           Rooms are private to signed-in members with the code. The host controls playback; chat and
           reactions persist for moderation.
         </p>
@@ -377,7 +377,7 @@ export default function WatchRoom() {
           <Link to="/login" className="rounded-full bg-bone px-5 py-2.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-ink">
             Sign in
           </Link>
-          <Link to="/community/watch" className="rounded-full border border-white/15 px-5 py-2.5 text-[9px] uppercase tracking-[0.16em] text-bone/60">
+          <Link to="/community/watch" className="rounded-full border border-white/15 px-5 py-2.5 text-[9px] uppercase tracking-[0.16em] text-secondary">
             The lobby
           </Link>
         </div>
@@ -397,13 +397,13 @@ export default function WatchRoom() {
   if (!room) {
     return (
       <div className="shell flex min-h-[70vh] flex-col items-center justify-center py-24 text-center">
-        <Film size={22} className="text-lav/40" />
+        <Film size={22} className="text-lav" />
         <p className="eyebrow mt-4">Room {roomCode}</p>
         <h1 className="mt-2 font-display text-3xl font-semibold text-bone">This door is not open</h1>
-        <p className="mt-3 max-w-sm text-[11.5px] leading-relaxed text-bone/40">{error}</p>
+        <p className="mt-3 max-w-sm text-[11.5px] leading-relaxed text-tertiary">{error}</p>
         <Link
           to="/community/watch"
-          className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-[9px] uppercase tracking-[0.18em] text-bone/65 hover:border-lav/45"
+          className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-[9px] uppercase tracking-[0.18em] text-secondary hover:border-lav/45"
         >
           <ArrowLeft size={11} /> Back to the lobby
         </Link>
@@ -420,7 +420,7 @@ export default function WatchRoom() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             to="/community/watch"
-            className="inline-flex items-center gap-2 text-[9px] uppercase tracking-[0.18em] text-bone/35 transition hover:text-bone"
+            className="inline-flex items-center gap-2 text-[9px] uppercase tracking-[0.18em] text-label transition hover:text-bone"
           >
             <ArrowLeft size={12} /> Watch Together
           </Link>
@@ -429,10 +429,10 @@ export default function WatchRoom() {
               className={cn(
                 'flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[8px] uppercase tracking-[0.14em]',
                 closed
-                  ? 'border-white/12 text-bone/30'
+                  ? 'border-white/12 text-label'
                   : syncedAt
                     ? 'border-emerald-300/25 text-emerald-200/70'
-                    : 'border-ember/25 text-ember/70',
+                    : 'border-ember/25 text-ember',
               )}
             >
               <span className={cn('h-1.5 w-1.5 rounded-full', closed ? 'bg-bone/25' : 'animate-pulse bg-emerald-300/80')} />
@@ -441,7 +441,7 @@ export default function WatchRoom() {
             <button
               type="button"
               onClick={() => void invite()}
-              className="flex items-center gap-1.5 rounded-full border border-white/12 px-3 py-1.5 text-[8px] uppercase tracking-[0.14em] text-bone/50 hover:border-lav/40 hover:text-bone"
+              className="flex items-center gap-1.5 rounded-full border border-white/12 px-3 py-1.5 text-[8px] uppercase tracking-[0.14em] text-tertiary hover:border-lav/40 hover:text-bone"
             >
               {copied ? <Check size={9} /> : <ArrowRight size={9} />}
               {copied ? 'link copied' : 'copy invite'}
@@ -455,7 +455,7 @@ export default function WatchRoom() {
             <h1 className="font-display text-[clamp(1.6rem,3.6vw,2.7rem)] font-extrabold uppercase leading-[0.98] tracking-[-0.03em] text-bone">
               {room.title}
             </h1>
-            <p className="mt-2 flex flex-wrap items-center gap-3 text-[9px] uppercase tracking-[0.16em] text-bone/30">
+            <p className="mt-2 flex flex-wrap items-center gap-3 text-[9px] uppercase tracking-[0.16em] text-label">
               <span>{room.titleInfo?.title || 'Unknown title'}</span>
               <span>{room.members.length} in the room</span>
               <span>hosted by {room.members.find((member) => member.host)?.name || 'the host'}</span>
@@ -471,7 +471,7 @@ export default function WatchRoom() {
                   }
                 }}
                 disabled={closed}
-                className="rounded-full border border-red-400/25 px-4 py-2 text-[8px] uppercase tracking-[0.14em] text-red-300/80 hover:border-red-400/50 disabled:opacity-30"
+                className="rounded-full border border-red-400/25 px-4 py-2 text-[8px] uppercase tracking-[0.14em] text-red-300/80 hover:border-red-400/50 disabled:opacity-50"
               >
                 Close room
               </button>
@@ -485,7 +485,7 @@ export default function WatchRoom() {
                   .then(() => navigate('/community/watch'))
                   .catch(() => undefined)
               }}
-              className="rounded-full border border-white/12 px-4 py-2 text-[8px] uppercase tracking-[0.14em] text-bone/50 hover:text-bone"
+              className="rounded-full border border-white/12 px-4 py-2 text-[8px] uppercase tracking-[0.14em] text-tertiary hover:text-bone"
             >
               Leave room
             </button>
@@ -498,12 +498,12 @@ export default function WatchRoom() {
           </p>
         )}
         {notice && (
-          <p role="status" className="mt-4 rounded-sm border border-lav/25 bg-lav/[0.05] px-3 py-2 text-[10.5px] text-lav/85">
+          <p role="status" className="mt-4 rounded-sm border border-lav/25 bg-lav/[0.05] px-3 py-2 text-[10.5px] text-lav">
             {notice}
           </p>
         )}
         {closed && (
-          <p className="mt-4 rounded-sm border border-white/12 bg-white/[0.02] px-3 py-2 text-[10px] uppercase tracking-[0.14em] text-bone/35">
+          <p className="mt-4 rounded-sm border border-white/12 bg-white/[0.02] px-3 py-2 text-[10px] uppercase tracking-[0.14em] text-label">
             This room has closed. Playback and chat are locked; the record remains readable.
           </p>
         )}
@@ -513,17 +513,17 @@ export default function WatchRoom() {
             <SyncScreen room={room} onSent={setNotice} episodes={episodes} />
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <div className="rounded-sm border border-white/[0.07] p-4">
-                <p className="text-[8px] uppercase tracking-[0.18em] text-bone/30">Participants</p>
+                <p className="text-[8px] uppercase tracking-[0.18em] text-label">Participants</p>
                 <ul className="mt-2.5 space-y-2">
                   {room.members.map((member) => (
                     <li key={member.id} className="flex items-center gap-2">
-                      <span className="flex h-6 w-6 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-[8px] font-semibold uppercase text-lav/70">
+                      <span className="flex h-6 w-6 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-[8px] font-semibold uppercase text-lav">
                         {member.name.slice(0, 1)}
                       </span>
-                      <Link to={`/community/u/${member.id}`} className="min-w-0 flex-1 truncate text-[10.5px] text-bone/60 hover:text-lav">
+                      <Link to={`/community/u/${member.id}`} className="min-w-0 flex-1 truncate text-[10.5px] text-secondary hover:text-lav">
                         {member.name}
                       </Link>
-                      {member.host && <span className="text-[7px] uppercase tracking-[0.14em] text-ember/70">host</span>}
+                      {member.host && <span className="text-[7px] uppercase tracking-[0.14em] text-ember">host</span>}
                       {host && !member.host && (
                         <button
                           type="button"
@@ -532,7 +532,7 @@ export default function WatchRoom() {
                               void communityApi.kick(room.code, member.id).then(() => fetchRoom(false)).catch(() => undefined)
                             }
                           }}
-                          className="text-[7px] uppercase tracking-[0.12em] text-bone/20 hover:text-red-300"
+                          className="text-[7px] uppercase tracking-[0.12em] text-label hover:text-red-300"
                         >
                           remove
                         </button>
@@ -542,14 +542,14 @@ export default function WatchRoom() {
                 </ul>
               </div>
               <div className="rounded-sm border border-white/[0.07] p-4">
-                <p className="text-[8px] uppercase tracking-[0.18em] text-bone/30">Sync architecture</p>
-                <p className="mt-2 text-[10px] leading-relaxed text-bone/35">
+                <p className="text-[8px] uppercase tracking-[0.18em] text-label">Sync architecture</p>
+                <p className="mt-2 text-[10px] leading-relaxed text-label">
                   Playback state is persisted in SQLite and versioned. Every member polls the room
                   every two seconds; a version change seeks anyone more than 1.2s out of position.
                   The same model can move to WebSockets without changing the authority rules: the
                   host writes, the server records, clients converge.
                 </p>
-                <p className="mt-2 flex items-center gap-1.5 text-[8px] uppercase tracking-[0.12em] text-bone/20">
+                <p className="mt-2 flex items-center gap-1.5 text-[8px] uppercase tracking-[0.12em] text-label">
                   <Sparkle size={8} /> server time {new Date(room.serverTime).toLocaleTimeString()}
                 </p>
               </div>
@@ -558,15 +558,15 @@ export default function WatchRoom() {
 
           <aside className="flex min-h-[520px] flex-col rounded-[6px] border border-white/[0.08] bg-white/[0.015]">
             <div className="flex items-center justify-between border-b border-white/[0.07] px-4 py-3">
-              <p className="text-[8.5px] uppercase tracking-[0.18em] text-bone/35">Room chat</p>
-              <span className="text-[8px] uppercase tracking-[0.12em] text-bone/20">{room.messages.length} messages</span>
+              <p className="text-[8.5px] uppercase tracking-[0.18em] text-label">Room chat</p>
+              <span className="text-[8px] uppercase tracking-[0.12em] text-label">{room.messages.length} messages</span>
             </div>
             <div className="flex-1 space-y-3 overflow-y-auto px-4 py-3" style={{ maxHeight: 440 }}>
               {room.messages.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center py-10 text-center">
-                  <Star size={16} className="text-lav/35" />
-                  <p className="mt-3 text-[10.5px] text-bone/40">The room is quiet.</p>
-                  <p className="mt-1 max-w-[200px] text-[9px] leading-relaxed text-bone/25">
+                  <Star size={16} className="text-lav" />
+                  <p className="mt-3 text-[10.5px] text-tertiary">The room is quiet.</p>
+                  <p className="mt-1 max-w-[200px] text-[9px] leading-relaxed text-label">
                     Say hello, call the scene, or send a sticker.
                   </p>
                 </div>
@@ -575,23 +575,23 @@ export default function WatchRoom() {
                   const sticker = item.sticker ? stickerMap.get(item.sticker) : null
                   return (
                     <div key={item.id} className="flex gap-2">
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/10 text-[8px] font-semibold uppercase text-lav/60">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/10 text-[8px] font-semibold uppercase text-lav">
                         {item.user.name.slice(0, 1)}
                       </span>
                       <div className="min-w-0">
                         <p className="flex flex-wrap items-baseline gap-1.5">
-                          <span className="text-[9.5px] font-semibold text-bone/65">{item.user.name}</span>
-                          <span className="text-[7.5px] uppercase tracking-[0.1em] text-bone/20">
+                          <span className="text-[9.5px] font-semibold text-secondary">{item.user.name}</span>
+                          <span className="text-[7.5px] uppercase tracking-[0.1em] text-label">
                             {timeAgo(Date.parse(item.createdAt))}
                           </span>
                         </p>
                         {sticker ? (
                           <div className="mt-1 flex items-center gap-2">
                             <StickerGlyph sticker={sticker} size="sm" />
-                            <span className="text-[8px] uppercase tracking-[0.1em] text-bone/25">{sticker.name}</span>
+                            <span className="text-[8px] uppercase tracking-[0.1em] text-label">{sticker.name}</span>
                           </div>
                         ) : (
-                          <p className="mt-0.5 break-words text-[10.5px] leading-relaxed text-bone/55">{item.body}</p>
+                          <p className="mt-0.5 break-words text-[10.5px] leading-relaxed text-tertiary">{item.body}</p>
                         )}
                       </div>
                     </div>
@@ -606,7 +606,7 @@ export default function WatchRoom() {
                   type="button"
                   disabled={closed}
                   onClick={() => setPickerOpen(true)}
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/12 text-bone/45 hover:border-lav/40 hover:text-lav disabled:opacity-30"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/12 text-tertiary hover:border-lav/40 hover:text-lav disabled:opacity-50"
                   aria-label="Open sticker picker"
                 >
                   <Star size={13} />
@@ -623,19 +623,19 @@ export default function WatchRoom() {
                   disabled={closed}
                   placeholder={closed ? 'Room closed' : 'Message the room…'}
                   aria-label="Room message"
-                  className="min-w-0 flex-1 rounded-full border border-white/10 bg-[#0b0911] px-3 text-[11px] text-bone/75 placeholder:text-bone/25 focus:border-lav/40 focus:outline-none disabled:opacity-40"
+                  className="min-w-0 flex-1 rounded-full border border-white/10 bg-[#0b0911] px-3 text-[11px] text-secondary placeholder:text-label focus:border-lav/40 focus:outline-none disabled:opacity-55"
                 />
                 <button
                   type="button"
                   disabled={closed || sending || !message.trim()}
                   onClick={() => void sendMessage({ body: message })}
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-bone text-ink disabled:opacity-30"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-bone text-ink disabled:opacity-50"
                   aria-label="Send message"
                 >
                   <ArrowRight size={12} />
                 </button>
               </div>
-              <p className="mt-2 text-[7.5px] uppercase tracking-[0.12em] text-bone/20">
+              <p className="mt-2 text-[7.5px] uppercase tracking-[0.12em] text-label">
                 {host ? 'Host controls playback · chat is visible to members' : 'Only the host changes playback'}
               </p>
             </div>

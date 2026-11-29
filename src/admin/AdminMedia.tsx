@@ -116,11 +116,11 @@ export default function AdminMedia() {
   return (
     <div className="space-y-5">
       <header>
-        <p className="text-[9px] uppercase tracking-[0.3em] text-lav/55">Media</p>
+        <p className="text-[9px] uppercase tracking-[0.3em] text-lav">Media</p>
         <h1 className="mt-2 font-display text-[clamp(1.6rem,2.6vw,2.2rem)] font-semibold tracking-[-0.03em]">
           Upload centre
         </h1>
-        <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-bone/40">
+        <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-tertiary">
           Files are validated on the server by content, not by extension. A successful response means
           bytes were written to the active provider — nothing is reported as uploaded otherwise.
         </p>
@@ -206,17 +206,17 @@ export default function AdminMedia() {
                 setUploadError('')
               }}
             />
-            <p className="text-[11px] text-bone/60">
+            <p className="text-[11px] text-secondary">
               {file ? file.name : 'Drop a file here, or click to choose'}
             </p>
-            <p className="mt-1 text-[9px] uppercase tracking-[0.16em] text-bone/25">
+            <p className="mt-1 text-[9px] uppercase tracking-[0.16em] text-label">
               {file ? bytesLabel(file.size) : KINDS.find((item) => item.value === kind)?.hint}
             </p>
           </label>
 
           {progress != null && (
             <div className="mt-3">
-              <div className="flex items-center justify-between text-[9px] text-bone/40">
+              <div className="flex items-center justify-between text-[9px] text-tertiary">
                 <span>Uploading · {progress}%</span>
                 <button type="button" className="underline" onClick={() => controllerRef.current?.abort()}>
                   cancel
@@ -238,7 +238,7 @@ export default function AdminMedia() {
               </AdminButton>
             )}
             {uploadBlocked && (
-              <span className="text-[9px] text-ember/80">
+              <span className="text-[9px] text-ember">
                 Active provider is not configured. Configure it before uploading.
               </span>
             )}
@@ -252,18 +252,18 @@ export default function AdminMedia() {
               {lastUploaded.url && lastUploaded.kind !== 'subtitle' ? (
                 <img src={lastUploaded.url} alt="" className="h-14 w-14 rounded-[3px] object-cover" />
               ) : (
-                <div className="flex h-14 w-14 items-center justify-center rounded-[3px] bg-white/[0.04] text-[8px] uppercase text-bone/35">
+                <div className="flex h-14 w-14 items-center justify-center rounded-[3px] bg-white/[0.04] text-[8px] uppercase text-label">
                   {lastUploaded.kind === 'subtitle' ? 'VTT' : 'file'}
                 </div>
               )}
               <div className="min-w-0">
-                <p className="truncate text-[11px] text-bone/75">{lastUploaded.filename}</p>
-                <p className="mt-0.5 text-[9px] text-bone/30">
+                <p className="truncate text-[11px] text-secondary">{lastUploaded.filename}</p>
+                <p className="mt-0.5 text-[9px] text-label">
                   {lastUploaded.processing?.status || 'stored'} · {bytesLabel(lastUploaded.bytes)} ·{' '}
                   {lastUploaded.provider}
                 </p>
                 {lastUploaded.processing?.message && (
-                  <p className="mt-0.5 text-[9px] leading-relaxed text-ember/70">
+                  <p className="mt-0.5 text-[9px] leading-relaxed text-ember">
                     {lastUploaded.processing.message}
                   </p>
                 )}
@@ -277,30 +277,30 @@ export default function AdminMedia() {
             {storage?.providers.map((provider) => (
               <li key={provider.name}>
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-[11px] capitalize text-bone/70">{provider.name}</p>
+                  <p className="text-[11px] capitalize text-secondary">{provider.name}</p>
                   <span
                     className={
                       provider.configured
                         ? 'text-[8px] uppercase tracking-[0.14em] text-lav'
-                        : 'text-[8px] uppercase tracking-[0.14em] text-ember/80'
+                        : 'text-[8px] uppercase tracking-[0.14em] text-ember'
                     }
                   >
                     {provider.configured ? 'configured' : 'missing'}
                   </span>
                 </div>
-                <p className="mt-0.5 text-[9px] leading-relaxed text-bone/25">{provider.note}</p>
+                <p className="mt-0.5 text-[9px] leading-relaxed text-label">{provider.note}</p>
                 {!provider.configured && (
-                  <p className="mt-1 font-mono text-[8px] leading-relaxed text-bone/20">
+                  <p className="mt-1 font-mono text-[8px] leading-relaxed text-label">
                     {provider.missing.join(' · ')}
                   </p>
                 )}
               </li>
             ))}
           </ul>
-          <p className="mt-4 border-t border-white/[0.06] pt-3 text-[9px] leading-relaxed text-bone/30">
+          <p className="mt-4 border-t border-white/[0.06] pt-3 text-[9px] leading-relaxed text-label">
             {storage?.processing.note}
           </p>
-          <p className="mt-2 text-[9px] leading-relaxed text-bone/25">
+          <p className="mt-2 text-[9px] leading-relaxed text-label">
             Uploaded videos are stored as progressive files unless a transcoding provider is configured.
             They are not HLS-ready.
           </p>
@@ -323,12 +323,12 @@ export default function AdminMedia() {
         {loading && assets.length === 0 ? (
           <div className="skeleton h-24 rounded-sm" />
         ) : visible.length === 0 ? (
-          <p className="py-6 text-center text-[11px] text-bone/30">No assets uploaded yet.</p>
+          <p className="py-6 text-center text-[11px] text-label">No assets uploaded yet.</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[720px] text-left">
               <thead>
-                <tr className="text-[8px] uppercase tracking-[0.16em] text-bone/30">
+                <tr className="text-[8px] uppercase tracking-[0.16em] text-label">
                   <th className="py-2 font-normal">Asset</th>
                   <th className="py-2 font-normal">Type</th>
                   <th className="py-2 font-normal">Provider</th>
@@ -341,11 +341,11 @@ export default function AdminMedia() {
                 {visible.map((asset) => (
                   <tr key={asset.id} className="border-t border-white/[0.05]">
                     <td className="py-2.5 pr-3">
-                      <p className="max-w-[240px] truncate text-[11px] text-bone/70">{asset.filename}</p>
-                      <p className="text-[9px] text-bone/25">{bytesLabel(asset.bytes)}</p>
+                      <p className="max-w-[240px] truncate text-[11px] text-secondary">{asset.filename}</p>
+                      <p className="text-[9px] text-label">{bytesLabel(asset.bytes)}</p>
                     </td>
-                    <td className="py-2.5 pr-3 text-[9.5px] text-bone/45">{labelOf(asset.kind)}</td>
-                    <td className="py-2.5 pr-3 font-mono text-[9px] text-bone/35">{asset.provider}</td>
+                    <td className="py-2.5 pr-3 text-[9.5px] text-tertiary">{labelOf(asset.kind)}</td>
+                    <td className="py-2.5 pr-3 font-mono text-[9px] text-label">{asset.provider}</td>
                     <td className="py-2.5 pr-3">
                       <span
                         className={
@@ -353,23 +353,23 @@ export default function AdminMedia() {
                             ? 'text-[9px] uppercase tracking-[0.12em] text-lav'
                             : asset.processing?.status === 'failed'
                               ? 'text-[9px] uppercase tracking-[0.12em] text-ember'
-                              : 'text-[9px] uppercase tracking-[0.12em] text-bone/40'
+                              : 'text-[9px] uppercase tracking-[0.12em] text-tertiary'
                         }
                       >
                         {asset.processing?.status || 'stored'}
                       </span>
                       {asset.processing?.message && (
-                        <p className="max-w-[220px] text-[8px] leading-relaxed text-ember/60">
+                        <p className="max-w-[220px] text-[8px] leading-relaxed text-ember">
                           {asset.processing.message}
                         </p>
                       )}
                     </td>
-                    <td className="py-2.5 pr-3 text-[9px] text-bone/30">{timeAgo(new Date(asset.createdAt).getTime())}</td>
+                    <td className="py-2.5 pr-3 text-[9px] text-label">{timeAgo(new Date(asset.createdAt).getTime())}</td>
                     <td className="py-2.5 text-right">
                       <button
                         type="button"
                         onClick={() => void remove(asset)}
-                        className="text-[8.5px] uppercase tracking-[0.14em] text-bone/30 hover:text-ember"
+                        className="text-[8.5px] uppercase tracking-[0.14em] text-label hover:text-ember"
                       >
                         Delete
                       </button>

@@ -143,7 +143,7 @@ function Spotlight({ anime }: { anime: Anime | null }) {
           <h2 className="font-display text-[clamp(1.5rem,3.4vw,3rem)] font-extrabold uppercase leading-[0.98] tracking-[-0.03em] text-bone">
             {title}
           </h2>
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[10px] uppercase tracking-[0.18em] text-bone/50">
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[10px] uppercase tracking-[0.18em] text-tertiary">
             {scoreOf(anime) && (
               <span className="flex items-center gap-1.5 text-[12px] font-semibold tracking-normal text-bone">
                 <Star size={12} className="text-ember" /> {scoreOf(anime)}
@@ -154,7 +154,7 @@ function Spotlight({ anime }: { anime: Anime | null }) {
             {total && <span>{total} episodes</span>}
             {studio && <span className="normal-case tracking-[0.08em]">{studio}</span>}
           </div>
-          <p className="mt-4 max-w-xl text-[13px] leading-relaxed text-bone/55 line-clamp-3">
+          <p className="mt-4 max-w-xl text-[13px] leading-relaxed text-tertiary line-clamp-3">
             {plainText(anime.description) || 'No synopsis on record yet.'}
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-2.5">
@@ -165,7 +165,7 @@ function Spotlight({ anime }: { anime: Anime | null }) {
             <button
               type="button"
               onClick={() => setTrailerOpen(true)}
-              className="flex h-9 items-center gap-2 rounded-full border border-white/12 px-4 text-[9px] uppercase tracking-[0.18em] text-bone/60 transition hover:border-lav/45 hover:text-bone"
+              className="flex h-9 items-center gap-2 rounded-full border border-white/12 px-4 text-[9px] uppercase tracking-[0.18em] text-secondary transition hover:border-lav/45 hover:text-bone"
             >
               <Play size={10} /> Trailer
             </button>
@@ -391,7 +391,7 @@ export default function Discover() {
                 )}
               </motion.h1>
               {!isSearching && (
-                <p className="mt-5 max-w-md text-sm leading-relaxed text-bone/45">
+                <p className="mt-5 max-w-md text-sm leading-relaxed text-tertiary">
                   Seven live collections and a filter stack that actually combines. Search by
                   title, then narrow by genre, year, score, status and type.
                 </p>
@@ -400,13 +400,13 @@ export default function Discover() {
 
             <div className="w-full max-w-md">
               <div className="flex items-center gap-3 border-b border-white/20 pb-3 transition-colors focus-within:border-lav/60">
-                <Search size={18} className="text-lav/60" />
+                <Search size={18} className="text-lav" />
                 <input
                   value={draft}
                   onChange={(event) => setDraft(event.target.value)}
                   placeholder="Search the catalogue…"
                   aria-label="Search anime by title"
-                  className="w-full bg-transparent text-sm text-bone placeholder:text-bone/30 focus:outline-none"
+                  className="w-full bg-transparent text-sm text-bone placeholder:text-label focus:outline-none"
                 />
                 {draft && (
                   <button
@@ -416,13 +416,13 @@ export default function Discover() {
                       setFilter('q', null)
                     }}
                     aria-label="Clear search"
-                    className="text-bone/30 transition hover:text-bone"
+                    className="text-label transition hover:text-bone"
                   >
                     <Close size={15} />
                   </button>
                 )}
               </div>
-              <p className="mt-2 text-[9px] uppercase tracking-[0.22em] text-bone/25">
+              <p className="mt-2 text-[9px] uppercase tracking-[0.22em] text-label">
                 {isSearching
                   ? loading
                     ? 'Searching the archive…'
@@ -449,7 +449,7 @@ export default function Discover() {
                 'flex h-9 items-center gap-2 rounded-full border px-3.5 text-[9.5px] uppercase tracking-[0.16em] transition',
                 filtersOpen || chips.length
                   ? 'border-lav/45 bg-lav/10 text-lav'
-                  : 'border-white/12 text-bone/55 hover:border-white/25 hover:text-bone',
+                  : 'border-white/12 text-tertiary hover:border-white/25 hover:text-bone',
               )}
             >
               <Sliders size={13} />
@@ -473,10 +473,10 @@ export default function Discover() {
                   setFilter(chip.key, null)
                   if (chip.key === 'q') setDraft('')
                 }}
-                className="group flex h-8 items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.03] px-3 text-[9px] uppercase tracking-[0.14em] text-bone/60 transition hover:border-lav/40 hover:text-bone"
+                className="group flex h-8 items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.03] px-3 text-[9px] uppercase tracking-[0.14em] text-secondary transition hover:border-lav/40 hover:text-bone"
               >
                 {chip.label}
-                <Close size={9} className="text-bone/30 transition group-hover:text-bone" />
+                <Close size={9} className="text-label transition group-hover:text-bone" />
               </button>
             ))}
 
@@ -484,7 +484,7 @@ export default function Discover() {
               <button
                 type="button"
                 onClick={clearAll}
-                className="h-8 px-2 text-[9px] uppercase tracking-[0.16em] text-bone/30 transition hover:text-bone"
+                className="h-8 px-2 text-[9px] uppercase tracking-[0.16em] text-label transition hover:text-bone"
               >
                 Clear all
               </button>
@@ -502,7 +502,7 @@ export default function Discover() {
                     'relative shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-[9px] uppercase tracking-[0.14em] transition',
                     (sort ?? 'POPULARITY_DESC') === option.key
                       ? 'text-bone'
-                      : 'text-bone/40 hover:text-bone/75',
+                      : 'text-tertiary hover:text-secondary',
                   )}
                 >
                   {(sort ?? 'POPULARITY_DESC') === option.key && (
@@ -540,7 +540,7 @@ export default function Discover() {
                         'shrink-0 rounded-full border px-3 py-1.5 text-[9px] uppercase tracking-[0.14em] transition',
                         !genre
                           ? 'border-lav/60 bg-lav/10 text-lav'
-                          : 'border-white/10 text-bone/45 hover:border-white/25 hover:text-bone/80',
+                          : 'border-white/10 text-tertiary hover:border-white/25 hover:text-bone',
                       )}
                     >
                       All
@@ -554,7 +554,7 @@ export default function Discover() {
                           'shrink-0 rounded-full border px-3 py-1.5 text-[9px] uppercase tracking-[0.14em] transition',
                           genre === name
                             ? 'border-lav/60 bg-lav/10 text-lav'
-                            : 'border-white/10 text-bone/45 hover:border-white/25 hover:text-bone/80',
+                            : 'border-white/10 text-tertiary hover:border-white/25 hover:text-bone',
                         )}
                       >
                         {name}
@@ -570,7 +570,7 @@ export default function Discover() {
                       <select
                         value={year ? String(year) : ''}
                         onChange={(event) => setFilter('year', event.target.value || null)}
-                        className="w-full cursor-pointer appearance-none rounded-sm border border-white/12 bg-[#0c0912] px-3 py-2.5 pr-8 text-[11px] text-bone/75 transition focus:border-lav/50 focus:outline-none"
+                        className="w-full cursor-pointer appearance-none rounded-sm border border-white/12 bg-[#0c0912] px-3 py-2.5 pr-8 text-[11px] text-secondary transition focus:border-lav/50 focus:outline-none"
                       >
                         <option value="">Any year</option>
                         {YEARS.map((option) => (
@@ -581,7 +581,7 @@ export default function Discover() {
                       </select>
                       <ChevronDown
                         size={12}
-                        className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-bone/35"
+                        className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-label"
                       />
                     </div>
                   </label>
@@ -592,7 +592,7 @@ export default function Discover() {
                       <select
                         value={minScore ? String(minScore) : ''}
                         onChange={(event) => setFilter('score', event.target.value || null)}
-                        className="w-full cursor-pointer appearance-none rounded-sm border border-white/12 bg-[#0c0912] px-3 py-2.5 pr-8 text-[11px] text-bone/75 transition focus:border-lav/50 focus:outline-none"
+                        className="w-full cursor-pointer appearance-none rounded-sm border border-white/12 bg-[#0c0912] px-3 py-2.5 pr-8 text-[11px] text-secondary transition focus:border-lav/50 focus:outline-none"
                       >
                         <option value="">Any score</option>
                         {RATINGS.map((option) => (
@@ -603,7 +603,7 @@ export default function Discover() {
                       </select>
                       <ChevronDown
                         size={12}
-                        className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-bone/35"
+                        className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-label"
                       />
                     </div>
                   </label>
@@ -614,7 +614,7 @@ export default function Discover() {
                       <select
                         value={status ?? ''}
                         onChange={(event) => setFilter('status', event.target.value || null)}
-                        className="w-full cursor-pointer appearance-none rounded-sm border border-white/12 bg-[#0c0912] px-3 py-2.5 pr-8 text-[11px] text-bone/75 transition focus:border-lav/50 focus:outline-none"
+                        className="w-full cursor-pointer appearance-none rounded-sm border border-white/12 bg-[#0c0912] px-3 py-2.5 pr-8 text-[11px] text-secondary transition focus:border-lav/50 focus:outline-none"
                       >
                         <option value="">Any status</option>
                         {STATUSES.map((option) => (
@@ -625,7 +625,7 @@ export default function Discover() {
                       </select>
                       <ChevronDown
                         size={12}
-                        className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-bone/35"
+                        className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-label"
                       />
                     </div>
                   </label>
@@ -636,7 +636,7 @@ export default function Discover() {
                       <select
                         value={format ?? ''}
                         onChange={(event) => setFilter('format', event.target.value || null)}
-                        className="w-full cursor-pointer appearance-none rounded-sm border border-white/12 bg-[#0c0912] px-3 py-2.5 pr-8 text-[11px] text-bone/75 transition focus:border-lav/50 focus:outline-none"
+                        className="w-full cursor-pointer appearance-none rounded-sm border border-white/12 bg-[#0c0912] px-3 py-2.5 pr-8 text-[11px] text-secondary transition focus:border-lav/50 focus:outline-none"
                       >
                         <option value="">Any type</option>
                         {FORMATS.map((option) => (
@@ -647,7 +647,7 @@ export default function Discover() {
                       </select>
                       <ChevronDown
                         size={12}
-                        className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-bone/35"
+                        className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-label"
                       />
                     </div>
                   </label>
@@ -669,22 +669,22 @@ export default function Discover() {
                 <span className="font-serif italic text-lav">results</span>
               </h2>
             </div>
-            <p className="text-[9px] uppercase tracking-[0.22em] text-bone/25">
+            <p className="text-[9px] uppercase tracking-[0.22em] text-label">
               {pageInfo ? `${pageInfo.total.toLocaleString()} records` : 'querying…'}
             </p>
           </div>
 
           {error ? (
             <div className="rounded-sm border border-white/[0.08] bg-charcoal/40 px-6 py-16 text-center">
-              <p className="font-serif text-2xl italic text-bone/70">The archive did not answer.</p>
-              <p className="mx-auto mt-2 max-w-sm text-xs leading-relaxed text-bone/40">
+              <p className="font-serif text-2xl italic text-secondary">The archive did not answer.</p>
+              <p className="mx-auto mt-2 max-w-sm text-xs leading-relaxed text-tertiary">
                 The catalogue request failed — this is usually a momentary rate limit. Cached
                 results stay available, and retrying costs one request.
               </p>
               <button
                 type="button"
                 onClick={retry}
-                className="mt-5 rounded-full border border-white/15 px-5 py-2 text-[10px] uppercase tracking-[0.2em] text-bone/70 transition hover:border-lav/50 hover:text-bone"
+                className="mt-5 rounded-full border border-white/15 px-5 py-2 text-[10px] uppercase tracking-[0.2em] text-secondary transition hover:border-lav/50 hover:text-bone"
               >
                 Retry
               </button>
@@ -697,9 +697,9 @@ export default function Discover() {
             </div>
           ) : results.length === 0 ? (
             <div className="rounded-sm border border-white/[0.08] bg-charcoal/30 px-6 py-20 text-center">
-              <Sparkle size={22} className="mx-auto text-lav/40" />
-              <p className="mt-4 font-serif text-2xl italic text-bone/70">Nothing matches yet.</p>
-              <p className="mx-auto mt-2 max-w-sm text-xs leading-relaxed text-bone/40">
+              <Sparkle size={22} className="mx-auto text-lav" />
+              <p className="mt-4 font-serif text-2xl italic text-secondary">Nothing matches yet.</p>
+              <p className="mx-auto mt-2 max-w-sm text-xs leading-relaxed text-tertiary">
                 No title satisfies every filter at once. Drop the tightest one — usually the rating
                 or the year — and the catalogue opens again.
               </p>
@@ -721,12 +721,12 @@ export default function Discover() {
                     type="button"
                     onClick={() => setPage((value) => value + 1)}
                     disabled={loading}
-                    className="inline-flex items-center gap-3 rounded-full border border-white/15 px-7 py-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-bone/75 transition hover:border-lav/50 hover:text-bone disabled:opacity-40"
+                    className="inline-flex items-center gap-3 rounded-full border border-white/15 px-7 py-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-secondary transition hover:border-lav/50 hover:text-bone disabled:opacity-55"
                   >
                     {loading ? 'Loading the next shelf…' : 'Load more'}
                   </button>
                 ) : (
-                  <p className="text-[9px] uppercase tracking-[0.24em] text-bone/25">
+                  <p className="text-[9px] uppercase tracking-[0.24em] text-label">
                     End of the index · {results.length} records shown
                   </p>
                 )}
@@ -852,7 +852,7 @@ export default function Discover() {
 
           <div className="shell pb-20">
             <div className="flex flex-col items-start justify-between gap-4 border-t border-white/[0.07] pt-6 sm:flex-row sm:items-center">
-              <p className="max-w-md text-[11px] leading-relaxed text-bone/30">
+              <p className="max-w-md text-[11px] leading-relaxed text-label">
                 Catalogue, scores and artwork are served from AniList. Filters and collections are
                 cached for fifteen minutes, so moving between views costs nothing.
               </p>

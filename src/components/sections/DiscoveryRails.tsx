@@ -108,8 +108,8 @@ export function SeasonalSection({ items, loading }: { items: Anime[]; loading: b
                 anime={anime}
                 eager={index < 2}
                 footer={
-                  <div className="flex items-center justify-between text-[9.5px] uppercase tracking-[0.18em] text-bone/40">
-                    <span className="flex items-center gap-1.5 text-lav/80">
+                  <div className="flex items-center justify-between text-[9.5px] uppercase tracking-[0.18em] text-tertiary">
+                    <span className="flex items-center gap-1.5 text-lav">
                       <Clock size={11} />
                       {anime.nextAiringEpisode
                         ? `Ep ${anime.nextAiringEpisode.episode} in ${countdown(anime.nextAiringEpisode.timeUntilAiring) ?? '—'}`
@@ -165,7 +165,7 @@ export function RecentlyAddedSection({ items, loading }: { items: Anime[]; loadi
                     to={`/anime/${anime.id}`}
                     className="group flex items-center gap-5 border-b border-white/[0.06] py-4 transition-colors hover:bg-white/[0.025] md:gap-8 md:py-5"
                   >
-                    <span className="w-5 shrink-0 font-mono text-[10px] tracking-[0.14em] text-bone/25">
+                    <span className="w-5 shrink-0 font-mono text-[10px] tracking-[0.14em] text-label">
                       {String(index + 1).padStart(2, '0')}
                     </span>
                     <span className="relative block h-16 w-11 shrink-0 overflow-hidden rounded-[2px]">
@@ -177,27 +177,27 @@ export function RecentlyAddedSection({ items, loading }: { items: Anime[]; loadi
                       />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate font-display text-sm font-semibold tracking-[-0.01em] text-bone/85 transition-colors group-hover:text-lav">
+                      <span className="block truncate font-display text-sm font-semibold tracking-[-0.01em] text-bone transition-colors group-hover:text-lav">
                         {anime.title.english || anime.title.romaji}
                       </span>
-                      <span className="mt-1 block truncate text-[10px] uppercase tracking-[0.18em] text-bone/30">
+                      <span className="mt-1 block truncate text-[10px] uppercase tracking-[0.18em] text-label">
                         {[anime.seasonYear, formatLabel(anime.format), anime.genres.slice(0, 2).join(', ')]
                           .filter(Boolean)
                           .join(' — ')}
                       </span>
-                      <span className="mt-1.5 line-clamp-1 max-w-2xl text-[11px] text-bone/25 md:hidden">
+                      <span className="mt-1.5 line-clamp-1 max-w-2xl text-[11px] text-label md:hidden">
                         {plainText(anime.description).slice(0, 110)}
                       </span>
                     </span>
-                    <span className="hidden max-w-[300px] flex-1 text-left text-[11px] leading-relaxed text-bone/30 lg:block">
+                    <span className="hidden max-w-[300px] flex-1 text-left text-[11px] leading-relaxed text-label lg:block">
                       {plainText(anime.description).slice(0, 118)}…
                     </span>
                     {scoreOf(anime) && (
-                      <span className="hidden shrink-0 items-center gap-1.5 text-[11px] text-bone/55 sm:flex">
+                      <span className="hidden shrink-0 items-center gap-1.5 text-[11px] text-tertiary sm:flex">
                         <Star size={10} className="text-ember" /> {scoreOf(anime)}
                       </span>
                     )}
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 text-bone/40 transition group-hover:border-lav/40 group-hover:text-bone">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 text-tertiary transition group-hover:border-lav/40 group-hover:text-bone">
                       <ArrowUpRight size={13} />
                     </span>
                   </Link>

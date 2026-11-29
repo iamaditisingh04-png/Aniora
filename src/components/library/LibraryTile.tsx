@@ -59,10 +59,10 @@ export function LibraryTile({ entry }: { entry: LibraryEntry }) {
 
               <div className="absolute inset-x-3 bottom-3 z-[3]">
                 <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-[7.5px] uppercase tracking-[0.2em] text-bone/45">Episode</span>
-                  <span className="font-display text-[13px] font-semibold tabular-nums text-bone/90">
+                  <span className="text-[7.5px] uppercase tracking-[0.2em] text-tertiary">Episode</span>
+                  <span className="font-display text-[13px] font-semibold tabular-nums text-bone">
                     {entry.progress}
-                    <span className="text-bone/35"> / {entry.episodes ?? '?'}</span>
+                    <span className="text-label"> / {entry.episodes ?? '?'}</span>
                   </span>
                 </div>
                 <ProgressBar className="mt-1.5" current={entry.progress} total={entry.episodes} />
@@ -80,15 +80,15 @@ export function LibraryTile({ entry }: { entry: LibraryEntry }) {
         <div className="flex items-start justify-between gap-2">
           <Link
             to={`/anime/${entry.id}`}
-            className="min-w-0 flex-1 truncate text-[12.5px] font-medium text-bone/85 transition-colors hover:text-lav"
+            className="min-w-0 flex-1 truncate text-[12.5px] font-medium text-bone transition-colors hover:text-lav"
           >
             {entry.title}
           </Link>
           {entry.rating != null && (
-            <span className="mt-0.5 shrink-0 text-[9px] tabular-nums text-bone/45">{entry.rating}/10</span>
+            <span className="mt-0.5 shrink-0 text-[9px] tabular-nums text-tertiary">{entry.rating}/10</span>
           )}
         </div>
-        <p className="mt-1 truncate text-[9px] uppercase tracking-[0.15em] text-bone/30">
+        <p className="mt-1 truncate text-[9px] uppercase tracking-[0.15em] text-label">
           {[entry.year ? String(entry.year) : null, entry.genres[0], entry.episodes ? `${entry.episodes} eps` : null]
             .filter(Boolean)
             .join(' · ') || 'Anime'}
@@ -100,7 +100,7 @@ export function LibraryTile({ entry }: { entry: LibraryEntry }) {
             onClick={() => stepProgress(seed, -1)}
             disabled={entry.progress === 0}
             aria-label={`Remove an episode from ${entry.title}`}
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[3px] border border-white/10 text-bone/45 transition hover:border-lav/40 hover:text-bone disabled:pointer-events-none disabled:opacity-25"
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[3px] border border-white/10 text-tertiary transition hover:border-lav/40 hover:text-bone disabled:pointer-events-none disabled:opacity-50"
           >
             <Minus size={10} />
           </button>
@@ -116,11 +116,11 @@ export function LibraryTile({ entry }: { entry: LibraryEntry }) {
             onClick={() => stepProgress(seed, 1)}
             disabled={atTotal}
             aria-label={`Add an episode to ${entry.title}`}
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[3px] border border-white/10 text-bone/45 transition hover:border-lav/40 hover:text-bone disabled:pointer-events-none disabled:opacity-25"
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[3px] border border-white/10 text-tertiary transition hover:border-lav/40 hover:text-bone disabled:pointer-events-none disabled:opacity-50"
           >
             <Plus size={10} />
           </button>
-          <span className="w-8 shrink-0 text-right text-[8px] tabular-nums tracking-[0.08em] text-bone/25">
+          <span className="w-8 shrink-0 text-right text-[8px] tabular-nums tracking-[0.08em] text-label">
             {pct}%
           </span>
         </div>
@@ -130,7 +130,7 @@ export function LibraryTile({ entry }: { entry: LibraryEntry }) {
             value={entry.status}
             onChange={(event) => setStatus(seed, event.target.value as LibraryStatus)}
             aria-label={`Shelf for ${entry.title}`}
-            className="min-w-0 flex-1 cursor-pointer rounded-[3px] border border-white/[0.09] bg-ink px-1.5 py-1 text-[8px] uppercase tracking-[0.1em] text-bone/45 focus:border-lav/40 focus:outline-none"
+            className="min-w-0 flex-1 cursor-pointer rounded-[3px] border border-white/[0.09] bg-ink px-1.5 py-1 text-[8px] uppercase tracking-[0.1em] text-tertiary focus:border-lav/40 focus:outline-none"
           >
             {STATUS_ORDER.map((status) => (
               <option key={status} value={status} className="bg-ink text-bone">
@@ -143,7 +143,7 @@ export function LibraryTile({ entry }: { entry: LibraryEntry }) {
             onClick={() => setStatus(seed, 'completed')}
             disabled={entry.status === 'completed'}
             aria-label={`Mark ${entry.title} completed`}
-            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/10 text-bone/40 transition hover:border-lav/40 hover:text-lav disabled:opacity-25"
+            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/10 text-tertiary transition hover:border-lav/40 hover:text-lav disabled:opacity-50"
           >
             <Check size={10} />
           </button>
@@ -152,7 +152,7 @@ export function LibraryTile({ entry }: { entry: LibraryEntry }) {
             onClick={() => resetProgress(seed)}
             disabled={entry.progress === 0}
             aria-label={`Reset progress for ${entry.title}`}
-            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/10 text-bone/35 transition hover:border-lav/40 hover:text-bone disabled:opacity-25"
+            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/10 text-label transition hover:border-lav/40 hover:text-bone disabled:opacity-50"
           >
             <RotateCcw size={10} />
           </button>
@@ -160,13 +160,13 @@ export function LibraryTile({ entry }: { entry: LibraryEntry }) {
             type="button"
             onClick={() => remove(entry.id)}
             aria-label={`Remove ${entry.title} from library`}
-            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-bone/25 transition hover:text-red-300/80"
+            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-label transition hover:text-red-300/80"
           >
             <Trash size={11} />
           </button>
         </div>
 
-        <p className="mt-1.5 text-[8px] uppercase tracking-[0.14em] text-bone/20">
+        <p className="mt-1.5 text-[8px] uppercase tracking-[0.14em] text-label">
           Updated {timeAgo(entry.updatedAt)}
         </p>
       </div>

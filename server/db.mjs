@@ -1,3 +1,4 @@
+
 import crypto from 'node:crypto'
 import path from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
@@ -228,6 +229,7 @@ const MIGRATIONS = [
         code TEXT NOT NULL UNIQUE,
         host_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
         anime_id TEXT NOT NULL,
+
         episode_id TEXT NOT NULL,
         title TEXT NOT NULL,
         privacy TEXT NOT NULL DEFAULT 'private',
@@ -373,6 +375,54 @@ const MIGRATIONS = [
       CREATE INDEX idx_official_media_status ON official_media(status, updated_at DESC);
       CREATE INDEX idx_official_media_category ON official_media(category, updated_at DESC);
       CREATE INDEX idx_official_media_anime ON official_media(anime_source_id, category);
+    `,
+  },
+  {
+    version: 5,
+    sql: `
+      CREATE TABLE community_character_polls (
+        id TEXT PRIMARY KEY,
+        anime_id INTEGER NOT NULL UNIQUE,
+        anime_title TEXT NOT NULL,
+        question TEXT NOT NULL DEFAULT 'Who is your favourite character?',
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+      CREATE INDEX idx_character_polls_anime
+        ON community_character_polls(anime_id);
+
+      CREATE TABLE community_character_poll_options (
+        id TEXT PRIMARY KEY,
+        poll_id TEXT NOT NULL
+          REFERENCES community_character_polls(id) ON DELETE CASCADE,
+        character_id INTEGER NOT NULL,
+        name TEXT NOT NULL,
+        image TEXT,
+        role TEXT NOT NULL DEFAULT '',
+        position INTEGER NOT NULL DEFAULT 0,
+        UNIQUE (poll_id, character_id)
+      );
+      CREATE INDEX idx_character_poll_options_poll
+        ON community_character_poll_options(poll_id, position);
+
+      CREATE TABLE community_character_poll_votes (
+        poll_id TEXT NOT NULL
+          REFERENCES community_character_polls(id) ON DELETE CASCADE,
+        user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        option_id TEXT NOT NULL
+          REFERENCES community_character_poll_options(id) ON DELETE CASCADE,
+        created_at TEXT NOT NULL,
+        PRIMARY KEY (poll_id, user_id)
+      );
+      CREATE INDEX idx_character_poll_votes_option
+        ON community_character_poll_votes(option_id);
+    `,
+  },
+  {
+    version: 6,
+    sql: `
+      ALTER TABLE community_character_polls
+        ADD COLUMN closed INTEGER NOT NULL DEFAULT 0;
     `,
   },
 ]

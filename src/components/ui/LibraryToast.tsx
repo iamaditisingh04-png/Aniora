@@ -37,16 +37,16 @@ export function LibraryToast() {
               <SmartImage src={notice.cover} alt="" className="h-full w-full" />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="flex items-center gap-1.5 text-[8px] uppercase tracking-[0.2em] text-lav/80">
+              <span className="flex items-center gap-1.5 text-[8px] uppercase tracking-[0.2em] text-lav">
                 <Icon size={9} /> {notice.message}
               </span>
-              <span className="mt-1 block truncate text-[11.5px] text-bone/80">{notice.title}</span>
+              <span className="mt-1 block truncate text-[11.5px] text-bone">{notice.title}</span>
             </span>
             <button
               type="button"
               onClick={dismissNotice}
               aria-label="Dismiss notification"
-              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-bone/30 transition hover:text-bone/80"
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-label transition hover:text-bone"
             >
               <Close size={12} />
             </button>

@@ -76,7 +76,7 @@ export function SmartImage({
           {status === 'error' && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-2">
               <span className="font-serif text-3xl italic text-white/70">{label}</span>
-              <span className="max-w-[85%] truncate text-[9px] uppercase tracking-[0.28em] text-white/35">
+              <span className="max-w-[85%] truncate text-[9px] uppercase tracking-[0.28em] text-white/70">
                 {alt}
               </span>
             </div>

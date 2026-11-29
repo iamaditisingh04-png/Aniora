@@ -59,7 +59,7 @@ export function DiscoverSection({
             <RailSkeleton count={6} />
           )
         ) : items.length === 0 ? (
-          <p className="border-y border-dashed border-white/[0.08] py-10 text-center text-[11px] uppercase tracking-[0.2em] text-bone/25">
+          <p className="border-y border-dashed border-white/[0.08] py-10 text-center text-[11px] uppercase tracking-[0.2em] text-label">
             Nothing in this shelf right now
           </p>
         ) : layout === 'rail' ? (

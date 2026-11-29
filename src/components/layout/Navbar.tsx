@@ -58,18 +58,20 @@ export function Navbar({ onSearch }: { onSearch: () => void }) {
         <div
           className={cn(
             'transition-all duration-500',
-            scrolled ? 'border-b border-white/[0.08] bg-ink/70 backdrop-blur-xl' : 'border-b border-transparent',
+            scrolled
+              ? 'border-b border-white/20 bg-[#0b0810] shadow-[0_10px_35px_rgba(0,0,0,0.45)] backdrop-blur-2xl'
+              : 'border-b border-white/15 bg-[#0b0810]/95 backdrop-blur-xl',
           )}
         >
           <div
             className={cn(
-              'shell flex items-center justify-between transition-all duration-500',
+              'shell grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 transition-all duration-500',
               scrolled ? 'h-[64px]' : 'h-[84px]',
             )}
           >
             <Logo />
 
-            <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 rounded-full border border-white/[0.08] bg-white/[0.035] p-1 backdrop-blur-md lg:flex">
+            <nav className="hidden min-w-0 items-center justify-center gap-0.5 justify-self-center rounded-full border border-white/20 bg-[#171120] p-1.5 shadow-[0_8px_28px_rgba(0,0,0,0.45)] xl:flex">
               {LINKS.map((link) => {
                 const active =
                   link.to === '/' ? location.pathname === '/' : location.pathname.startsWith(link.to)
@@ -78,14 +80,14 @@ export function Navbar({ onSearch }: { onSearch: () => void }) {
                     key={link.to}
                     to={link.to}
                     className={cn(
-                      'relative rounded-full px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] transition-colors duration-300',
-                      active ? 'text-bone' : 'text-bone/45 hover:text-bone/85',
+                      'relative whitespace-nowrap rounded-full px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors duration-300',
+                      active ? 'text-white' : 'text-secondary hover:text-white',
                     )}
                   >
                     {active && (
                       <motion.span
                         layoutId="nav-pill"
-                        className="absolute inset-0 rounded-full border border-white/10 bg-white/[0.08]"
+                        className="absolute inset-0 rounded-full border border-lav/55 bg-lav/[0.22] shadow-[inset_0_0_12px_rgba(203,185,232,0.14)]"
                         transition={{ type: 'spring', stiffness: 340, damping: 32 }}
                       />
                     )}
@@ -95,23 +97,23 @@ export function Navbar({ onSearch }: { onSearch: () => void }) {
               })}
             </nav>
 
-            <div className="flex items-center gap-1.5 sm:gap-2.5">
+            <div className="flex shrink-0 items-center justify-end gap-1.5 sm:gap-2">
               <button
                 type="button"
                 onClick={onSearch}
-                className="group flex h-9 items-center gap-2 rounded-full border border-white/[0.09] bg-white/[0.03] pl-3 pr-2 text-bone/60 transition hover:border-lav/40 hover:text-bone sm:pr-3"
+                className="group flex h-10 items-center gap-2 rounded-full border border-lav/35 bg-[#221a2e] pl-3.5 pr-2.5 text-bone shadow-[0_4px_18px_rgba(0,0,0,0.38)] transition hover:border-lav/75 hover:bg-[#2d2240] hover:text-white sm:pr-3.5"
                 aria-label="Search anime"
               >
-                <Search size={15} />
+                <Search size={15} className="text-lav" />
                 <span className="hidden text-[10px] uppercase tracking-[0.18em] sm:inline">Search</span>
-                <kbd className="ml-1 hidden rounded border border-white/10 px-1.5 py-0.5 font-sans text-[9px] tracking-wide text-bone/35 sm:inline">
+                <kbd className="ml-1 hidden rounded border border-white/15 bg-white/[0.04] px-1.5 py-0.5 font-sans text-[9px] tracking-wide text-tertiary sm:inline">
                   ⌘K
                 </kbd>
               </button>
 
               <Link
                 to="/settings"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.09] text-bone/55 transition hover:border-lav/40 hover:text-bone"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-[#1a1422]/90 text-bone shadow-[0_4px_16px_rgba(0,0,0,0.22)] transition hover:border-lav/65 hover:bg-[#2a2037] hover:text-white"
                 aria-label="Personalization settings"
               >
                 <Gear size={15} />
@@ -128,7 +130,7 @@ export function Navbar({ onSearch }: { onSearch: () => void }) {
 
               <Link
                 to="/library"
-                className="relative flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.09] text-bone/65 transition hover:border-lav/40 hover:text-bone"
+                className="relative flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-[#1a1422]/90 text-bone shadow-[0_4px_16px_rgba(0,0,0,0.22)] transition hover:border-lav/65 hover:bg-[#2a2037] hover:text-white"
                 aria-label={`Watchlist, ${entries.length} titles`}
               >
                 <Bookmark size={15} />
@@ -150,7 +152,7 @@ export function Navbar({ onSearch }: { onSearch: () => void }) {
               <button
                 type="button"
                 onClick={() => setMenuOpen(true)}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.09] text-bone/70 transition hover:text-bone lg:hidden"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-[#1a1422]/90 text-bone shadow-[0_4px_16px_rgba(0,0,0,0.22)] transition hover:border-lav/65 hover:text-white xl:hidden"
                 aria-label="Open menu"
                 aria-expanded={menuOpen}
               >
@@ -164,7 +166,7 @@ export function Navbar({ onSearch }: { onSearch: () => void }) {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            className="fixed inset-0 z-[70] flex flex-col bg-ink/97 backdrop-blur-2xl lg:hidden"
+            className="fixed inset-0 z-[70] flex flex-col bg-ink/97 backdrop-blur-2xl xl:hidden"
             initial={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
             animate={{ opacity: 1, clipPath: 'inset(0 0 0% 0)' }}
             exit={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
@@ -175,7 +177,7 @@ export function Navbar({ onSearch }: { onSearch: () => void }) {
               <button
                 type="button"
                 onClick={() => setMenuOpen(false)}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/12 text-bone/80"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/12 text-bone"
                 aria-label="Close menu"
               >
                 <Close size={18} />
@@ -198,7 +200,7 @@ export function Navbar({ onSearch }: { onSearch: () => void }) {
                       <span className="font-display text-3xl font-semibold tracking-tight text-bone">
                         {link.label}
                       </span>
-                      <span className="font-mono text-[10px] tracking-[0.3em] text-bone/30">
+                      <span className="font-mono text-[10px] tracking-[0.3em] text-label">
                         0{index + 1}
                       </span>
                     </Link>
@@ -223,7 +225,7 @@ export function Navbar({ onSearch }: { onSearch: () => void }) {
                   <Search size={15} /> Search the universe
                 </button>
                 <div className="flex items-center justify-between gap-3">
-                  <p className="flex items-center gap-2 text-[10px] uppercase tracking-[0.24em] text-bone/30">
+                  <p className="flex items-center gap-2 text-[10px] uppercase tracking-[0.24em] text-label">
                     <Sparkle size={12} /> {entries.length} titles in your library
                   </p>
                   <Link

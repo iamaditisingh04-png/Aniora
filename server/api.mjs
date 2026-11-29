@@ -174,8 +174,23 @@ const ANIME_STATUSES = new Set(['RELEASING', 'FINISHED', 'NOT_YET_RELEASED', 'CA
 const FORMATS = new Set(['TV', 'MOVIE', 'OVA', 'ONA', 'SPECIAL', 'MUSIC'])
 const LICENSE_STATUSES = new Set(['unlicensed', 'cleared', 'owned', 'demo', 'expired'])
 
+function parseSourceId(value) {
+  if (value == null || value === '') return null
+  const parsed = Number(value)
+  if (!Number.isSafeInteger(parsed) || parsed <= 0) return null
+  return parsed
+}
+
+/**
+ * Partial-safe normaliser. Admin list actions send only the field they change
+ * (for example `{ published: true }`), so absent fields MUST keep the stored
+ * value instead of being reset to empty.
+ */
 function normalizeAnime(input, existing = {}) {
-  const title = cleanString(input.title, 160) || existing.title || 'Untitled'
+  const has = (key) => Object.prototype.hasOwnProperty.call(input, key)
+  const title = has('title')
+    ? cleanString(input.title, 160) || existing.title || 'Untitled'
+    : existing.title || 'Untitled'
   const status = ANIME_STATUSES.has(input.status) ? input.status : existing.status || 'FINISHED'
   const format = FORMATS.has(input.format) ? input.format : existing.format || 'TV'
   const licenseInput = input.license && typeof input.license === 'object' ? input.license : {}
@@ -190,23 +205,54 @@ function normalizeAnime(input, existing = {}) {
     expiresAt: keep(cleanString(licenseInput.expiresAt, 40), previousLicense.expiresAt || null),
     notes: keep(cleanString(licenseInput.notes, 600), previousLicense.notes || ''),
   }
+  const optionalText = (key, max) => {
+    if (!has(key)) return existing[key] ?? null
+    return cleanString(input[key], max) || null
+  }
   return {
+    sourceId: has('sourceId') ? parseSourceId(input.sourceId) : existing.sourceId ?? null,
     title,
-    romajiTitle: cleanString(input.romajiTitle, 160),
-    slug: slugify(input.slug || title),
-    synopsis: cleanString(input.synopsis, 6000),
-    year: parseYear(input.year),
+    romajiTitle: has('romajiTitle') ? cleanString(input.romajiTitle, 160) : existing.romajiTitle || '',
+    slug: has('slug')
+      ? slugify(input.slug || title)
+      : has('title')
+        ? slugify(title)
+        : existing.slug || slugify(title),
+    synopsis: has('synopsis') ? cleanString(input.synopsis, 6000) : existing.synopsis || '',
+    year: has('year') ? parseYear(input.year) : existing.year ?? null,
     status,
     format,
-    genres: cleanArray(input.genres),
-    studio: cleanString(input.studio, 120),
-    poster: cleanString(input.poster, 1000) || null,
-    banner: cleanString(input.banner, 1000) || null,
-    trailerUrl: cleanString(input.trailerUrl, 1000) || null,
-    published: Boolean(input.published),
+    genres: has('genres') ? cleanArray(input.genres) : existing.genres || [],
+    studio: has('studio') ? cleanString(input.studio, 120) : existing.studio || '',
+    poster: optionalText('poster', 1000),
+    banner: optionalText('banner', 1000),
+    trailerUrl: optionalText('trailerUrl', 1000),
+    published: has('published') ? Boolean(input.published) : existing.published ?? false,
     license,
     updatedAt: nowIso(),
   }
+}
+
+function sourceIdTaken(sourceId, ignoreId = null) {
+  if (!sourceId) return null
+  return (
+    getContent().anime.find(
+      (item) =>
+        !item.archived &&
+        item.id !== ignoreId &&
+        String(item.sourceId) === String(sourceId),
+    ) || null
+  )
+}
+
+function validateSourceIdInput(body) {
+  if (body.sourceId === undefined) return null
+  const raw = String(body.sourceId ?? '').trim()
+  if (!raw) return null
+  if (!/^\d+$/.test(raw) || Number(raw) <= 0) {
+    return 'The AniList id must be a positive number.'
+  }
+  return null
 }
 
 /* -------------------------------------------------------------------------- */
@@ -804,7 +850,10 @@ export async function handleApi(req, res) {
       const q = (url.searchParams.get('q') || '').toLowerCase()
       const status = url.searchParams.get('status') || ''
       const sort = url.searchParams.get('sort') || 'updated'
-      let items = getContent().anime.filter((item) => !item.archived)
+      let items =
+        status === 'archived'
+          ? getContent().anime.filter((item) => item.archived)
+          : getContent().anime.filter((item) => !item.archived)
       if (q) {
         items = items.filter(
           (item) =>
@@ -845,6 +894,7 @@ export async function handleApi(req, res) {
           episodes: (item.seasons || []).reduce((n, season) => n + (season.episodes?.length || 0), 0),
           updatedAt: item.updatedAt,
           demo: item.demo,
+          archived: Boolean(item.archived),
         })),
       })
     }
@@ -852,10 +902,18 @@ export async function handleApi(req, res) {
     if (pathname === '/api/admin/anime' && method === 'POST') {
       const body = await readJson(req)
       if (!cleanString(body.title)) return send(res, 400, { error: 'A title is required.' })
+      const sourceError = validateSourceIdInput(body)
+      if (sourceError) return send(res, 400, { error: sourceError })
+      const normalized = normalizeAnime(body)
+      const clash = sourceIdTaken(normalized.sourceId)
+      if (clash) {
+        return send(res, 409, {
+          error: `AniList id ${normalized.sourceId} is already linked to "${clash.title}".`,
+        })
+      }
       const anime = {
         id: newId('anime'),
-        sourceId: null,
-        ...normalizeAnime(body),
+        ...normalized,
         seasons: [],
         archived: false,
         createdAt: nowIso(),
@@ -868,14 +926,30 @@ export async function handleApi(req, res) {
 
     const animeMatch = /^\/api\/admin\/anime\/([^/]+)$/.exec(pathname)
     if (animeMatch) {
-      const anime = findAnime(animeMatch[1])
+      // Admins can reopen archived records; public lookups still use findAnime.
+      const anime = getContent().anime.find((item) => item.id === animeMatch[1]) || null
       if (!anime) return send(res, 404, { error: 'Anime not found.' })
       if (method === 'GET') return send(res, 200, { anime })
       if (method === 'PATCH') {
         const body = await readJson(req)
-        Object.assign(anime, normalizeAnime(body, anime))
+        const sourceError = validateSourceIdInput(body)
+        if (sourceError) return send(res, 400, { error: sourceError })
+        const normalized = normalizeAnime(body, anime)
+        const clash = sourceIdTaken(normalized.sourceId, anime.id)
+        if (clash) {
+          return send(res, 409, {
+            error: `AniList id ${normalized.sourceId} is already linked to "${clash.title}".`,
+          })
+        }
+        if (body.archived !== undefined) anime.archived = Boolean(body.archived)
+        Object.assign(anime, normalized)
         saveContent()
-        addAudit(req.admin.email, 'anime.update', anime.id, anime.title)
+        addAudit(
+          req.admin.email,
+          body.archived === false ? 'anime.restore' : 'anime.update',
+          anime.id,
+          anime.title,
+        )
         return send(res, 200, { anime })
       }
       if (method === 'DELETE') {
@@ -890,7 +964,8 @@ export async function handleApi(req, res) {
 
     const seasonCreate = /^\/api\/admin\/anime\/([^/]+)\/seasons$/.exec(pathname)
     if (seasonCreate && method === 'POST') {
-      const anime = findAnime(seasonCreate[1])
+      const anime =
+        getContent().anime.find((item) => item.id === seasonCreate[1]) || null
       if (!anime) return send(res, 404, { error: 'Anime not found.' })
       const body = await readJson(req)
       const season = {
@@ -1394,6 +1469,18 @@ export async function handleApi(req, res) {
         if (body.isDefault !== undefined) {
           patch.homepageSlot = body.isDefault ? 'default' : ''
           if (body.isDefault) patch.status = 'published'
+        }
+        // Rights fields are edited on the Hero page so publishing can satisfy
+        // the same publication rules as the owner media library.
+        for (const key of [
+          'licenseOwner',
+          'licenseType',
+          'distributionPermission',
+          'licenseExpiry',
+          'sourceAttribution',
+          'usageRestrictions',
+        ]) {
+          if (body[key] !== undefined) patch[key] = body[key]
         }
         const updated = updateMedia(media, patch, req.admin.email)
         if (updated.error) return send(res, 409, { error: updated.error })

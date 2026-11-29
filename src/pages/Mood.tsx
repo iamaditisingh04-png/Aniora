@@ -241,7 +241,7 @@ export default function Mood() {
             initial={reduce ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.15 }}
-            className="mt-6 max-w-xl text-sm leading-relaxed text-bone/45"
+            className="mt-6 max-w-xl text-sm leading-relaxed text-tertiary"
           >
             Four steps — feeling, shape, boundaries, shortlist. Every match is scored from real
             catalogue metadata and the titles already on your shelf, and every card tells you why
@@ -266,7 +266,7 @@ export default function Mood() {
                   aria-current={active ? 'step' : undefined}
                   className={cn(
                     'group relative flex flex-col items-start gap-1 text-left transition',
-                    index > step && 'cursor-default opacity-40',
+                    index > step && 'cursor-default opacity-60',
                   )}
                 >
                   <span className="flex items-center gap-2">
@@ -276,8 +276,8 @@ export default function Mood() {
                         active
                           ? 'border-lav/60 bg-lav/15 text-lav'
                           : done
-                            ? 'border-lav/30 text-lav/60'
-                            : 'border-white/12 text-bone/30',
+                            ? 'border-lav/30 text-lav'
+                            : 'border-white/12 text-label',
                       )}
                     >
                       {done ? <Check size={9} /> : String(index + 1).padStart(2, '0')}
@@ -285,13 +285,13 @@ export default function Mood() {
                     <span
                       className={cn(
                         'text-[8.5px] uppercase tracking-[0.18em]',
-                        active ? 'text-bone/85' : 'text-bone/35',
+                        active ? 'text-bone' : 'text-label',
                       )}
                     >
                       {item.label}
                     </span>
                   </span>
-                  <span className="hidden text-[8.5px] text-bone/25 sm:block">{item.line}</span>
+                  <span className="hidden text-[8.5px] text-label sm:block">{item.line}</span>
                   {active && (
                     <motion.span
                       layoutId="mood-step"
@@ -323,7 +323,7 @@ export default function Mood() {
                         How are you feeling tonight?
                       </h2>
                     </div>
-                    <p className="max-w-xs text-[11px] leading-relaxed text-bone/35">
+                    <p className="max-w-xs text-[11px] leading-relaxed text-label">
                       Choose as many as fit. The engine reads them together — genres, tone and the
                       titles you already finish.
                     </p>
@@ -351,7 +351,7 @@ export default function Mood() {
                           }}
                         >
                           <span className="flex items-start justify-between gap-2">
-                            <span className="font-mono text-[8px] tracking-[0.22em] text-bone/25">
+                            <span className="font-mono text-[8px] tracking-[0.22em] text-label">
                               {String(index + 1).padStart(2, '0')}
                             </span>
                             <span
@@ -364,10 +364,10 @@ export default function Mood() {
                             </span>
                           </span>
                           <span className="mt-3 block">
-                            <span className="block font-display text-[12.5px] font-semibold leading-tight text-bone/90">
+                            <span className="block font-display text-[12.5px] font-semibold leading-tight text-bone">
                               {mood.prompt}
                             </span>
-                            <span className="mt-1.5 block text-[9px] leading-snug text-bone/35">
+                            <span className="mt-1.5 block text-[9px] leading-snug text-label">
                               {mood.line}
                             </span>
                           </span>
@@ -389,7 +389,7 @@ export default function Mood() {
                       )}
                     >
                       <span className="flex items-start justify-between">
-                        <Sparkle size={13} className={surprise ? 'text-ember' : 'text-bone/30'} />
+                        <Sparkle size={13} className={surprise ? 'text-ember' : 'text-label'} />
                         <span
                           className={cn(
                             'flex h-4 w-4 items-center justify-center rounded-full border',
@@ -400,10 +400,10 @@ export default function Mood() {
                         </span>
                       </span>
                       <span className="mt-3 block">
-                        <span className="block font-display text-[12.5px] font-semibold leading-tight text-bone/90">
+                        <span className="block font-display text-[12.5px] font-semibold leading-tight text-bone">
                           Surprise me!
                         </span>
-                        <span className="mt-1.5 block text-[9px] leading-snug text-bone/35">
+                        <span className="mt-1.5 block text-[9px] leading-snug text-label">
                           No register — just the archive&rsquo;s least obvious corner.
                         </span>
                       </span>
@@ -411,7 +411,7 @@ export default function Mood() {
                   </div>
 
                   <div className="mt-7 flex items-center justify-between gap-4 border-t border-white/[0.07] pt-5">
-                    <p className="text-[9px] uppercase tracking-[0.18em] text-bone/30">
+                    <p className="text-[9px] uppercase tracking-[0.18em] text-label">
                       {moods.length
                         ? `${moods.length} feeling${moods.length > 1 ? 's' : ''} selected`
                         : surprise
@@ -435,7 +435,7 @@ export default function Mood() {
                         What kind of watch is this?
                       </h2>
                     </div>
-                    <p className="max-w-xs text-[11px] leading-relaxed text-bone/35">
+                    <p className="max-w-xs text-[11px] leading-relaxed text-label">
                       Not a genre — a shape. It narrows format, length and broadcast status before a
                       single title is scored.
                     </p>
@@ -462,16 +462,16 @@ export default function Mood() {
                           <span
                             className={cn(
                               'mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border font-mono text-[9px]',
-                              active ? 'border-lav/60 text-lav' : 'border-white/12 text-bone/30',
+                              active ? 'border-lav/60 text-lav' : 'border-white/12 text-label',
                             )}
                           >
                             {active ? <Check size={11} /> : String(index + 1).padStart(2, '0')}
                           </span>
                           <span>
-                            <span className="block font-display text-[13.5px] font-semibold text-bone/90">
+                            <span className="block font-display text-[13.5px] font-semibold text-bone">
                               {item.label}
                             </span>
-                            <span className="mt-1 block text-[10.5px] leading-relaxed text-bone/40">
+                            <span className="mt-1 block text-[10.5px] leading-relaxed text-tertiary">
                               {item.line}
                             </span>
                             <span className="mt-2 flex flex-wrap gap-1">
@@ -488,7 +488,7 @@ export default function Mood() {
                                 .map((tag) => (
                                   <span
                                     key={tag}
-                                    className="rounded-full border border-white/10 px-2 py-0.5 text-[7.5px] uppercase tracking-[0.14em] text-bone/40"
+                                    className="rounded-full border border-white/10 px-2 py-0.5 text-[7.5px] uppercase tracking-[0.14em] text-tertiary"
                                   >
                                     {tag}
                                   </span>
@@ -504,7 +504,7 @@ export default function Mood() {
                     <button
                       type="button"
                       onClick={() => go(0)}
-                      className="flex items-center gap-2 text-[9.5px] uppercase tracking-[0.18em] text-bone/40 transition hover:text-bone"
+                      className="flex items-center gap-2 text-[9.5px] uppercase tracking-[0.18em] text-tertiary transition hover:text-bone"
                     >
                       <ArrowLeft size={12} /> Back
                     </button>
@@ -525,7 +525,7 @@ export default function Mood() {
                         Set the boundaries <span className="font-serif italic text-lav">— or don&rsquo;t.</span>
                       </h2>
                     </div>
-                    <p className="max-w-xs text-[11px] leading-relaxed text-bone/35">
+                    <p className="max-w-xs text-[11px] leading-relaxed text-label">
                       Everything here is optional. These are filters on the catalogue, not votes on
                       your taste.
                     </p>
@@ -540,8 +540,8 @@ export default function Mood() {
 
                     <div>
                       <div className="flex items-baseline justify-between">
-                        <p className="text-[8.5px] uppercase tracking-[0.24em] text-bone/35">Minimum rating</p>
-                        <span className="font-display text-[13px] text-bone/75">
+                        <p className="text-[8.5px] uppercase tracking-[0.24em] text-label">Minimum rating</p>
+                        <span className="font-display text-[13px] text-secondary">
                           {minRating ? `${minRating}.0+` : 'Any'}
                         </span>
                       </div>
@@ -556,7 +556,7 @@ export default function Mood() {
                         className="mt-3 h-1 w-full cursor-pointer appearance-none rounded-full bg-white/15"
                         style={{ accentColor: '#CBB9E8' }}
                       />
-                      <div className="mt-2 flex justify-between text-[8px] uppercase tracking-[0.16em] text-bone/25">
+                      <div className="mt-2 flex justify-between text-[8px] uppercase tracking-[0.16em] text-label">
                         <span>Any</span>
                         <span>9.0</span>
                       </div>
@@ -564,14 +564,14 @@ export default function Mood() {
 
                     <div>
                       <div className="flex items-baseline justify-between">
-                        <p className="text-[8.5px] uppercase tracking-[0.24em] text-bone/35">
+                        <p className="text-[8.5px] uppercase tracking-[0.24em] text-label">
                           Lean into genres
                         </p>
                         {genres.length > 0 && (
                           <button
                             type="button"
                             onClick={() => setGenres([])}
-                            className="text-[8px] uppercase tracking-[0.16em] text-bone/30 transition hover:text-bone"
+                            className="text-[8px] uppercase tracking-[0.16em] text-label transition hover:text-bone"
                           >
                             Clear
                           </button>
@@ -590,7 +590,7 @@ export default function Mood() {
                                 'rounded-full border px-3 py-1.5 text-[9px] uppercase tracking-[0.14em] transition',
                                 active
                                   ? 'border-lav/50 bg-lav/12 text-lav'
-                                  : 'border-white/10 text-bone/40 hover:border-white/25 hover:text-bone/70',
+                                  : 'border-white/10 text-tertiary hover:border-white/25 hover:text-secondary',
                               )}
                             >
                               {genre}
@@ -605,7 +605,7 @@ export default function Mood() {
                     <button
                       type="button"
                       onClick={() => go(1)}
-                      className="flex items-center gap-2 text-[9.5px] uppercase tracking-[0.18em] text-bone/40 transition hover:text-bone"
+                      className="flex items-center gap-2 text-[9.5px] uppercase tracking-[0.18em] text-tertiary transition hover:text-bone"
                     >
                       <ArrowLeft size={12} /> Back
                     </button>
@@ -613,7 +613,7 @@ export default function Mood() {
                       <button
                         type="button"
                         onClick={() => runMatch(false, true)}
-                        className="text-[9px] uppercase tracking-[0.16em] text-bone/30 transition hover:text-bone/70"
+                        className="text-[9px] uppercase tracking-[0.16em] text-label transition hover:text-secondary"
                       >
                         Skip preferences
                       </button>
@@ -643,7 +643,7 @@ export default function Mood() {
                         )}
                       </h2>
                       {!generating && results.length > 0 && (
-                        <p className="mt-2 text-[11px] text-bone/35">
+                        <p className="mt-2 text-[11px] text-label">
                           {results.length} matches · scored from genres, ratings, status and your
                           library · {poolSource === 'live' ? 'live catalogue' : 'cached catalogue'}
                         </p>
@@ -653,7 +653,7 @@ export default function Mood() {
                       <button
                         type="button"
                         onClick={() => go(2)}
-                        className="flex h-9 items-center gap-2 rounded-full border border-white/12 px-4 text-[9px] uppercase tracking-[0.16em] text-bone/55 transition hover:border-lav/40 hover:text-bone"
+                        className="flex h-9 items-center gap-2 rounded-full border border-white/12 px-4 text-[9px] uppercase tracking-[0.16em] text-tertiary transition hover:border-lav/40 hover:text-bone"
                       >
                         <ArrowLeft size={11} /> Adjust
                       </button>
@@ -674,7 +674,7 @@ export default function Mood() {
                       {scoreFilters.map((filter) => (
                         <span
                           key={filter}
-                          className="rounded-full border border-lav/25 bg-lav/[0.06] px-2.5 py-1 text-[8px] uppercase tracking-[0.16em] text-lav/80"
+                          className="rounded-full border border-lav/25 bg-lav/[0.06] px-2.5 py-1 text-[8px] uppercase tracking-[0.16em] text-lav"
                         >
                           {filter}
                         </span>
@@ -702,11 +702,11 @@ export default function Mood() {
                     </div>
                   ) : results.length === 0 ? (
                     <div className="mt-7 rounded-[5px] border border-dashed border-white/12 px-6 py-16 text-center">
-                      <Sparkle size={20} className="mx-auto text-lav/45" />
-                      <p className="mt-4 font-serif text-xl italic text-bone/60">
+                      <Sparkle size={20} className="mx-auto text-lav" />
+                      <p className="mt-4 font-serif text-xl italic text-secondary">
                         Nothing cleared the filters.
                       </p>
-                      <p className="mx-auto mt-2 max-w-sm text-[11px] leading-relaxed text-bone/35">
+                      <p className="mx-auto mt-2 max-w-sm text-[11px] leading-relaxed text-label">
                         The catalogue may be thinner than the boundaries. Try a wider net, or change
                         the mood.
                       </p>
@@ -733,13 +733,13 @@ export default function Mood() {
                       </motion.div>
 
                       {exhausted && (
-                        <p className="mt-5 text-center text-[10px] uppercase tracking-[0.18em] text-bone/30">
+                        <p className="mt-5 text-center text-[10px] uppercase tracking-[0.18em] text-label">
                           That&rsquo;s every match at this setting.
                         </p>
                       )}
 
                       <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.07] pt-5">
-                        <p className="max-w-md text-[9px] uppercase leading-relaxed tracking-[0.18em] text-bone/25">
+                        <p className="max-w-md text-[9px] uppercase leading-relaxed tracking-[0.18em] text-label">
                           Scored locally · no AI key required · library titles excluded
                         </p>
                         <Button
@@ -776,7 +776,7 @@ function ChoiceGroup<T extends string>({
 }) {
   return (
     <div>
-      <p className="text-[8.5px] uppercase tracking-[0.24em] text-bone/35">{label}</p>
+      <p className="text-[8.5px] uppercase tracking-[0.24em] text-label">{label}</p>
       <div className="mt-2.5 flex flex-wrap gap-1.5">
         {options.map((option) => {
           const active = option.key === value
@@ -790,7 +790,7 @@ function ChoiceGroup<T extends string>({
                 'rounded-full border px-3 py-1.5 text-[9px] uppercase tracking-[0.12em] transition',
                 active
                   ? 'border-lav/50 bg-lav/12 text-lav'
-                  : 'border-white/10 text-bone/40 hover:border-white/25 hover:text-bone/70',
+                  : 'border-white/10 text-tertiary hover:border-white/25 hover:text-secondary',
               )}
             >
               {option.label}

@@ -1,6 +1,6 @@
 import crypto from 'node:crypto'
 import { db, findUserById, nowIso, newId, publicUser } from './db.mjs'
-import { findAnime, getContent } from './store.mjs'
+import { addAudit, findAnime, getContent } from './store.mjs'
 
 /* -------------------------------------------------------------------------- */
 /* Catalogues and limits                                                     */
@@ -277,6 +277,181 @@ function findDebate(key) {
   )
 }
 
+
+/* -------------------------------------------------------------------------- */
+/* Anime character polls                                                     */
+/* -------------------------------------------------------------------------- */
+
+async function ensureCharacterPoll(animeId) {
+  let poll = db.prepare('SELECT * FROM community_character_polls WHERE anime_id = ?').get(animeId)
+  if (poll) {
+    // A poll row can exist without options if an earlier AniList fetch was
+    // interrupted. Repair it instead of serving a permanently empty poll.
+    const optionCount = db
+      .prepare('SELECT COUNT(*) AS n FROM community_character_poll_options WHERE poll_id = ?')
+      .get(poll.id)
+    if (Number(optionCount?.n) > 0) return poll
+  }
+
+  const response = await fetch('https://graphql.anilist.co', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({
+      query: `
+        query CharacterPollAnime($id: Int) {
+          Media(id: $id, type: ANIME) {
+            id
+            title { english romaji }
+            characters(sort: ROLE, perPage: 24) {
+              edges {
+                id
+                role
+                node {
+                  id
+                  name { full }
+                  image { large medium }
+                }
+              }
+            }
+          }
+        }
+      `,
+      variables: { id: animeId },
+    }),
+    signal: AbortSignal.timeout(10000),
+  })
+
+  if (!response.ok) {
+    const error = new Error('Character data is temporarily unavailable.')
+    error.status = response.status === 429 ? 503 : 502
+    throw error
+  }
+
+  const payload = await response.json()
+  const media = payload?.data?.Media
+  const edges = media?.characters?.edges
+  if (!media || !Array.isArray(edges) || edges.length === 0) return null
+
+  const title = String(media.title?.english || media.title?.romaji || `Anime ${animeId}`).slice(0, 240)
+  const at = nowIso()
+  const pollId = newId('cpoll')
+
+  db.exec('BEGIN')
+  try {
+    db.prepare(`
+      INSERT OR IGNORE INTO community_character_polls
+        (id, anime_id, anime_title, question, created_at, updated_at)
+      VALUES (?, ?, ?, 'Who is your favourite character?', ?, ?)
+    `).run(pollId, animeId, title, at, at)
+
+    poll = db.prepare('SELECT * FROM community_character_polls WHERE anime_id = ?').get(animeId)
+    if (poll) {
+      const insertOption = db.prepare(`
+        INSERT OR IGNORE INTO community_character_poll_options
+          (id, poll_id, character_id, name, image, role, position)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
+      `)
+
+      edges.slice(0, 24).forEach((edge, index) => {
+        const character = edge?.node
+        const characterId = Number(character?.id)
+        const name = String(character?.name?.full || '').trim().slice(0, 120)
+        if (!Number.isSafeInteger(characterId) || characterId <= 0 || !name) return
+
+        const candidateImage = character?.image?.large || character?.image?.medium || null
+        const image = typeof candidateImage === 'string' &&
+          /^https:\/\/[^/]+/i.test(candidateImage)
+          ? candidateImage.slice(0, 1000)
+          : null
+
+        insertOption.run(
+          newId('copt'),
+          poll.id,
+          characterId,
+          name,
+          image,
+          String(edge?.role || '').slice(0, 40),
+          index,
+        )
+      })
+    }
+    db.exec('COMMIT')
+  } catch (error) {
+    db.exec('ROLLBACK')
+    throw error
+  }
+
+  return poll
+}
+
+function characterPollRow(poll, viewerId) {
+  if (!poll) return null
+
+  const options = db.prepare(`
+    SELECT o.id, o.character_id, o.name, o.image, o.role, o.position,
+      (SELECT COUNT(*) FROM community_character_poll_votes v WHERE v.option_id = o.id) AS votes
+    FROM community_character_poll_options o
+    WHERE o.poll_id = ?
+    ORDER BY o.position ASC
+  `).all(poll.id)
+
+  const totalVotes = options.reduce((sum, option) => sum + Number(option.votes), 0)
+  const myVote = viewerId
+    ? db.prepare(
+        'SELECT option_id FROM community_character_poll_votes WHERE poll_id = ? AND user_id = ?',
+      ).get(poll.id, viewerId)
+    : null
+
+  return {
+    id: poll.id,
+    animeId: Number(poll.anime_id),
+    animeTitle: poll.anime_title,
+    question: poll.question,
+    closed: Boolean(poll.closed),
+    createdAt: poll.created_at,
+    updatedAt: poll.updated_at,
+    options: options.map((option) => {
+      const votes = Number(option.votes)
+      return {
+        id: option.id,
+        characterId: Number(option.character_id),
+        name: option.name,
+        image: option.image,
+        role: option.role,
+        votes,
+        percentage: totalVotes ? Math.round((votes / totalVotes) * 100) : 0,
+      }
+    }),
+    totalVotes,
+    myVote: myVote?.option_id || null,
+  }
+}
+
+function normalizePollOptions(value) {
+  if (!Array.isArray(value)) return []
+  const used = new Set()
+  return value
+    .slice(0, 16)
+    .map((entry, index) => {
+      const name = String(entry?.name || entry?.label || '').trim().slice(0, 120)
+      if (!name) return null
+      const provided = Number(entry?.characterId)
+      let characterId =
+        Number.isSafeInteger(provided) && provided > 0 ? provided : -(index + 1)
+      while (used.has(characterId)) characterId -= 1000
+      used.add(characterId)
+      const rawImage = typeof entry?.image === 'string' ? entry.image.trim() : ''
+      return {
+        name,
+        characterId,
+        image: /^https:\/\//i.test(rawImage) ? rawImage.slice(0, 1000) : null,
+        role: String(entry?.role || '').trim().slice(0, 40),
+        position: index,
+      }
+    })
+    .filter(Boolean)
+}
+
 /* -------------------------------------------------------------------------- */
 /* Requests and feedback                                                     */
 /* -------------------------------------------------------------------------- */
@@ -382,6 +557,54 @@ export async function handleCommunity(req, res, ctx) {
   }
 
   try {
+
+    /* -------------------------- character polls --------------------------- */
+    const characterPollMatch = /^\/api\/community\/character-polls\/(\d+)(?:\/(vote))?$/.exec(pathname)
+    if (characterPollMatch) {
+      const animeId = Number(characterPollMatch[1])
+      const action = characterPollMatch[2] || null
+      if (!Number.isSafeInteger(animeId) || animeId <= 0) {
+        return send(res, 400, { error: 'A valid anime ID is required.' }), true
+      }
+
+      if (!action && method === 'GET') {
+        if (!allow(`character-poll-read:${animeId}`, 20, 60 * 1000)) {
+          return send(res, 429, { error: 'Please wait before refreshing this poll.' }), true
+        }
+        const poll = await ensureCharacterPoll(animeId)
+        return send(res, 200, { poll: characterPollRow(poll, viewerId) }), true
+      }
+
+      if (action === 'vote' && method === 'POST') {
+        if (!needAuth()) return true
+        if (!allow(`character-poll-vote:${viewerId}`, 20, 60 * 1000)) {
+          return send(res, 429, { error: 'You are voting too quickly. Please try again shortly.' }), true
+        }
+
+        const poll = await ensureCharacterPoll(animeId)
+        if (!poll) return send(res, 404, { error: 'No character poll is available for this anime yet.' }), true
+        if (poll.closed) return send(res, 409, { error: 'This character poll is closed.' }), true
+
+        const input = await body()
+        const optionId = String(input.optionId || '')
+        const option = db.prepare(
+          'SELECT id FROM community_character_poll_options WHERE id = ? AND poll_id = ?',
+        ).get(optionId, poll.id)
+
+        if (!option) return send(res, 400, { error: 'Choose a character from this poll.' }), true
+
+        db.prepare(`
+          INSERT INTO community_character_poll_votes (poll_id, user_id, option_id, created_at)
+          VALUES (?, ?, ?, ?)
+          ON CONFLICT(poll_id, user_id) DO UPDATE SET
+            option_id = excluded.option_id,
+            created_at = excluded.created_at
+        `).run(poll.id, viewerId, option.id, nowIso())
+
+        return send(res, 200, { poll: characterPollRow(poll, viewerId), voted: true }), true
+      }
+    }
+
     /* ------------------------------- overview ------------------------------ */
     if (pathname === '/api/community/overview' && method === 'GET') {
       const count = (sql) => Number(db.prepare(sql).get().n) || 0
@@ -1252,6 +1475,160 @@ export async function handleCommunity(req, res, ctx) {
     if (pathname.startsWith('/api/admin/community')) {
       if (!needAdmin()) return true
 
+      if (pathname === '/api/admin/community/character-polls' && method === 'GET') {
+        const polls = db
+          .prepare('SELECT * FROM community_character_polls ORDER BY updated_at DESC')
+          .all()
+        return (
+          send(res, 200, {
+            polls: polls.map((poll) => characterPollRow(poll, null)),
+          }),
+          true
+        )
+      }
+
+      if (pathname === '/api/admin/community/character-polls' && method === 'POST') {
+        const input = await body()
+        const animeId = Number(input.animeId)
+        if (!Number.isSafeInteger(animeId) || animeId <= 0) {
+          return send(res, 400, { error: 'A valid AniList anime id is required.' }), true
+        }
+        const options = normalizePollOptions(input.options)
+        if (options.length < 2) {
+          return send(res, 400, { error: 'A poll needs at least two character options.' }), true
+        }
+        const question =
+          cleanString(input.question, 200) || 'Who is your favourite character?'
+        const animeTitle =
+          cleanString(input.animeTitle, 240) || `Anime ${animeId}`
+        const at = nowIso()
+        let poll = db
+          .prepare('SELECT * FROM community_character_polls WHERE anime_id = ?')
+          .get(animeId)
+
+        db.exec('BEGIN')
+        try {
+          if (poll) {
+            db.prepare(
+              'UPDATE community_character_polls SET anime_title = ?, question = ?, closed = ?, updated_at = ? WHERE id = ?',
+            ).run(animeTitle, question, input.closed ? 1 : 0, at, poll.id)
+          } else {
+            const pollId = newId('cpoll')
+            db.prepare(
+              `INSERT INTO community_character_polls
+                (id, anime_id, anime_title, question, closed, created_at, updated_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?)`,
+            ).run(pollId, animeId, animeTitle, question, input.closed ? 1 : 0, at, at)
+          }
+          poll = db
+            .prepare('SELECT * FROM community_character_polls WHERE anime_id = ?')
+            .get(animeId)
+          // Options are replaced as a set; votes reference options, so replacing
+          // them clears votes for this poll by design.
+          db.prepare('DELETE FROM community_character_poll_options WHERE poll_id = ?').run(poll.id)
+          const insert = db.prepare(
+            `INSERT INTO community_character_poll_options
+              (id, poll_id, character_id, name, image, role, position)
+             VALUES (?, ?, ?, ?, ?, ?, ?)`,
+          )
+          for (const option of options) {
+            insert.run(
+              newId('copt'),
+              poll.id,
+              option.characterId,
+              option.name,
+              option.image,
+              option.role,
+              option.position,
+            )
+          }
+          db.exec('COMMIT')
+        } catch (error) {
+          db.exec('ROLLBACK')
+          throw error
+        }
+        addAudit(
+          req.admin?.email || 'admin',
+          'community.poll.create',
+          poll.id,
+          `${animeTitle} · ${options.length} options`,
+        )
+        return send(res, 201, { poll: characterPollRow(poll, null) }), true
+      }
+
+      const adminPollMatch = /^\/api\/admin\/community\/character-polls\/([^/]+)$/.exec(pathname)
+      if (adminPollMatch && method === 'PATCH') {
+        const poll = db
+          .prepare('SELECT * FROM community_character_polls WHERE id = ?')
+          .get(adminPollMatch[1])
+        if (!poll) return send(res, 404, { error: 'Character poll not found.' }), true
+        const input = await body()
+        const question =
+          input.question !== undefined
+            ? cleanString(input.question, 200) || poll.question
+            : poll.question
+        const closed = input.closed !== undefined ? (input.closed ? 1 : 0) : poll.closed
+        const options = input.options !== undefined ? normalizePollOptions(input.options) : null
+        if (options && options.length < 2) {
+          return send(res, 400, { error: 'A poll needs at least two character options.' }), true
+        }
+
+        db.exec('BEGIN')
+        try {
+          db.prepare(
+            'UPDATE community_character_polls SET question = ?, closed = ?, updated_at = ? WHERE id = ?',
+          ).run(question, closed, nowIso(), poll.id)
+          if (options) {
+            db.prepare('DELETE FROM community_character_poll_options WHERE poll_id = ?').run(poll.id)
+            const insert = db.prepare(
+              `INSERT INTO community_character_poll_options
+                (id, poll_id, character_id, name, image, role, position)
+               VALUES (?, ?, ?, ?, ?, ?, ?)`,
+            )
+            for (const option of options) {
+              insert.run(
+                newId('copt'),
+                poll.id,
+                option.characterId,
+                option.name,
+                option.image,
+                option.role,
+                option.position,
+              )
+            }
+          }
+          db.exec('COMMIT')
+        } catch (error) {
+          db.exec('ROLLBACK')
+          throw error
+        }
+        const updated = db
+          .prepare('SELECT * FROM community_character_polls WHERE id = ?')
+          .get(poll.id)
+        addAudit(
+          req.admin?.email || 'admin',
+          'community.poll.update',
+          poll.id,
+          `${poll.anime_title} · ${closed ? 'closed' : 'open'}${options ? ` · ${options.length} options replaced` : ''}`,
+        )
+        return send(res, 200, { poll: characterPollRow(updated, null) }), true
+      }
+
+      if (adminPollMatch && method === 'DELETE') {
+        const poll = db
+          .prepare('SELECT * FROM community_character_polls WHERE id = ?')
+          .get(adminPollMatch[1])
+        if (!poll) return send(res, 404, { error: 'Character poll not found.' }), true
+        db.prepare('DELETE FROM community_character_polls WHERE id = ?').run(poll.id)
+        addAudit(
+          req.admin?.email || 'admin',
+          'community.poll.delete',
+          poll.id,
+          `${poll.anime_title} (AniList ${poll.anime_id})`,
+        )
+        return send(res, 200, { deleted: true }), true
+      }
+
       if (pathname === '/api/admin/community/reports' && method === 'GET') {
         const rows = db
           .prepare(
@@ -1299,6 +1676,12 @@ export async function handleCommunity(req, res, ctx) {
           req.admin?.email || '',
           report.id,
         )
+        addAudit(
+          req.admin?.email || 'admin',
+          'community.report.resolve',
+          report.id,
+          `${action} · comment ${report.comment_id}`,
+        )
         return send(res, 200, { resolved: true }), true
       }
 
@@ -1330,6 +1713,12 @@ export async function handleCommunity(req, res, ctx) {
             nowIso(),
           )
         }
+        addAudit(
+          req.admin?.email || 'admin',
+          'community.request.update',
+          row.id,
+          `${row.title} · ${status}`,
+        )
         return send(res, 200, { request: requestRow(db.prepare('SELECT * FROM community_requests WHERE id = ?').get(row.id), viewerId) }), true
       }
 
@@ -1369,6 +1758,12 @@ export async function handleCommunity(req, res, ctx) {
           input.adminResponse != null ? cleanString(input.adminResponse, 1500) : row.admin_response,
           nowIso(),
           row.id,
+        )
+        addAudit(
+          req.admin?.email || 'admin',
+          'community.feedback.update',
+          row.id,
+          `${row.title} · ${input.status || row.status}`,
         )
         return send(res, 200, { updated: true }), true
       }

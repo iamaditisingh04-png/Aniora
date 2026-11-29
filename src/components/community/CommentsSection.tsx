@@ -46,12 +46,12 @@ function Avatar({ name, avatar, size = 32 }: { name: string; avatar: number; siz
 
 function SpoilerBody({ body }: { body: string }) {
   const [revealed, setRevealed] = useState(false)
-  if (revealed) return <p className="mt-1 whitespace-pre-wrap text-[12.5px] leading-relaxed text-bone/65">{body}</p>
+  if (revealed) return <p className="mt-1 whitespace-pre-wrap text-[12.5px] leading-relaxed text-secondary">{body}</p>
   return (
     <button
       type="button"
       onClick={() => setRevealed(true)}
-      className="mt-1.5 flex w-full items-center gap-2 rounded-sm border border-ember/25 bg-ember/[0.05] px-3 py-2 text-left text-[10.5px] uppercase tracking-[0.14em] text-ember/80 transition hover:border-ember/45"
+      className="mt-1.5 flex w-full items-center gap-2 rounded-sm border border-ember/25 bg-ember/[0.05] px-3 py-2 text-left text-[10.5px] uppercase tracking-[0.14em] text-ember transition hover:border-ember/45"
     >
       <Sparkle size={11} /> Spoiler — tap to reveal
     </button>
@@ -117,27 +117,27 @@ function CommentItem({
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
               <Link
                 to={`/community/u/${node.user.id}`}
-                className="text-[11.5px] font-semibold text-bone/85 transition hover:text-lav"
+                className="text-[11.5px] font-semibold text-bone transition hover:text-lav"
               >
                 {node.user.name}
               </Link>
               {node.user.role === 'admin' ? (
-                <span className="rounded-full border border-lav/30 bg-lav/[0.06] px-1.5 py-0.5 text-[7.5px] uppercase tracking-[0.14em] text-lav/80">
+                <span className="rounded-full border border-lav/30 bg-lav/[0.06] px-1.5 py-0.5 text-[7.5px] uppercase tracking-[0.14em] text-lav">
                   Archivist
                 </span>
               ) : (
                 node.user.badge && (
-                  <span className="rounded-full border border-white/10 bg-white/[0.03] px-1.5 py-0.5 text-[7.5px] uppercase tracking-[0.12em] text-bone/35">
+                  <span className="rounded-full border border-white/10 bg-white/[0.03] px-1.5 py-0.5 text-[7.5px] uppercase tracking-[0.12em] text-label">
                     {node.user.badge}
                   </span>
                 )
               )}
               {node.pinned && (
-                <span className="rounded-full border border-ember/30 bg-ember/[0.06] px-1.5 py-0.5 text-[7.5px] uppercase tracking-[0.14em] text-ember/80">
+                <span className="rounded-full border border-ember/30 bg-ember/[0.06] px-1.5 py-0.5 text-[7.5px] uppercase tracking-[0.14em] text-ember">
                   Pinned
                 </span>
               )}
-              <span className="text-[9px] uppercase tracking-[0.14em] text-bone/25">
+              <span className="text-[9px] uppercase tracking-[0.14em] text-label">
                 {timeAgo(Date.parse(node.createdAt))}
                 {node.editedAt ? ' · edited' : ''}
               </span>
@@ -149,10 +149,10 @@ function CommentItem({
                   value={editBody}
                   onChange={(event) => setEditBody(event.target.value)}
                   rows={3}
-                  className="w-full resize-y rounded-sm border border-white/12 bg-[#0c0912] px-3 py-2 text-[12px] leading-relaxed text-bone/80 focus:border-lav/50 focus:outline-none"
+                  className="w-full resize-y rounded-sm border border-white/12 bg-[#0c0912] px-3 py-2 text-[12px] leading-relaxed text-bone focus:border-lav/50 focus:outline-none"
                 />
                 <div className="flex flex-wrap items-center gap-2">
-                  <label className="flex items-center gap-1.5 text-[9px] uppercase tracking-[0.14em] text-bone/40">
+                  <label className="flex items-center gap-1.5 text-[9px] uppercase tracking-[0.14em] text-tertiary">
                     <input
                       type="checkbox"
                       checked={editSpoiler}
@@ -169,31 +169,31 @@ function CommentItem({
                         setEditing(false)
                       })
                     }
-                    className="text-[9px] uppercase tracking-[0.14em] text-lav hover:text-bone disabled:opacity-40"
+                    className="text-[9px] uppercase tracking-[0.14em] text-lav hover:text-bone disabled:opacity-55"
                   >
                     Save
                   </button>
                   <button
                     type="button"
                     onClick={() => setEditing(false)}
-                    className="text-[9px] uppercase tracking-[0.14em] text-bone/35 hover:text-bone"
+                    className="text-[9px] uppercase tracking-[0.14em] text-label hover:text-bone"
                   >
                     Cancel
                   </button>
                 </div>
               </div>
             ) : node.status === 'deleted' ? (
-              <p className="mt-1 text-[12px] italic text-bone/25">This comment was removed.</p>
+              <p className="mt-1 text-[12px] italic text-label">This comment was removed.</p>
             ) : node.spoiler ? (
               <SpoilerBody body={node.body} />
             ) : (
-              <p className="mt-1 whitespace-pre-wrap text-[12.5px] leading-relaxed text-bone/65">{node.body}</p>
+              <p className="mt-1 whitespace-pre-wrap text-[12.5px] leading-relaxed text-secondary">{node.body}</p>
             )}
 
             {sticker && (
               <div className="mt-2 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] py-1 pl-1 pr-2.5">
                 <StickerGlyph sticker={sticker} size="sm" />
-                <span className="text-[8px] uppercase tracking-[0.12em] text-bone/35">{sticker.name}</span>
+                <span className="text-[8px] uppercase tracking-[0.12em] text-label">{sticker.name}</span>
               </div>
             )}
 
@@ -211,10 +211,10 @@ function CommentItem({
                 }
                 aria-pressed={node.myReaction?.value === 1}
                 className={cn(
-                  'flex h-7 items-center gap-1.5 rounded-full border px-2.5 text-[9px] tabular-nums transition disabled:opacity-40',
+                  'flex h-7 items-center gap-1.5 rounded-full border px-2.5 text-[9px] tabular-nums transition disabled:opacity-55',
                   node.myReaction?.value === 1
                     ? 'border-lav/45 bg-lav/10 text-lav'
-                    : 'border-white/10 text-bone/35 hover:text-bone/70',
+                    : 'border-white/10 text-label hover:text-secondary',
                 )}
                 aria-label="Like this comment"
               >
@@ -233,10 +233,10 @@ function CommentItem({
                 }
                 aria-pressed={node.myReaction?.value === -1}
                 className={cn(
-                  'flex h-7 items-center rounded-full border px-2 text-[9px] uppercase tracking-[0.1em] transition disabled:opacity-40',
+                  'flex h-7 items-center rounded-full border px-2 text-[9px] uppercase tracking-[0.1em] transition disabled:opacity-55',
                   node.myReaction?.value === -1
                     ? 'border-ember/40 bg-ember/[0.06] text-ember'
-                    : 'border-white/10 text-bone/30 hover:text-bone/65',
+                    : 'border-white/10 text-label hover:text-secondary',
                 )}
               >
                 Disagree
@@ -245,7 +245,7 @@ function CommentItem({
                 type="button"
                 disabled={!user}
                 onClick={() => setPickerOpen(true)}
-                className="flex h-7 items-center gap-1.5 rounded-full border border-white/10 px-2.5 text-[9px] uppercase tracking-[0.1em] text-bone/35 transition hover:text-bone/75 disabled:opacity-40"
+                className="flex h-7 items-center gap-1.5 rounded-full border border-white/10 px-2.5 text-[9px] uppercase tracking-[0.1em] text-label transition hover:text-secondary disabled:opacity-55"
               >
                 <Star size={10} /> Sticker
               </button>
@@ -254,7 +254,7 @@ function CommentItem({
                   type="button"
                   disabled={!user}
                   onClick={() => setReplyOpen((value) => !value)}
-                  className="h-7 rounded-full px-2 text-[9px] uppercase tracking-[0.12em] text-bone/35 transition hover:text-lav disabled:opacity-40"
+                  className="h-7 rounded-full px-2 text-[9px] uppercase tracking-[0.12em] text-label transition hover:text-lav disabled:opacity-55"
                 >
                   Reply
                 </button>
@@ -264,7 +264,7 @@ function CommentItem({
                   <button
                     type="button"
                     onClick={() => setEditing(true)}
-                    className="h-7 rounded-full px-2 text-[9px] uppercase tracking-[0.12em] text-bone/30 transition hover:text-bone"
+                    className="h-7 rounded-full px-2 text-[9px] uppercase tracking-[0.12em] text-label transition hover:text-bone"
                   >
                     Edit
                   </button>
@@ -276,7 +276,7 @@ function CommentItem({
                         void run(() => communityApi.deleteComment(node.id))
                       }
                     }}
-                    className="flex h-7 items-center gap-1 rounded-full px-2 text-[9px] uppercase tracking-[0.12em] text-bone/30 transition hover:text-red-300 disabled:opacity-40"
+                    className="flex h-7 items-center gap-1 rounded-full px-2 text-[9px] uppercase tracking-[0.12em] text-label transition hover:text-red-300 disabled:opacity-55"
                   >
                     <Trash size={9} /> Delete
                   </button>
@@ -286,7 +286,7 @@ function CommentItem({
                 <button
                   type="button"
                   onClick={() => setReportOpen((value) => !value)}
-                  className="h-7 rounded-full px-2 text-[8.5px] uppercase tracking-[0.12em] text-bone/20 transition hover:text-ember/80"
+                  className="h-7 rounded-full px-2 text-[8.5px] uppercase tracking-[0.12em] text-label transition hover:text-ember"
                 >
                   Report
                 </button>
@@ -296,7 +296,7 @@ function CommentItem({
                   type="button"
                   disabled={busy}
                   onClick={() => void run(() => communityApi.pinComment(node.id))}
-                  className="h-7 rounded-full px-2 text-[8.5px] uppercase tracking-[0.12em] text-lav/45 transition hover:text-lav disabled:opacity-40"
+                  className="h-7 rounded-full px-2 text-[8.5px] uppercase tracking-[0.12em] text-lav transition hover:text-lav disabled:opacity-55"
                 >
                   {node.pinned ? 'Unpin' : 'Pin'}
                 </button>
@@ -312,7 +312,7 @@ function CommentItem({
                       })
                     }
                   }}
-                  className="h-7 rounded-full px-2 text-[8.5px] uppercase tracking-[0.12em] text-bone/20 transition hover:text-ember/80"
+                  className="h-7 rounded-full px-2 text-[8.5px] uppercase tracking-[0.12em] text-label transition hover:text-ember"
                 >
                   Block
                 </button>
@@ -334,7 +334,7 @@ function CommentItem({
                       value={reason}
                       onChange={(event) => setReason(event.target.value)}
                       placeholder="What is wrong with this comment?"
-                      className="min-w-0 flex-1 rounded-sm border border-white/10 bg-transparent px-2.5 py-2 text-[11px] text-bone/75 placeholder:text-bone/25 focus:border-lav/40 focus:outline-none"
+                      className="min-w-0 flex-1 rounded-sm border border-white/10 bg-transparent px-2.5 py-2 text-[11px] text-secondary placeholder:text-label focus:border-lav/40 focus:outline-none"
                     />
                     <button
                       type="button"
@@ -346,7 +346,7 @@ function CommentItem({
                           setReason('')
                         })
                       }
-                      className="rounded-full border border-ember/30 px-3 py-1.5 text-[8.5px] uppercase tracking-[0.14em] text-ember/80 disabled:opacity-30"
+                      className="rounded-full border border-ember/30 px-3 py-1.5 text-[8.5px] uppercase tracking-[0.14em] text-ember disabled:opacity-50"
                     >
                       Send report
                     </button>
@@ -363,10 +363,10 @@ function CommentItem({
                   rows={2}
                   autoFocus
                   placeholder={`Reply to ${node.user.name}…`}
-                  className="w-full resize-y rounded-sm border border-white/12 bg-[#0c0912] px-3 py-2 text-[12px] leading-relaxed text-bone/80 placeholder:text-bone/25 focus:border-lav/50 focus:outline-none"
+                  className="w-full resize-y rounded-sm border border-white/12 bg-[#0c0912] px-3 py-2 text-[12px] leading-relaxed text-bone placeholder:text-label focus:border-lav/50 focus:outline-none"
                 />
                 <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-                  <label className="flex items-center gap-1.5 text-[9px] uppercase tracking-[0.14em] text-bone/35">
+                  <label className="flex items-center gap-1.5 text-[9px] uppercase tracking-[0.14em] text-label">
                     <input
                       type="checkbox"
                       checked={replySpoiler}
@@ -510,7 +510,7 @@ export function CommentsSection({
             {title.split(' ').slice(0, -1).join(' ')}{' '}
             <span className="font-serif italic text-lav">{title.split(' ').slice(-1)}</span>
           </h2>
-          <p className="mt-2 max-w-xl text-[11px] leading-relaxed text-bone/35">{subtitle}</p>
+          <p className="mt-2 max-w-xl text-[11px] leading-relaxed text-label">{subtitle}</p>
         </div>
         <div className="flex items-center gap-1 rounded-full border border-white/[0.08] bg-white/[0.02] p-1">
           {SORTS.map((option) => (
@@ -520,7 +520,7 @@ export function CommentsSection({
               onClick={() => setSort(option.key)}
               className={cn(
                 'rounded-full px-3 py-1.5 text-[8.5px] uppercase tracking-[0.14em] transition',
-                sort === option.key ? 'bg-white/[0.08] text-bone' : 'text-bone/35 hover:text-bone/70',
+                sort === option.key ? 'bg-white/[0.08] text-bone' : 'text-label hover:text-secondary',
               )}
             >
               {option.label}
@@ -540,12 +540,12 @@ export function CommentsSection({
                 rows={3}
                 placeholder="Add a thought to the thread…"
                 aria-label="Write a comment"
-                className="min-w-0 flex-1 resize-y rounded-sm border border-white/10 bg-[#0b0911] px-3 py-2.5 text-[12px] leading-relaxed text-bone/80 placeholder:text-bone/25 focus:border-lav/45 focus:outline-none"
+                className="min-w-0 flex-1 resize-y rounded-sm border border-white/10 bg-[#0b0911] px-3 py-2.5 text-[12px] leading-relaxed text-bone placeholder:text-label focus:border-lav/45 focus:outline-none"
               />
             </div>
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2 pl-0 sm:pl-[42px]">
               <div className="flex items-center gap-4">
-                <label className="flex cursor-pointer items-center gap-1.5 text-[9px] uppercase tracking-[0.14em] text-bone/35">
+                <label className="flex cursor-pointer items-center gap-1.5 text-[9px] uppercase tracking-[0.14em] text-label">
                   <input
                     type="checkbox"
                     checked={spoiler}
@@ -553,7 +553,7 @@ export function CommentsSection({
                     className="accent-lav"
                   /> Mark as spoiler
                 </label>
-                <span className="text-[8.5px] uppercase tracking-[0.12em] text-bone/20">
+                <span className="text-[8.5px] uppercase tracking-[0.12em] text-label">
                   {draft.length}/1200
                 </span>
               </div>
@@ -569,8 +569,8 @@ export function CommentsSection({
           </>
         ) : (
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="flex items-center gap-2 text-[11px] text-bone/45">
-              <Quote size={13} className="text-lav/50" /> Sign in to join the discussion.
+            <p className="flex items-center gap-2 text-[11px] text-tertiary">
+              <Quote size={13} className="text-lav" /> Sign in to join the discussion.
             </p>
             <Link
               to="/login"
@@ -584,10 +584,10 @@ export function CommentsSection({
       </div>
 
       <div className="mt-6 flex items-center justify-between border-b border-white/[0.07] pb-2">
-        <p className="text-[9px] uppercase tracking-[0.18em] text-bone/30">
+        <p className="text-[9px] uppercase tracking-[0.18em] text-label">
           {total} {total === 1 ? 'comment' : 'comments'}
         </p>
-        <p className="text-[8.5px] uppercase tracking-[0.14em] text-bone/20">
+        <p className="text-[8.5px] uppercase tracking-[0.14em] text-label">
           Reply depth 3 · be kind · no unmarked spoilers
         </p>
       </div>
@@ -610,11 +610,11 @@ export function CommentsSection({
           animate={{ opacity: 1, y: 0 }}
           className="flex flex-col items-center py-12 text-center"
         >
-          <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/[0.02] text-lav/50">
+          <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/[0.02] text-lav">
             <Quote size={18} />
           </span>
-          <p className="mt-4 font-display text-lg text-bone/70">The thread is open.</p>
-          <p className="mt-1.5 max-w-sm text-[11px] leading-relaxed text-bone/30">
+          <p className="mt-4 font-display text-lg text-secondary">The thread is open.</p>
+          <p className="mt-1.5 max-w-sm text-[11px] leading-relaxed text-label">
             Nobody has written here yet. Start with the scene you cannot stop thinking about — no
             placeholder chatter, just yours.
           </p>
@@ -637,11 +637,11 @@ export function CommentsSection({
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] pt-3">
         <Link
           to="/community/guidelines"
-          className="text-[8.5px] uppercase tracking-[0.16em] text-bone/25 transition hover:text-lav"
+          className="text-[8.5px] uppercase tracking-[0.16em] text-label transition hover:text-lav"
         >
           Community guidelines
         </Link>
-        <p className="text-[8.5px] uppercase tracking-[0.14em] text-bone/20">
+        <p className="text-[8.5px] uppercase tracking-[0.14em] text-label">
           Report anything that breaks them
         </p>
       </div>

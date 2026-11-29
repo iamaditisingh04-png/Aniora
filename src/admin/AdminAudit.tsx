@@ -30,11 +30,11 @@ export default function AdminAudit() {
     <div className="space-y-4">
       <header className="flex items-end justify-between gap-4">
         <div>
-          <p className="text-[9px] uppercase tracking-[0.3em] text-lav/55">Accountability</p>
+          <p className="text-[9px] uppercase tracking-[0.3em] text-lav">Accountability</p>
           <h1 className="mt-2 font-display text-[clamp(1.6rem,2.6vw,2.2rem)] font-semibold tracking-[-0.03em]">
             Audit log
           </h1>
-          <p className="mt-1 text-[11px] text-bone/40">
+          <p className="mt-1 text-[11px] text-tertiary">
             Every content, media and authentication change, newest first.
           </p>
         </div>
@@ -52,14 +52,14 @@ export default function AdminAudit() {
           ))}
         </div>
       ) : events.length === 0 ? (
-        <p className="rounded-[6px] border border-white/[0.07] py-10 text-center text-[11px] text-bone/30">
+        <p className="rounded-[6px] border border-white/[0.07] py-10 text-center text-[11px] text-label">
           No administrative actions recorded yet.
         </p>
       ) : (
         <div className="overflow-x-auto rounded-[6px] border border-white/[0.07]">
           <table className="w-full min-w-[680px] text-left">
             <thead>
-              <tr className="border-b border-white/[0.07] bg-white/[0.02] text-[8px] uppercase tracking-[0.16em] text-bone/30">
+              <tr className="border-b border-white/[0.07] bg-white/[0.02] text-[8px] uppercase tracking-[0.16em] text-label">
                 <th className="px-3 py-2.5 font-normal">When</th>
                 <th className="px-3 py-2.5 font-normal">Actor</th>
                 <th className="px-3 py-2.5 font-normal">Action</th>
@@ -70,17 +70,17 @@ export default function AdminAudit() {
             <tbody>
               {events.map((event) => (
                 <tr key={event.id} className="border-b border-white/[0.04] last:border-0">
-                  <td className="whitespace-nowrap px-3 py-2.5 text-[9.5px] text-bone/35">
+                  <td className="whitespace-nowrap px-3 py-2.5 text-[9.5px] text-label">
                     {new Date(event.at).toLocaleString()}
                   </td>
-                  <td className="px-3 py-2.5 text-[10px] text-bone/55">{event.actor}</td>
+                  <td className="px-3 py-2.5 text-[10px] text-tertiary">{event.actor}</td>
                   <td className="px-3 py-2.5">
-                    <span className="rounded-full border border-white/10 px-2 py-0.5 font-mono text-[8.5px] text-lav/70">
+                    <span className="rounded-full border border-white/10 px-2 py-0.5 font-mono text-[8.5px] text-lav">
                       {event.action}
                     </span>
                   </td>
-                  <td className="px-3 py-2.5 text-[10px] text-bone/55">{event.detail || '—'}</td>
-                  <td className="px-3 py-2.5 font-mono text-[8px] text-bone/25">{event.target}</td>
+                  <td className="px-3 py-2.5 text-[10px] text-tertiary">{event.detail || '—'}</td>
+                  <td className="px-3 py-2.5 font-mono text-[8px] text-label">{event.target}</td>
                 </tr>
               ))}
             </tbody>

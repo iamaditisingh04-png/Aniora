@@ -83,11 +83,11 @@ export function TrailerModal({ open, onClose, trailerId, site, title }: TrailerM
         <div className="mb-4 flex items-end justify-between gap-4">
           <div className="min-w-0">
             <p className="eyebrow mb-1.5">Trailer</p>
-            <h3 className="truncate font-serif text-xl italic text-bone/90 sm:text-2xl">{title}</h3>
+            <h3 className="truncate font-serif text-xl italic text-bone sm:text-2xl">{title}</h3>
           </div>
           <button
             onClick={onClose}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 text-bone/70 transition hover:border-lav/50 hover:text-bone"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 text-secondary transition hover:border-lav/50 hover:text-bone"
             aria-label="Close"
           >
             <Close size={16} />
@@ -111,12 +111,12 @@ export function TrailerModal({ open, onClose, trailerId, site, title }: TrailerM
                   'radial-gradient(90% 110% at 50% 0%, rgba(107,74,143,0.28), #0a0810 70%)',
               }}
             >
-              <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/15 text-lav/70">
+              <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/15 text-lav">
                 <Play size={16} />
               </span>
               <div>
-                <p className="font-serif text-2xl italic text-bone/85">No trailer on record.</p>
-                <p className="mx-auto mt-2 max-w-sm text-xs leading-relaxed text-bone/40">
+                <p className="font-serif text-2xl italic text-bone">No trailer on record.</p>
+                <p className="mx-auto mt-2 max-w-sm text-xs leading-relaxed text-tertiary">
                   AniList does not list a preview video for {title}. The official trailer still
                   exists out there.
                 </p>
@@ -133,7 +133,7 @@ export function TrailerModal({ open, onClose, trailerId, site, title }: TrailerM
           )}
         </div>
 
-        <p className="mt-3 text-[9px] uppercase tracking-[0.2em] text-bone/25">
+        <p className="mt-3 text-[9px] uppercase tracking-[0.2em] text-label">
           Preview hosted by YouTube · {isYouTube ? 'official AniList trailer' : 'search fallback'}
         </p>
       </motion.div>

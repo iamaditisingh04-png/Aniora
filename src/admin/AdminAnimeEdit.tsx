@@ -11,6 +11,7 @@ const FORMATS = ['TV', 'MOVIE', 'OVA', 'ONA', 'SPECIAL', 'MUSIC']
 const LICENSES = ['unlicensed', 'cleared', 'owned', 'demo', 'expired']
 
 interface AnimeForm {
+  sourceId: string
   title: string
   romajiTitle: string
   synopsis: string
@@ -31,6 +32,7 @@ interface AnimeForm {
 }
 
 const EMPTY: AnimeForm = {
+  sourceId: '',
   title: '',
   romajiTitle: '',
   synopsis: '',
@@ -51,6 +53,7 @@ const EMPTY: AnimeForm = {
 }
 
 const toForm = (anime: AdminAnime): AnimeForm => ({
+  sourceId: anime.sourceId ? String(anime.sourceId) : '',
   title: anime.title,
   romajiTitle: anime.romajiTitle,
   synopsis: anime.synopsis,
@@ -190,12 +193,12 @@ function EpisodeRow({
         aria-expanded={open}
         className="flex w-full items-center gap-3 px-3 py-2.5 text-left"
       >
-        <span className="font-mono text-[9px] text-bone/30">{String(episode.number).padStart(2, '0')}</span>
-        <span className="min-w-0 flex-1 truncate text-[11.5px] text-bone/75">{episode.title}</span>
-        <span className="hidden text-[8px] uppercase tracking-[0.14em] text-bone/30 sm:inline">
+        <span className="font-mono text-[9px] text-label">{String(episode.number).padStart(2, '0')}</span>
+        <span className="min-w-0 flex-1 truncate text-[11.5px] text-secondary">{episode.title}</span>
+        <span className="hidden text-[8px] uppercase tracking-[0.14em] text-label sm:inline">
           {episode.available ? 'available' : 'unavailable'} · {episode.published ? 'published' : 'draft'}
         </span>
-        <span className="text-[9px] text-bone/35">{open ? '−' : '+'}</span>
+        <span className="text-[9px] text-label">{open ? '−' : '+'}</span>
       </button>
 
       <AnimatePresence initial={false}>
@@ -273,7 +276,7 @@ function EpisodeRow({
               </div>
 
               <div className="flex flex-wrap items-center gap-2 border-t border-white/[0.06] pt-3">
-                <label className="inline-flex h-8 cursor-pointer items-center gap-2 rounded-full border border-white/15 px-3 text-[8.5px] uppercase tracking-[0.14em] text-bone/60 hover:border-lav/40 hover:text-bone">
+                <label className="inline-flex h-8 cursor-pointer items-center gap-2 rounded-full border border-white/15 px-3 text-[8.5px] uppercase tracking-[0.14em] text-secondary hover:border-lav/40 hover:text-bone">
                   Upload video
                   <input
                     type="file"
@@ -286,7 +289,7 @@ function EpisodeRow({
                     }}
                   />
                 </label>
-                <label className="inline-flex h-8 cursor-pointer items-center gap-2 rounded-full border border-white/15 px-3 text-[8.5px] uppercase tracking-[0.14em] text-bone/60 hover:border-lav/40 hover:text-bone">
+                <label className="inline-flex h-8 cursor-pointer items-center gap-2 rounded-full border border-white/15 px-3 text-[8.5px] uppercase tracking-[0.14em] text-secondary hover:border-lav/40 hover:text-bone">
                   Upload thumbnail
                   <input
                     type="file"
@@ -299,7 +302,7 @@ function EpisodeRow({
                     }}
                   />
                 </label>
-                <label className="inline-flex h-8 cursor-pointer items-center gap-2 rounded-full border border-white/15 px-3 text-[8.5px] uppercase tracking-[0.14em] text-bone/60 hover:border-lav/40 hover:text-bone">
+                <label className="inline-flex h-8 cursor-pointer items-center gap-2 rounded-full border border-white/15 px-3 text-[8.5px] uppercase tracking-[0.14em] text-secondary hover:border-lav/40 hover:text-bone">
                   Upload subtitles
                   <input
                     type="file"
@@ -313,7 +316,7 @@ function EpisodeRow({
                   />
                 </label>
                 {progress != null && (
-                  <span className="flex items-center gap-2 text-[9px] text-bone/45">
+                  <span className="flex items-center gap-2 text-[9px] text-tertiary">
                     {progress}%
                     <button type="button" onClick={() => cancel?.abort()} className="underline">
                       cancel
@@ -323,12 +326,12 @@ function EpisodeRow({
               </div>
 
               <div className="rounded-sm bg-black/20 p-2.5">
-                <p className="text-[8px] uppercase tracking-[0.18em] text-bone/35">
+                <p className="text-[8px] uppercase tracking-[0.18em] text-label">
                   Subtitle tracks ({episode.subtitles.length})
                 </p>
                 <ul className="mt-1.5 space-y-1">
                   {episode.subtitles.map((track) => (
-                    <li key={track.id} className="flex items-center justify-between gap-2 text-[10px] text-bone/55">
+                    <li key={track.id} className="flex items-center justify-between gap-2 text-[10px] text-tertiary">
                       <span>
                         {track.label} · {track.language}
                       </span>
@@ -342,14 +345,14 @@ function EpisodeRow({
                               setError(err instanceof ApiError ? err.message : 'Could not remove track.'),
                             )
                         }
-                        className="text-[8px] uppercase tracking-[0.12em] text-bone/30 hover:text-ember"
+                        className="text-[8px] uppercase tracking-[0.12em] text-label hover:text-ember"
                       >
                         remove
                       </button>
                     </li>
                   ))}
                   {episode.subtitles.length === 0 && (
-                    <li className="text-[9.5px] text-bone/25">No subtitle tracks yet.</li>
+                    <li className="text-[9.5px] text-label">No subtitle tracks yet.</li>
                   )}
                 </ul>
                 <div className="mt-2 flex flex-wrap items-end gap-2">
@@ -491,7 +494,7 @@ function SeasonBlock({
           }}
           className="max-w-xs"
         />
-        <p className="text-[9px] text-bone/30">
+        <p className="text-[9px] text-label">
           {season.episodes.length} episode{season.episodes.length === 1 ? '' : 's'}
         </p>
       </div>
@@ -563,6 +566,7 @@ export default function AdminAnimeEdit() {
   }, [id])
 
   const payload = () => ({
+    sourceId: form.sourceId ? Number(form.sourceId) : null,
     title: form.title,
     romajiTitle: form.romajiTitle,
     synopsis: form.synopsis,
@@ -661,14 +665,14 @@ export default function AdminAnimeEdit() {
     <div className="space-y-5">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <Link to="/admin/anime" className="text-[9px] uppercase tracking-[0.2em] text-bone/35 hover:text-bone">
+          <Link to="/admin/anime" className="text-[9px] uppercase tracking-[0.2em] text-label hover:text-bone">
             ← Catalogue
           </Link>
           <h1 className="mt-2 font-display text-[clamp(1.5rem,2.6vw,2.1rem)] font-semibold tracking-[-0.03em]">
             {isNew ? 'New anime' : anime?.title}
           </h1>
           {anime && (
-            <p className="mt-1 text-[9px] uppercase tracking-[0.16em] text-bone/30">
+            <p className="mt-1 text-[9px] uppercase tracking-[0.16em] text-label">
               {anime.demo ? 'Demo record · ' : ''}
               {anime.license.status} rights · {anime.published ? 'published' : 'draft'}
             </p>
@@ -678,7 +682,7 @@ export default function AdminAnimeEdit() {
           {anime && (
             <Link
               to={`/watch/${anime.id}`}
-              className="inline-flex h-9 items-center rounded-full border border-white/15 px-4 text-[9px] uppercase tracking-[0.14em] text-bone/60 hover:border-lav/40 hover:text-bone"
+              className="inline-flex h-9 items-center rounded-full border border-white/15 px-4 text-[9px] uppercase tracking-[0.14em] text-secondary hover:border-lav/40 hover:text-bone"
             >
               Open watch page
             </Link>
@@ -720,6 +724,25 @@ export default function AdminAnimeEdit() {
                   onChange={(event) => setForm({ ...form, year: event.target.value })}
                 />
               </Field>
+              <Field
+                label="AniList id"
+                hint="links the public anime page and Watch button"
+                className="sm:col-span-2"
+              >
+                <Input
+                  inputMode="numeric"
+                  value={form.sourceId}
+                  onChange={(event) =>
+                    setForm({ ...form, sourceId: event.target.value.replace(/[^\d]/g, '') })
+                  }
+                  placeholder="e.g. 16498 — leave empty for studio-only records"
+                />
+              </Field>
+              <div className="sm:col-span-2 -mt-1 text-[9px] leading-relaxed text-label">
+                Titles with an AniList id and a published, licensed episode appear on the matching
+                public anime page&apos;s Watch button and in the sitemap. Without one they remain
+                reachable only at their own Watch URL.
+              </div>
               <Field label="Studio">
                 <Input value={form.studio} onChange={(event) => setForm({ ...form, studio: event.target.value })} />
               </Field>
@@ -758,7 +781,7 @@ export default function AdminAnimeEdit() {
                 onChange={(value) => setForm({ ...form, published: value })}
                 label="Published"
               />
-              <span className="text-[9px] text-bone/25">
+              <span className="text-[9px] text-label">
                 Publishing requires published seasons and episodes with a licensed source.
               </span>
             </div>
@@ -775,7 +798,7 @@ export default function AdminAnimeEdit() {
             >
               <div className="space-y-4">
                 {anime.seasons.length === 0 && (
-                  <p className="text-[11px] text-bone/30">No seasons yet. Add one to start structuring episodes.</p>
+                  <p className="text-[11px] text-label">No seasons yet. Add one to start structuring episodes.</p>
                 )}
                 {anime.seasons.map((season) => (
                   <SeasonBlock key={season.id} season={season} anime={anime} assets={assets} onChanged={load} />
@@ -785,7 +808,7 @@ export default function AdminAnimeEdit() {
           )}
 
           {isNew && (
-            <p className="text-[10.5px] leading-relaxed text-bone/30">
+            <p className="text-[10.5px] leading-relaxed text-label">
               Create the title first, then add seasons, episodes and media on this page.
             </p>
           )}
@@ -796,15 +819,15 @@ export default function AdminAnimeEdit() {
             <div className="grid grid-cols-2 gap-3">
               {(['poster', 'banner'] as const).map((kind) => (
                 <div key={kind}>
-                  <p className="mb-1 text-[8px] uppercase tracking-[0.18em] text-bone/35">{kind}</p>
+                  <p className="mb-1 text-[8px] uppercase tracking-[0.18em] text-label">{kind}</p>
                   <div className="aspect-[2/3] w-full overflow-hidden rounded-[3px] bg-plum">
                     {form[kind] ? (
                       <img src={form[kind]} alt="" className="h-full w-full object-cover" />
                     ) : (
-                      <div className="flex h-full items-center justify-center text-[9px] text-bone/25">none</div>
+                      <div className="flex h-full items-center justify-center text-[9px] text-label">none</div>
                     )}
                   </div>
-                  <label className="mt-1.5 flex h-7 cursor-pointer items-center justify-center rounded-full border border-white/12 text-[8px] uppercase tracking-[0.12em] text-bone/50 hover:border-lav/40 hover:text-bone">
+                  <label className="mt-1.5 flex h-7 cursor-pointer items-center justify-center rounded-full border border-white/12 text-[8px] uppercase tracking-[0.12em] text-tertiary hover:border-lav/40 hover:text-bone">
                     Upload
                     <input
                       type="file"
@@ -828,7 +851,7 @@ export default function AdminAnimeEdit() {
               ))}
             </div>
             {uploadProgress != null && (
-              <div className="mt-2 flex items-center gap-2 text-[9px] text-bone/45">
+              <div className="mt-2 flex items-center gap-2 text-[9px] text-tertiary">
                 <div className="h-1 flex-1 rounded-full bg-white/10">
                   <div className="h-1 rounded-full bg-lav" style={{ width: `${uploadProgress}%` }} />
                 </div>
@@ -879,9 +902,9 @@ export default function AdminAnimeEdit() {
                   onChange={(event) => setForm({ ...form, licenseNotes: event.target.value })}
                 />
               </Field>
-              <p className="text-[9.5px] leading-relaxed text-bone/25">
-                Playback is refused unless the status is <strong className="text-bone/45">cleared</strong>,{' '}
-                <strong className="text-bone/45">owned</strong> or <strong className="text-bone/45">demo</strong>.
+              <p className="text-[9.5px] leading-relaxed text-label">
+                Playback is refused unless the status is <strong className="text-tertiary">cleared</strong>,{' '}
+                <strong className="text-tertiary">owned</strong> or <strong className="text-tertiary">demo</strong>.
                 Recording a licence here is an assertion of rights, not proof of them.
               </p>
             </div>

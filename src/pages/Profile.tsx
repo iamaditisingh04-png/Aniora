@@ -36,7 +36,7 @@ function EntryList({
   showScore?: boolean
 }) {
   if (!entries.length) {
-    return <p className="mt-4 text-[11px] leading-relaxed text-bone/30">{empty}</p>
+    return <p className="mt-4 text-[11px] leading-relaxed text-label">{empty}</p>
   }
 
   return (
@@ -49,10 +49,10 @@ function EntryList({
           >
             <SmartImage src={entry.cover} alt="" className="h-14 w-10 shrink-0 rounded-[2px]" />
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-[11.5px] text-bone/75 transition group-hover:text-lav">
+              <span className="block truncate text-[11.5px] text-secondary transition group-hover:text-lav">
                 {entry.title}
               </span>
-              <span className="mt-1 block text-[8px] uppercase tracking-[0.16em] text-bone/25">
+              <span className="mt-1 block text-[8px] uppercase tracking-[0.16em] text-label">
                 {showScore && entry.rating != null
                   ? `Your score ${entry.rating}/10 · ${timeAgo(entry.updatedAt)}`
                   : `Episode ${entry.progress}${entry.episodes ? ` / ${entry.episodes}` : ''}`}
@@ -63,7 +63,7 @@ function EntryList({
                 </span>
               )}
             </span>
-            <ArrowRight size={11} className="shrink-0 text-bone/20 transition group-hover:text-lav" />
+            <ArrowRight size={11} className="shrink-0 text-label transition group-hover:text-lav" />
           </Link>
         </li>
       ))}
@@ -77,7 +77,7 @@ function AccountStrip() {
   if (!user) {
     return (
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-sm border border-white/[0.08] bg-white/[0.02] px-4 py-3">
-        <p className="text-[11px] text-bone/45">
+        <p className="text-[11px] text-tertiary">
           Browsing as a guest — your shelf stays in this browser. Create an account to sync it.
         </p>
         <div className="flex items-center gap-2">
@@ -86,14 +86,14 @@ function AccountStrip() {
           </Link>
           <Link
             to="/login"
-            className="rounded-full border border-white/15 px-4 py-1.5 text-[9px] uppercase tracking-[0.16em] text-bone/70 hover:border-lav/40 hover:text-bone"
+            className="rounded-full border border-white/15 px-4 py-1.5 text-[9px] uppercase tracking-[0.16em] text-secondary hover:border-lav/40 hover:text-bone"
           >
             Sign in
           </Link>
           <button
             type="button"
             onClick={() => startTour({ replay: true })}
-            className="flex items-center gap-1.5 text-[9px] uppercase tracking-[0.16em] text-bone/35 transition hover:text-bone"
+            className="flex items-center gap-1.5 text-[9px] uppercase tracking-[0.16em] text-label transition hover:text-bone"
           >
             <Sparkle size={11} /> App tour
           </button>
@@ -104,10 +104,10 @@ function AccountStrip() {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 rounded-sm border border-lav/20 bg-lav/[0.04] px-4 py-3">
       <div>
-        <p className="text-[10px] uppercase tracking-[0.16em] text-lav/80">
+        <p className="text-[10px] uppercase tracking-[0.16em] text-lav">
           Signed in · {user.email}
         </p>
-        <p className="mt-0.5 text-[9.5px] text-bone/35">
+        <p className="mt-0.5 text-[9.5px] text-label">
           {error
             ? error
             : syncing
@@ -122,21 +122,21 @@ function AccountStrip() {
           type="button"
           onClick={() => void syncNow()}
           disabled={syncing}
-          className="rounded-full border border-white/15 px-4 py-1.5 text-[9px] uppercase tracking-[0.16em] text-bone/65 transition hover:border-lav/40 hover:text-bone disabled:opacity-40"
+          className="rounded-full border border-white/15 px-4 py-1.5 text-[9px] uppercase tracking-[0.16em] text-secondary transition hover:border-lav/40 hover:text-bone disabled:opacity-55"
         >
           Sync now
         </button>
         <button
           type="button"
           onClick={() => startTour({ replay: true })}
-          className="flex items-center gap-1.5 text-[9px] uppercase tracking-[0.16em] text-bone/35 transition hover:text-bone"
+          className="flex items-center gap-1.5 text-[9px] uppercase tracking-[0.16em] text-label transition hover:text-bone"
         >
           <Sparkle size={11} /> Replay app tour
         </button>
         <button
           type="button"
           onClick={() => void signOut()}
-          className="text-[9px] uppercase tracking-[0.16em] text-bone/35 hover:text-bone"
+          className="text-[9px] uppercase tracking-[0.16em] text-label hover:text-bone"
         >
           Sign out
         </button>
@@ -157,12 +157,12 @@ function CommunityStrip({ userId }: { userId: string }) {
   return (
     <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-sm border border-white/[0.08] bg-white/[0.02] px-4 py-3">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-        <p className="text-[8px] uppercase tracking-[0.2em] text-bone/30">Community</p>
-        <p className="text-[10.5px] text-bone/55">
+        <p className="text-[8px] uppercase tracking-[0.2em] text-label">Community</p>
+        <p className="text-[10.5px] text-tertiary">
           {data.stats.comments} comments · {data.stats.arguments} arguments · {data.stats.debateVotes} debate votes
         </p>
         {data.badges.slice(0, 3).map((badge) => (
-          <span key={badge.id} className="flex items-center gap-1 rounded-full border border-lav/20 bg-lav/[0.04] px-2 py-0.5 text-[7.5px] uppercase tracking-[0.12em] text-lav/70">
+          <span key={badge.id} className="flex items-center gap-1 rounded-full border border-lav/20 bg-lav/[0.04] px-2 py-0.5 text-[7.5px] uppercase tracking-[0.12em] text-lav">
             <Star size={8} /> {badge.label}
           </span>
         ))}
@@ -242,10 +242,10 @@ export default function Profile() {
                     value={profile.tagline}
                     onChange={(event) => updateProfile({ tagline: event.target.value })}
                     aria-label="Short bio"
-                    className="w-full border-b border-white/10 bg-transparent font-serif text-sm italic text-bone/60 focus:border-lav/60 focus:outline-none"
+                    className="w-full border-b border-white/10 bg-transparent font-serif text-sm italic text-secondary focus:border-lav/60 focus:outline-none"
                   />
                   <div className="flex items-center gap-2 pt-1">
-                    <span className="text-[8px] uppercase tracking-[0.2em] text-bone/30">Avatar</span>
+                    <span className="text-[8px] uppercase tracking-[0.2em] text-label">Avatar</span>
                     {AVATARS.map((swatch, index) => (
                       <button
                         key={swatch}
@@ -270,7 +270,7 @@ export default function Profile() {
                   <p className="mt-2 text-[10px] uppercase tracking-[0.24em] text-lav-dim">
                     @{profile.handle || 'reader'}
                   </p>
-                  <p className="mt-3 max-w-sm font-serif text-base italic text-bone/45">
+                  <p className="mt-3 max-w-sm font-serif text-base italic text-tertiary">
                     {profile.tagline}
                   </p>
                 </>
@@ -282,7 +282,7 @@ export default function Profile() {
             <button
               type="button"
               onClick={() => setEditing((value) => !value)}
-              className="flex h-10 items-center gap-2 rounded-full border border-white/15 px-5 text-[9.5px] uppercase tracking-[0.18em] text-bone/70 transition hover:border-lav/45 hover:text-bone"
+              className="flex h-10 items-center gap-2 rounded-full border border-white/15 px-5 text-[9.5px] uppercase tracking-[0.18em] text-secondary transition hover:border-lav/45 hover:text-bone"
             >
               {editing ? (
                 <>
@@ -297,13 +297,13 @@ export default function Profile() {
             </ButtonLink>
             <Link
               to={user ? `/community/u/${user.id}` : '/community'}
-              className="flex h-9 items-center rounded-full border border-white/12 px-4 text-[9px] uppercase tracking-[0.16em] text-bone/50 transition hover:border-lav/40 hover:text-bone"
+              className="flex h-9 items-center rounded-full border border-white/12 px-4 text-[9px] uppercase tracking-[0.16em] text-tertiary transition hover:border-lav/40 hover:text-bone"
             >
               Community
             </Link>
             <Link
               to="/settings"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/12 text-bone/45 transition hover:border-lav/40 hover:text-bone"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/12 text-tertiary transition hover:border-lav/40 hover:text-bone"
               aria-label="Personalization settings"
             >
               <Gear size={14} />
@@ -341,11 +341,11 @@ export default function Profile() {
             transition={{ duration: 0.6, delay: index * 0.05 }}
             className="rounded-[4px] border border-white/[0.08] bg-charcoal/35 p-4"
           >
-            <p className="text-[8px] uppercase tracking-[0.22em] text-bone/30">{stat.label}</p>
-            <p className="mt-2.5 font-display text-[1.6rem] font-semibold leading-none text-bone/90">
+            <p className="text-[8px] uppercase tracking-[0.22em] text-label">{stat.label}</p>
+            <p className="mt-2.5 font-display text-[1.6rem] font-semibold leading-none text-bone">
               {typeof stat.value === 'number' ? stat.value.toLocaleString() : stat.value}
             </p>
-            <p className="mt-1.5 text-[8.5px] uppercase tracking-[0.14em] text-bone/25">{stat.note}</p>
+            <p className="mt-1.5 text-[8.5px] uppercase tracking-[0.14em] text-label">{stat.note}</p>
           </motion.div>
         ))}
       </div>
@@ -370,7 +370,7 @@ export default function Profile() {
             {favorites.slice(0, 5).map((entry) => (
               <div key={entry.id}>
                 <AnimeCard anime={entry} showSave={false} className="w-full" />
-                <p className="mt-2 flex items-center gap-1.5 text-[8.5px] uppercase tracking-[0.14em] text-bone/25">
+                <p className="mt-2 flex items-center gap-1.5 text-[8.5px] uppercase tracking-[0.14em] text-label">
                   <Star size={9} className="text-ember" /> {entry.rating ? `${entry.rating}/10` : 'favorite'}
                 </p>
               </div>
@@ -385,7 +385,7 @@ export default function Profile() {
             <h2 className="font-display text-xl font-semibold tracking-[-0.01em] text-bone">
               Currently watching
             </h2>
-            <span className="text-[9px] uppercase tracking-[0.18em] text-bone/25">
+            <span className="text-[9px] uppercase tracking-[0.18em] text-label">
               {watching.length} in progress
             </span>
           </div>
@@ -400,14 +400,14 @@ export default function Profile() {
             <h2 className="font-display text-xl font-semibold tracking-[-0.01em] text-bone">
               Completed
             </h2>
-            <span className="text-[9px] uppercase tracking-[0.18em] text-bone/25">
+            <span className="text-[9px] uppercase tracking-[0.18em] text-label">
               {completed.length} finished
             </span>
           </div>
           {completed.length ? (
             <EntryList entries={completed.slice(0, 4)} empty="" showScore />
           ) : (
-            <p className="mt-4 text-[11px] leading-relaxed text-bone/30">
+            <p className="mt-4 text-[11px] leading-relaxed text-label">
               No completed titles yet. Mark a shelf as completed and it appears here.
             </p>
           )}
@@ -438,7 +438,7 @@ export default function Profile() {
                   <Link
                     key={genre}
                     to={`/discover?genre=${encodeURIComponent(genre)}`}
-                    className="rounded-full border border-lav/20 bg-lav/[0.05] px-2.5 py-1 text-[8.5px] uppercase tracking-[0.14em] text-lav/80 transition hover:border-lav/45"
+                    className="rounded-full border border-lav/20 bg-lav/[0.05] px-2.5 py-1 text-[8.5px] uppercase tracking-[0.14em] text-lav transition hover:border-lav/45"
                   >
                     {genre}
                   </Link>
@@ -448,8 +448,8 @@ export default function Profile() {
                 {genreSource.slice(0, 4).map((genre, index) => (
                   <div key={genre.genre}>
                     <div className="mb-1.5 flex items-baseline justify-between">
-                      <span className="text-[11px] text-bone/60">{genre.genre}</span>
-                      <span className="text-[9px] tabular-nums text-bone/25">{genre.count}</span>
+                      <span className="text-[11px] text-secondary">{genre.genre}</span>
+                      <span className="text-[9px] tabular-nums text-label">{genre.count}</span>
                     </div>
                     <div className="h-[2px] w-full overflow-hidden bg-white/[0.07]">
                       <motion.div
@@ -463,14 +463,14 @@ export default function Profile() {
                   </div>
                 ))}
               </div>
-              <p className="mt-4 font-serif text-sm italic text-bone/35">
+              <p className="mt-4 font-serif text-sm italic text-label">
                 {genreSource[0]
                   ? `${genreSource[0].genre} first, then ${genreSource[1]?.genre.toLowerCase() ?? 'whatever the night allows'}.`
                   : 'Still forming.'}
               </p>
             </>
           ) : (
-            <p className="mt-4 text-[11px] leading-relaxed text-bone/30">
+            <p className="mt-4 text-[11px] leading-relaxed text-label">
               Save a few titles and this chart starts reading your taste back to you.
             </p>
           )}
@@ -479,7 +479,7 @@ export default function Profile() {
         <section>
           <div className="flex items-end justify-between border-b border-white/[0.08] pb-4">
             <h2 className="font-display text-xl font-semibold tracking-[-0.01em] text-bone">Shelves</h2>
-            <span className="text-[9px] uppercase tracking-[0.18em] text-bone/25">
+            <span className="text-[9px] uppercase tracking-[0.18em] text-label">
               {stats.completion}% complete
             </span>
           </div>
@@ -489,24 +489,24 @@ export default function Profile() {
                 key={status}
                 className="flex items-center justify-between border-b border-white/[0.05] pb-2.5"
               >
-                <span className="flex items-center gap-2 text-[10px] uppercase tracking-[0.14em] text-bone/40">
+                <span className="flex items-center gap-2 text-[10px] uppercase tracking-[0.14em] text-tertiary">
                   <span className={cn('h-1 w-1 rounded-full', STATUS_META[status].dot)} />
                   {STATUS_META[status].label}
                 </span>
-                <span className="font-display text-sm text-bone/80">{stats.shelfCounts[status]}</span>
+                <span className="font-display text-sm text-bone">{stats.shelfCounts[status]}</span>
               </div>
             ))}
             <div className="flex items-center justify-between pt-1">
-              <span className="flex items-center gap-2 text-[10px] uppercase tracking-[0.14em] text-bone/40">
+              <span className="flex items-center gap-2 text-[10px] uppercase tracking-[0.14em] text-tertiary">
                 <span className="h-1 w-1 rounded-full bg-lav" />
                 Favorites
               </span>
-              <span className="font-display text-sm text-bone/80">{stats.favorites}</span>
+              <span className="font-display text-sm text-bone">{stats.favorites}</span>
             </div>
           </div>
           <div className="mt-5">
-            <p className="text-[8px] uppercase tracking-[0.18em] text-bone/25">Watchlist</p>
-            <p className="mt-1.5 text-[11px] leading-relaxed text-bone/40">
+            <p className="text-[8px] uppercase tracking-[0.18em] text-label">Watchlist</p>
+            <p className="mt-1.5 text-[11px] leading-relaxed text-tertiary">
               {planned.length
                 ? `${planned.slice(0, 2).map((entry) => entry.title).join(', ')}${planned.length > 2 ? ` and ${planned.length - 2} more` : ''} waiting.`
                 : 'Nothing queued for later yet.'}
@@ -523,14 +523,14 @@ export default function Profile() {
         <section>
           <div className="flex items-end justify-between border-b border-white/[0.08] pb-4">
             <h2 className="font-display text-xl font-semibold tracking-[-0.01em] text-bone">Profile</h2>
-            <span className="text-[9px] uppercase tracking-[0.18em] text-bone/25">Local only</span>
+            <span className="text-[9px] uppercase tracking-[0.18em] text-label">Local only</span>
           </div>
           <div className="mt-4 rounded-[4px] border border-white/[0.07] p-4">
-            <p className="flex items-center gap-2 text-[8.5px] uppercase tracking-[0.18em] text-bone/30">
+            <p className="flex items-center gap-2 text-[8.5px] uppercase tracking-[0.18em] text-label">
               <Gear size={10} /> Visibility
             </p>
-            <p className="mt-2 text-[12px] capitalize text-bone/70">{prefs.profileVisibility} profile</p>
-            <p className="mt-1.5 text-[10px] leading-relaxed text-bone/30">
+            <p className="mt-2 text-[12px] capitalize text-secondary">{prefs.profileVisibility} profile</p>
+            <p className="mt-1.5 text-[10px] leading-relaxed text-label">
               {prefs.profileVisibility === 'private'
                 ? 'Nothing leaves this browser. No account, no public page.'
                 : 'Marked shareable, though the data still lives only on this device.'}
@@ -543,13 +543,13 @@ export default function Profile() {
             </Link>
           </div>
           <div className="mt-4 rounded-[4px] border border-white/[0.07] p-4">
-            <p className="text-[8.5px] uppercase tracking-[0.18em] text-bone/30">Since</p>
-            <p className="mt-2 text-[12px] text-bone/70">
+            <p className="text-[8.5px] uppercase tracking-[0.18em] text-label">Since</p>
+            <p className="mt-2 text-[12px] text-secondary">
               {new Date(
                 entries.length ? Math.min(...entries.map((entry) => entry.addedAt)) : profile.since,
               ).toLocaleDateString(undefined, { month: 'long', year: 'numeric' })}
             </p>
-            <p className="mt-1.5 text-[10px] leading-relaxed text-bone/30">
+            <p className="mt-1.5 text-[10px] leading-relaxed text-label">
               {stats.total ? `${stats.episodes} episodes logged across ${stats.total} titles.` : 'Your shelf is still blank.'}
             </p>
           </div>
@@ -569,7 +569,7 @@ export default function Profile() {
           </Link>
         </div>
         {recent.length === 0 ? (
-          <p className="mt-5 flex items-center gap-2 text-[11px] text-bone/30">
+          <p className="mt-5 flex items-center gap-2 text-[11px] text-label">
             <Trash size={12} /> No activity yet. Progress you log appears here.
           </p>
         ) : (
@@ -582,14 +582,14 @@ export default function Profile() {
                 >
                   <SmartImage src={entry.cover} alt="" className="h-12 w-8 shrink-0 rounded-[2px]" />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[12px] text-bone/75 transition group-hover:text-lav">
+                    <span className="block truncate text-[12px] text-secondary transition group-hover:text-lav">
                       {entry.title}
                     </span>
-                    <span className="mt-0.5 block text-[9px] uppercase tracking-[0.16em] text-bone/25">
+                    <span className="mt-0.5 block text-[9px] uppercase tracking-[0.16em] text-label">
                       {activityLine(entry.status, entry.progress)} · {timeAgo(entry.updatedAt)}
                     </span>
                   </span>
-                  <ArrowRight size={12} className="shrink-0 text-bone/20" />
+                  <ArrowRight size={12} className="shrink-0 text-label" />
                 </Link>
               </li>
             ))}
@@ -598,7 +598,7 @@ export default function Profile() {
       </section>
 
       <div className="shell mt-16 pb-10">
-        <p className="border-t border-white/[0.07] pt-6 text-[9px] uppercase tracking-[0.2em] text-bone/20">
+        <p className="border-t border-white/[0.07] pt-6 text-[9px] uppercase tracking-[0.2em] text-label">
           Profile, preferences and progress are stored locally in this browser · ANIORA holds no
           account data
         </p>

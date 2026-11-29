@@ -38,6 +38,7 @@ const AdminDashboard = lazy(() => import('./admin/AdminDashboard'))
 const AdminAnimeList = lazy(() => import('./admin/AdminAnimeList'))
 const AdminAnimeEdit = lazy(() => import('./admin/AdminAnimeEdit'))
 const AdminMedia = lazy(() => import('./admin/AdminMedia'))
+const AdminMediaControl = lazy(() => import('./admin/AdminMediaControl'))
 const AdminHeroMedia = lazy(() => import('./admin/AdminHeroMedia'))
 const AdminAudit = lazy(() => import('./admin/AdminAudit'))
 const AdminCommunity = lazy(() => import('./admin/AdminCommunity'))
@@ -117,6 +118,7 @@ export default function App() {
                 <Route path="anime/new" element={<AdminAnimeEdit />} />
                 <Route path="anime/:id" element={<AdminAnimeEdit />} />
                 <Route path="media" element={<AdminMedia />} />
+                <Route path="media-control" element={<AdminMediaControl />} />
                 <Route path="hero" element={<AdminHeroMedia />} />
                 <Route path="community" element={<AdminCommunity />} />
                 <Route path="audit" element={<AdminAudit />} />

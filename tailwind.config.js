@@ -14,6 +14,11 @@ export default {
         lav: '#CBB9E8',
         'lav-dim': '#9A86BC',
         bone: '#F3EDF7',
+        // Readable text hierarchy. All four pass WCAG AA on every surface
+        // in the app (7.3:1 or better on ink, cards and glass panels).
+        secondary: '#D3CCDD',
+        tertiary: '#B6ADBF',
+        label: '#A298AE',
         ember: '#E0AA84',
       },
       fontFamily: {

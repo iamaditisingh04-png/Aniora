@@ -75,7 +75,7 @@ export function AnimeCard({
                   rest: { y: 14, opacity: 0 },
                   hover: { y: 0, opacity: 1, transition: { duration: 0.5, ease: EASE } },
                 }}
-                className="line-clamp-5 text-[9.5px] leading-relaxed text-bone/70"
+                className="line-clamp-5 text-[9.5px] leading-relaxed text-secondary"
               >
                 {synopsis || 'Open the record for the full story, genres and episodes.'}
               </motion.p>
@@ -90,7 +90,7 @@ export function AnimeCard({
                   {card.genres.slice(0, 3).map((genre) => (
                     <span
                       key={genre}
-                      className="rounded-full border border-white/15 px-2 py-0.5 text-[7.5px] uppercase tracking-[0.14em] text-bone/55"
+                      className="rounded-full border border-white/15 px-2 py-0.5 text-[7.5px] uppercase tracking-[0.14em] text-tertiary"
                     >
                       {genre}
                     </span>
@@ -109,14 +109,14 @@ export function AnimeCard({
             </motion.div>
 
             {card.score && (
-              <div className="absolute left-2.5 top-2.5 z-[8] flex items-center gap-1 rounded-full border border-white/12 bg-ink/55 px-2 py-1 text-[10px] font-semibold tracking-wide text-bone/90 backdrop-blur-md">
+              <div className="absolute left-2.5 top-2.5 z-[8] flex items-center gap-1 rounded-full border border-white/12 bg-ink/55 px-2 py-1 text-[10px] font-semibold tracking-wide text-bone backdrop-blur-md">
                 <Star size={10} className="text-ember" />
                 {(card.score / 10).toFixed(1)}
               </div>
             )}
 
             {rank != null && (
-              <span className="pointer-events-none absolute bottom-0.5 right-2 z-[8] font-display text-[2.9rem] font-bold leading-[0.8] tracking-tighter text-bone/25 mix-blend-screen">
+              <span className="pointer-events-none absolute bottom-0.5 right-2 z-[8] font-display text-[2.9rem] font-bold leading-[0.8] tracking-tighter text-label mix-blend-screen">
                 {String(rank).padStart(2, '0')}
               </span>
             )}
@@ -135,16 +135,16 @@ export function AnimeCard({
         <div className="min-w-0 flex-1">
           <Link
             to={`/anime/${card.id}`}
-            className="block truncate text-[12.5px] font-medium text-bone/85 transition-colors hover:text-lav"
+            className="block truncate text-[12.5px] font-medium text-bone transition-colors hover:text-lav"
           >
             {card.title}
           </Link>
-          <p className="mt-1 flex items-center gap-1.5 truncate text-[9.5px] uppercase tracking-[0.16em] text-bone/35">
+          <p className="mt-1 flex items-center gap-1.5 truncate text-[9.5px] uppercase tracking-[0.16em] text-label">
             {meta || card.genres[0] || 'Anime'}
           </p>
         </div>
         {card.score && (
-          <span className="mt-0.5 hidden shrink-0 items-center gap-1 rounded-full bg-white/[0.05] px-1.5 py-0.5 text-[9px] font-medium text-bone/60 sm:flex">
+          <span className="mt-0.5 hidden shrink-0 items-center gap-1 rounded-full bg-white/[0.05] px-1.5 py-0.5 text-[9px] font-medium text-secondary sm:flex">
             <Star size={8} className="text-ember" />
             {(card.score / 10).toFixed(1)}
           </span>
@@ -192,7 +192,7 @@ export function WideCard({
             <p className="line-clamp-2 font-display text-[15px] font-semibold leading-tight tracking-[-0.01em] text-bone">
               {card.title}
             </p>
-            <p className="mt-1 text-[9.5px] uppercase tracking-[0.22em] text-bone/45">
+            <p className="mt-1 text-[9.5px] uppercase tracking-[0.22em] text-tertiary">
               {[card.year, formatLabel(card.format), card.score ? `${(card.score / 10).toFixed(1)} ★` : null]
                 .filter(Boolean)
                 .join(' · ')}

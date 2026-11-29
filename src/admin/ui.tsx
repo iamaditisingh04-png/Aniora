@@ -18,7 +18,7 @@ export function AdminCard({
       {(title || action) && (
         <header className="mb-4 flex items-center justify-between gap-3">
           {title && (
-            <h2 className="text-[10px] uppercase tracking-[0.24em] text-bone/45">{title}</h2>
+            <h2 className="text-[10px] uppercase tracking-[0.24em] text-tertiary">{title}</h2>
           )}
           {action}
         </header>
@@ -41,7 +41,7 @@ export function Stat({
 }) {
   return (
     <div className="rounded-[5px] border border-white/[0.07] bg-white/[0.015] px-4 py-3.5">
-      <p className="text-[8.5px] uppercase tracking-[0.2em] text-bone/35">{label}</p>
+      <p className="text-[8.5px] uppercase tracking-[0.2em] text-label">{label}</p>
       <p
         className={cn(
           'mt-1.5 font-display text-2xl font-semibold tracking-[-0.03em]',
@@ -50,7 +50,7 @@ export function Stat({
       >
         {value}
       </p>
-      {note && <p className="mt-1 text-[9px] leading-relaxed text-bone/30">{note}</p>}
+      {note && <p className="mt-1 text-[9px] leading-relaxed text-label">{note}</p>}
     </div>
   )
 }
@@ -68,9 +68,9 @@ export function Field({
 }) {
   return (
     <label className={cn('block', className)}>
-      <span className="mb-1.5 flex items-baseline justify-between gap-2 text-[8.5px] uppercase tracking-[0.2em] text-bone/40">
+      <span className="mb-1.5 flex items-baseline justify-between gap-2 text-[8.5px] uppercase tracking-[0.2em] text-tertiary">
         {label}
-        {hint && <span className="normal-case tracking-normal text-bone/25">{hint}</span>}
+        {hint && <span className="normal-case tracking-normal text-label">{hint}</span>}
       </span>
       {children}
     </label>
@@ -78,7 +78,7 @@ export function Field({
 }
 
 const INPUT =
-  'w-full rounded-sm border border-white/12 bg-[#0c0912] px-3 py-2.5 text-[12px] text-bone/85 placeholder:text-bone/25 focus:border-lav/50 focus:outline-none'
+  'w-full rounded-sm border border-white/12 bg-[#0c0912] px-3 py-2.5 text-[12px] text-bone placeholder:text-label focus:border-lav/50 focus:outline-none'
 
 export function Input(props: InputHTMLAttributes<HTMLInputElement>) {
   return <input {...props} className={cn(INPUT, props.className)} />
@@ -124,7 +124,7 @@ export function Toggle({
           )}
         />
       </span>
-      <span className="text-[10px] uppercase tracking-[0.16em] text-bone/55">{label}</span>
+      <span className="text-[10px] uppercase tracking-[0.16em] text-tertiary">{label}</span>
     </button>
   )
 }
@@ -144,11 +144,11 @@ export function AdminButton({
     <button
       {...rest}
       className={cn(
-        'inline-flex items-center justify-center gap-2 rounded-full text-[9.5px] font-semibold uppercase tracking-[0.16em] transition disabled:cursor-not-allowed disabled:opacity-35',
+        'inline-flex items-center justify-center gap-2 rounded-full text-[9.5px] font-semibold uppercase tracking-[0.16em] transition disabled:cursor-not-allowed disabled:opacity-55',
         size === 'sm' ? 'h-8 px-3.5' : 'h-10 px-5',
         variant === 'primary' && 'bg-bone text-ink hover:bg-white',
-        variant === 'outline' && 'border border-white/15 text-bone/75 hover:border-lav/50 hover:text-bone',
-        variant === 'ghost' && 'text-bone/50 hover:text-bone',
+        variant === 'outline' && 'border border-white/15 text-secondary hover:border-lav/50 hover:text-bone',
+        variant === 'ghost' && 'text-tertiary hover:text-bone',
         variant === 'danger' && 'border border-red-400/30 text-red-300 hover:border-red-400/60 hover:bg-red-400/10',
         className,
       )}
@@ -170,7 +170,7 @@ export function ErrorNote({ children }: { children?: ReactNode }) {
 export function SuccessNote({ children }: { children?: ReactNode }) {
   if (!children) return null
   return (
-    <p role="status" className="rounded-sm border border-lav/25 bg-lav/[0.06] px-3 py-2 text-[11px] text-lav/90">
+    <p role="status" className="rounded-sm border border-lav/25 bg-lav/[0.06] px-3 py-2 text-[11px] text-lav">
       {children}
     </p>
   )
@@ -201,8 +201,8 @@ export function AreaChart({
   return (
     <div>
       <div className="mb-2 flex items-baseline justify-between">
-        <p className="text-[8.5px] uppercase tracking-[0.2em] text-bone/35">{label}</p>
-        <p className="font-mono text-[10px] text-bone/55">
+        <p className="text-[8.5px] uppercase tracking-[0.2em] text-label">{label}</p>
+        <p className="font-mono text-[10px] text-tertiary">
           {values.reduce((a, b) => a + b, 0).toLocaleString()}
           {suffix}
         </p>
@@ -217,7 +217,7 @@ export function AreaChart({
         <path d={area} fill={`url(#area-${label.replace(/\s+/g, '-')})`} />
         <path d={line} fill="none" stroke="#cbb9e8" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
       </svg>
-      <div className="mt-1 flex justify-between font-mono text-[8px] text-bone/25">
+      <div className="mt-1 flex justify-between font-mono text-[8px] text-label">
         <span>{data[0]?.label}</span>
         <span>{data[data.length - 1]?.label}</span>
       </div>

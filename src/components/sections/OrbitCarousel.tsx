@@ -225,14 +225,14 @@ export function OrbitCarousel({ items }: { items: Anime[] }) {
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="mr-1 font-mono text-[10px] tracking-[0.2em] text-bone/35">
+                <span className="mr-1 font-mono text-[10px] tracking-[0.2em] text-label">
                   {String(index + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
                 </span>
                 <button
                   type="button"
                   onClick={() => goTo(index - 1)}
                   aria-label="Previous anime"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/12 text-bone/70 transition hover:border-lav/45 hover:text-bone"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/12 text-secondary transition hover:border-lav/45 hover:text-bone"
                 >
                   <ArrowLeft size={16} />
                 </button>
@@ -240,7 +240,7 @@ export function OrbitCarousel({ items }: { items: Anime[] }) {
                   type="button"
                   onClick={() => goTo(index + 1)}
                   aria-label="Next anime"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/12 text-bone/70 transition hover:border-lav/45 hover:text-bone"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/12 text-secondary transition hover:border-lav/45 hover:text-bone"
                 >
                   <ArrowRight size={16} />
                 </button>
@@ -267,12 +267,12 @@ export function OrbitCarousel({ items }: { items: Anime[] }) {
                   {active.title.english || active.title.romaji}
                 </h3>
                 {active.title.native && (
-                  <p className="mt-2 font-serif text-sm italic text-bone/40">{active.title.native}</p>
+                  <p className="mt-2 font-serif text-sm italic text-tertiary">{active.title.native}</p>
                 )}
 
-                <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[10px] uppercase tracking-[0.2em] text-bone/45">
+                <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[10px] uppercase tracking-[0.2em] text-tertiary">
                   {scoreOf(active) && (
-                    <span className="flex items-center gap-1.5 text-bone/85">
+                    <span className="flex items-center gap-1.5 text-bone">
                       <Star size={11} className="text-ember" /> {scoreOf(active)}
                     </span>
                   )}
@@ -281,7 +281,7 @@ export function OrbitCarousel({ items }: { items: Anime[] }) {
                   {episodeTotal(active) && <span>{episodeTotal(active)} eps</span>}
                 </div>
 
-                <p className="mt-5 line-clamp-4 text-[12.5px] leading-relaxed text-bone/50">
+                <p className="mt-5 line-clamp-4 text-[12.5px] leading-relaxed text-tertiary">
                   {plainText(active.description) || 'No synopsis on record.'}
                 </p>
 
@@ -290,7 +290,7 @@ export function OrbitCarousel({ items }: { items: Anime[] }) {
                     <Link
                       key={genre}
                       to={`/discover?genre=${encodeURIComponent(genre)}`}
-                      className="rounded-full border border-white/10 px-2.5 py-1 text-[8.5px] uppercase tracking-[0.18em] text-bone/45 transition hover:border-lav/45 hover:text-bone"
+                      className="rounded-full border border-white/10 px-2.5 py-1 text-[8.5px] uppercase tracking-[0.18em] text-tertiary transition hover:border-lav/45 hover:text-bone"
                     >
                       {genre}
                     </Link>
@@ -318,7 +318,7 @@ export function OrbitCarousel({ items }: { items: Anime[] }) {
                   <button
                     type="button"
                     onClick={() => setTrailerOpen(true)}
-                    className="flex h-9 items-center gap-2 rounded-full border border-white/12 px-4 text-[9px] uppercase tracking-[0.18em] text-bone/60 transition hover:border-lav/45 hover:text-bone"
+                    className="flex h-9 items-center gap-2 rounded-full border border-white/12 px-4 text-[9px] uppercase tracking-[0.18em] text-secondary transition hover:border-lav/45 hover:text-bone"
                   >
                     <Play size={10} /> Trailer
                   </button>
@@ -326,7 +326,7 @@ export function OrbitCarousel({ items }: { items: Anime[] }) {
               </motion.div>
             </AnimatePresence>
 
-            <p className="mt-8 flex items-center gap-2 border-t border-white/[0.07] pt-4 text-[9px] uppercase tracking-[0.24em] text-bone/25">
+            <p className="mt-8 flex items-center gap-2 border-t border-white/[0.07] pt-4 text-[9px] uppercase tracking-[0.24em] text-label">
               <span className="inline-block h-1 w-1 animate-pulse rounded-full bg-lav/60" />
               Drag sideways to rotate the cylinder
             </p>

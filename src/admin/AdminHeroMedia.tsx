@@ -28,6 +28,10 @@ export default function AdminHeroMedia() {
   const [animeId, setAnimeId] = useState('')
   const [sourceId, setSourceId] = useState('')
   const [label, setLabel] = useState('')
+  const [licenseOwner, setLicenseOwner] = useState('')
+  const [licenseType, setLicenseType] = useState('')
+  const [permission, setPermission] = useState('')
+  const [attribution, setAttribution] = useState('')
   const [file, setFile] = useState<File | null>(null)
   const [publishNow, setPublishNow] = useState(true)
   const [makeDefault, setMakeDefault] = useState(true)
@@ -81,6 +85,14 @@ export default function AdminHeroMedia() {
       setUploadError('That file is larger than the 250 MB hard limit. Nothing was uploaded.')
       return
     }
+    if (publishNow || makeDefault) {
+      if (!licenseOwner.trim() || !licenseType || !permission) {
+        setUploadError(
+          'Record the rights holder, licence type and distribution permission before publishing. Nothing was uploaded.',
+        )
+        return
+      }
+    }
 
     setUploadError('')
     setNotice('')
@@ -105,6 +117,10 @@ export default function AdminHeroMedia() {
           published: publishNow || makeDefault,
           isDefault: makeDefault,
           label: label || undefined,
+          licenseOwner: licenseOwner.trim(),
+          licenseType,
+          distributionPermission: permission,
+          sourceAttribution: attribution.trim(),
         })
       }
       setNotice(
@@ -167,11 +183,11 @@ export default function AdminHeroMedia() {
   return (
     <div className="space-y-5">
       <header>
-        <p className="text-[9px] uppercase tracking-[0.3em] text-lav/55">Media</p>
+        <p className="text-[9px] uppercase tracking-[0.3em] text-lav">Media</p>
         <h1 className="mt-2 font-display text-[clamp(1.6rem,2.6vw,2.2rem)] font-semibold tracking-[-0.03em]">
           Hero media control
         </h1>
-        <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-bone/40">
+        <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-tertiary">
           Pin a licensed still or short muted clip to an AniList id. The public hero only uses media
           that matches the featured title; everything else falls back to that title’s local artwork or
           official banner. Uploads and changes require an administrator session.
@@ -240,13 +256,46 @@ export default function AdminHeroMedia() {
                 placeholder="e.g. Forest clearing"
               />
             </Field>
+            <Field label="Rights holder" hint="required to publish">
+              <Input
+                value={licenseOwner}
+                onChange={(event) => setLicenseOwner(event.target.value)}
+                placeholder="Studio or licensor"
+              />
+            </Field>
+            <Field label="Licence type" hint="required to publish">
+              <Select value={licenseType} onChange={(event) => setLicenseType(event.target.value)}>
+                <option value="">Not recorded</option>
+                <option value="owned">Owned</option>
+                <option value="licensed">Licensed</option>
+                <option value="promotional">Promotional</option>
+                <option value="public-domain">Public domain</option>
+                <option value="creative-commons">Creative Commons</option>
+                <option value="other">Other</option>
+              </Select>
+            </Field>
+            <Field label="Distribution permission" hint="required to publish">
+              <Select value={permission} onChange={(event) => setPermission(event.target.value)}>
+                <option value="">Not recorded</option>
+                <option value="authorized">Authorized</option>
+                <option value="territory-restricted">Territory restricted</option>
+                <option value="not-authorized">Not authorized</option>
+              </Select>
+            </Field>
+            <Field label="Source attribution" hint="optional">
+              <Input
+                value={attribution}
+                onChange={(event) => setAttribution(event.target.value)}
+                placeholder="e.g. © Studio / used with permission"
+              />
+            </Field>
           </div>
 
           <div className="mt-3 flex flex-wrap gap-4">
             <Toggle checked={publishNow} onChange={setPublishNow} label="Publish now" />
             <Toggle checked={makeDefault} onChange={setMakeDefault} label="Set as default" />
           </div>
-          <p className="mt-2 text-[9px] leading-relaxed text-bone/25">
+          <p className="mt-2 text-[9px] leading-relaxed text-label">
             Recommended clip budget: 8–15 seconds, 1080p or 720p, muted by the player. Files are capped
             at 250 MB; stills at 8 MB.
           </p>
@@ -274,8 +323,8 @@ export default function AdminHeroMedia() {
                 setUploadError('')
               }}
             />
-            <p className="text-[11px] text-bone/60">{file ? file.name : 'Drop a still or clip here, or click to choose'}</p>
-            <p className="mt-1 text-[9px] uppercase tracking-[0.16em] text-bone/25">
+            <p className="text-[11px] text-secondary">{file ? file.name : 'Drop a still or clip here, or click to choose'}</p>
+            <p className="mt-1 text-[9px] uppercase tracking-[0.16em] text-label">
               {file
                 ? bytesLabel(file.size)
                 : kind === 'hero-video'
@@ -286,7 +335,7 @@ export default function AdminHeroMedia() {
 
           {progress != null && (
             <div className="mt-3">
-              <div className="flex items-center justify-between text-[9px] text-bone/40">
+              <div className="flex items-center justify-between text-[9px] text-tertiary">
                 <span>Uploading · {progress}%</span>
                 <button type="button" className="underline" onClick={() => controllerRef.current?.abort()}>
                   cancel
@@ -316,7 +365,7 @@ export default function AdminHeroMedia() {
           title="Preview"
           action={
             preview ? (
-              <span className="text-[8px] uppercase tracking-[0.16em] text-bone/30">
+              <span className="text-[8px] uppercase tracking-[0.16em] text-label">
                 {preview.type} · {preview.published ? 'published' : 'draft'}
               </span>
             ) : undefined
@@ -341,22 +390,22 @@ export default function AdminHeroMedia() {
                 )}
                 <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(7,6,10,0.72),transparent_65%)]" />
                 <div className="pointer-events-none absolute bottom-3 left-3 right-3">
-                  <p className="text-[8px] uppercase tracking-[0.24em] text-lav/70">Hero preview</p>
-                  <p className="mt-1 truncate text-sm text-bone/85">
+                  <p className="text-[8px] uppercase tracking-[0.24em] text-lav">Hero preview</p>
+                  <p className="mt-1 truncate text-sm text-bone">
                     {preview.animeTitle || preview.label || 'Unlabelled anime'}
                   </p>
-                  <p className="mt-0.5 text-[9px] text-bone/40">
+                  <p className="mt-0.5 text-[9px] text-tertiary">
                     AniList {preview.sourceId || '—'} · {preview.isDefault ? 'default' : 'not default'}
                   </p>
                 </div>
               </div>
-              <p className="mt-2 truncate text-[9px] text-bone/30">
+              <p className="mt-2 truncate text-[9px] text-label">
                 {preview.filename} · {bytesLabel(preview.bytes)}
               </p>
             </div>
           ) : (
             <div className="flex aspect-video items-center justify-center rounded-[4px] border border-dashed border-white/10 text-center">
-              <p className="max-w-[230px] text-[10px] leading-relaxed text-bone/30">
+              <p className="max-w-[230px] text-[10px] leading-relaxed text-label">
                 Select a hero asset to preview it against its anime id.
               </p>
             </div>
@@ -367,15 +416,15 @@ export default function AdminHeroMedia() {
       <AdminCard
         title="Hero library"
         action={
-          <span className="text-[8px] uppercase tracking-[0.16em] text-bone/25">
+          <span className="text-[8px] uppercase tracking-[0.16em] text-label">
             {loading ? 'loading' : `${items.length} assets`}
           </span>
         }
       >
         {items.length === 0 ? (
           <div className="py-8 text-center">
-            <p className="font-serif text-xl italic text-bone/55">The original artwork is live.</p>
-            <p className="mx-auto mt-2 max-w-md text-[10px] leading-relaxed text-bone/30">
+            <p className="font-serif text-xl italic text-tertiary">The original artwork is live.</p>
+            <p className="mx-auto mt-2 max-w-md text-[10px] leading-relaxed text-label">
               No owner media is attached yet. Every featured title is using its matching local artwork;
               titles without local art use their official banner.
             </p>
@@ -405,20 +454,20 @@ export default function AdminHeroMedia() {
 
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="truncate text-[11px] text-bone/75">{item.animeTitle || item.label || item.filename}</p>
-                    <span className="text-[8px] uppercase tracking-[0.14em] text-bone/25">{item.type}</span>
+                    <p className="truncate text-[11px] text-secondary">{item.animeTitle || item.label || item.filename}</p>
+                    <span className="text-[8px] uppercase tracking-[0.14em] text-label">{item.type}</span>
                     {item.isDefault && (
                       <span className="rounded-full border border-lav/30 bg-lav/10 px-2 py-0.5 text-[7.5px] uppercase tracking-[0.14em] text-lav">
                         default
                       </span>
                     )}
                     {!item.published && (
-                      <span className="rounded-full border border-white/12 px-2 py-0.5 text-[7.5px] uppercase tracking-[0.14em] text-bone/35">
+                      <span className="rounded-full border border-white/12 px-2 py-0.5 text-[7.5px] uppercase tracking-[0.14em] text-label">
                         draft
                       </span>
                     )}
                   </div>
-                  <p className="mt-1 truncate text-[9px] text-bone/30">
+                  <p className="mt-1 truncate text-[9px] text-label">
                     AniList {item.sourceId || '—'} · {item.filename} · {bytesLabel(item.bytes)} · {timeAgo(new Date(item.createdAt).getTime())}
                   </p>
                 </div>

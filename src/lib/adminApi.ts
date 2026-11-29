@@ -137,7 +137,19 @@ export const adminApi = {
 
   updateHeroMedia: (
     id: string,
-    body: { published?: boolean; isDefault?: boolean; label?: string; animeSourceId?: string },
+    body: {
+      published?: boolean
+      isDefault?: boolean
+      label?: string
+      animeSourceId?: string
+      animeId?: string
+      licenseOwner?: string
+      licenseType?: string
+      distributionPermission?: string
+      licenseExpiry?: string
+      sourceAttribution?: string
+      usageRestrictions?: string
+    },
   ) =>
     request<{ asset: AdminAsset }>(`/api/admin/hero-media/${id}`, { method: 'PATCH', body }),
 

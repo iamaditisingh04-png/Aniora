@@ -39,7 +39,7 @@ export const STATUS_META: Record<LibraryStatus, StatusMeta> = {
     short: 'Planned',
     line: 'Queued for a future night.',
     dot: 'bg-bone/50',
-    chip: 'border-white/15 bg-white/[0.06] text-bone/60',
+    chip: 'border-white/15 bg-white/[0.06] text-secondary',
   },
   onhold: {
     label: 'On Hold',

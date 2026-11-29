@@ -7,9 +7,9 @@ import { SmartImage } from '../ui/SmartImage'
 import { formatLabel, scoreOf } from '../../lib/format'
 
 /**
- * Scroll storytelling for one shelf: three posters travel at different depths
- * as the section passes, and the centre record stays legible. No sticky
- * hijacking, so normal reading and mobile scrolling are untouched.
+ * Scroll storytelling for one shelf: two posters travel at different depths
+ * as the section passes. No sticky hijacking, so normal reading and mobile
+ * scrolling are untouched.
  */
 export function DepthShelf({ items }: { items: Anime[] }) {
   const ref = useRef<HTMLElement>(null)
@@ -20,16 +20,20 @@ export function DepthShelf({ items }: { items: Anime[] }) {
     layoutEffect: false,
   })
 
-  const backY = useTransform(scrollYProgress, [0, 1], [60, -60])
   const leftY = useTransform(scrollYProgress, [0, 1], [110, -90])
   const rightY = useTransform(scrollYProgress, [0, 1], [90, -120])
-  const backScale = useTransform(scrollYProgress, [0, 0.5, 1], [0.92, 1, 0.96])
 
-  const list = items.slice(0, 3)
-  if (list.length < 3) return null
+  // Two posters only. The large foreground card that used to overlap its
+  // neighbours is intentionally gone, and the artwork that was pulled in as
+  // that overlay (Fool Night's train-interior cover) is excluded from this
+  // shelf entirely rather than merely hidden.
+  const SHELF_EXCLUDED_IDS = new Set([213457])
+  const list = items.filter((anime) => !SHELF_EXCLUDED_IDS.has(anime.id)).slice(0, 2)
+  if (list.length < 2) return null
 
-  const [left, center, right] = list
-  const title = center.title.english || center.title.romaji
+  const [left, right] = list
+  const feature = right
+  const title = feature.title.english || feature.title.romaji
 
   return (
     <section
@@ -40,19 +44,6 @@ export function DepthShelf({ items }: { items: Anime[] }) {
       <div className="shell grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="relative mx-auto h-[340px] w-full max-w-[560px] sm:h-[420px] lg:max-w-none">
           <div className="absolute inset-0 [perspective:1200px]">
-            <motion.div
-              style={reduce ? undefined : { y: backY, scale: backScale }}
-              className="absolute left-1/2 top-1/2 h-[78%] w-[62%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[6px] border border-white/10 opacity-40 blur-[1px]"
-            >
-              <SmartImage
-                src={center.bannerImage ?? center.coverImage.extraLarge}
-                alt=""
-                className="h-full w-full"
-                imgClassName="object-cover"
-              />
-              <div className="absolute inset-0 bg-ink/45" />
-            </motion.div>
-
             <motion.div
               style={reduce ? undefined : { y: leftY }}
               className="absolute left-0 top-12 w-[42%] -rotate-6 sm:top-10"
@@ -87,25 +78,6 @@ export function DepthShelf({ items }: { items: Anime[] }) {
               </Link>
             </motion.div>
 
-            <motion.div
-              initial={reduce ? false : { opacity: 0, y: 30, rotate: 2 }}
-              whileInView={{ opacity: 1, y: 0, rotate: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute left-1/2 top-1/2 z-10 w-[48%] -translate-x-1/2 -translate-y-1/2 sm:w-[44%]"
-            >
-              <Link
-                to={`/anime/${center.id}`}
-                className="poster-shell group block overflow-hidden rounded-[6px] border border-lav/25 shadow-[0_50px_110px_-45px_rgba(0,0,0,1),0_0_60px_-30px_rgba(139,95,181,0.65)]"
-              >
-                <SmartImage
-                  src={center.coverImage.extraLarge}
-                  alt={title}
-                  className="aspect-[2/3] w-full"
-                  imgClassName="transition-transform duration-[1.2s] group-hover:scale-[1.05]"
-                />
-              </Link>
-            </motion.div>
           </div>
         </div>
 
@@ -117,25 +89,25 @@ export function DepthShelf({ items }: { items: Anime[] }) {
           >
             Stories with <span className="font-serif italic text-lav">weight</span>
           </h2>
-          <p className="mt-4 max-w-md text-sm leading-relaxed text-bone/45">
-            The shelf moves in layers as you scroll — background, neighbours, then the record you
+          <p className="mt-4 max-w-md text-sm leading-relaxed text-tertiary">
+            The shelf moves in layers as you scroll — neighbours at two depths, then the record you
             came for. Reduced-motion readers get the same shelf standing still.
           </p>
 
           <div className="mt-6 border-t border-white/[0.08] pt-5">
-            <p className="text-[9px] uppercase tracking-[0.22em] text-bone/30">Now in the light</p>
+            <p className="text-[9px] uppercase tracking-[0.22em] text-label">Now in the light</p>
             <p className="mt-2 font-display text-lg font-semibold text-bone">{title}</p>
-            <p className="mt-1 flex items-center gap-3 text-[9px] uppercase tracking-[0.18em] text-bone/40">
-              {scoreOf(center) && (
+            <p className="mt-1 flex items-center gap-3 text-[9px] uppercase tracking-[0.18em] text-tertiary">
+              {scoreOf(feature) && (
                 <span className="flex items-center gap-1">
-                  <Star size={9} className="text-ember" /> {scoreOf(center)}
+                  <Star size={9} className="text-ember" /> {scoreOf(feature)}
                 </span>
               )}
-              {center.seasonYear && <span>{center.seasonYear}</span>}
-              {formatLabel(center.format) && <span>{formatLabel(center.format)}</span>}
+              {feature.seasonYear && <span>{feature.seasonYear}</span>}
+              {formatLabel(feature.format) && <span>{formatLabel(feature.format)}</span>}
             </p>
             <Link
-              to={`/anime/${center.id}`}
+              to={`/anime/${feature.id}`}
               className="mt-5 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-lav transition hover:text-bone"
             >
               Open the record <ArrowUpRight size={13} />

@@ -1,3 +1,4 @@
+
 import type { Anime, AnimeDetail, MediaPage } from './types'
 import snapshot from '../data/snapshot.json'
 
@@ -40,6 +41,21 @@ const RELATION_FIELDS = `
   bannerImage
 `
 
+const CHARACTER_FIELDS = `
+  characters(sort: ROLE, page: 1, perPage: 24) {
+    edges {
+      id
+      role
+      node {
+        id
+        name { full native }
+        image { large medium }
+        description(asHtml: false)
+      }
+    }
+  }
+`
+
 const TTL = 1000 * 60 * 15
 const cache = new Map<string, { at: number; value: unknown }>()
 const inFlight = new Map<string, Promise<unknown>>()
@@ -54,14 +70,21 @@ function schedule<T>(task: () => Promise<T>): Promise<T> {
     lastCall = Date.now()
     return task()
   })
+
   queue = run.catch(() => undefined)
   return run as Promise<T>
 }
 
-async function gql<T>(query: string, variables: Record<string, unknown> = {}): Promise<T> {
+async function gql<T>(
+  query: string,
+  variables: Record<string, unknown> = {},
+): Promise<T> {
   const key = query.replace(/\s+/g, ' ').slice(0, 400) + JSON.stringify(variables)
+
   const hit = cache.get(key)
-  if (hit && Date.now() - hit.at < TTL) return hit.value as T
+  if (hit && Date.now() - hit.at < TTL) {
+    return hit.value as T
+  }
 
   const pending = inFlight.get(key)
   if (pending) return pending as Promise<T>
@@ -69,13 +92,30 @@ async function gql<T>(query: string, variables: Record<string, unknown> = {}): P
   const promise = schedule(async () => {
     const res = await fetch(ENDPOINT, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
       body: JSON.stringify({ query, variables }),
     })
-    if (!res.ok) throw new Error(`AniList request failed (${res.status})`)
-    const json = (await res.json()) as { data?: T; errors?: { message: string }[] }
-    if (json.errors?.length) throw new Error(json.errors[0].message)
-    if (!json.data) throw new Error('Empty AniList response')
+
+    if (!res.ok) {
+      throw new Error(`AniList request failed (${res.status})`)
+    }
+
+    const json = (await res.json()) as {
+      data?: T
+      errors?: { message: string }[]
+    }
+
+    if (json.errors?.length) {
+      throw new Error(json.errors[0].message)
+    }
+
+    if (!json.data) {
+      throw new Error('Empty AniList response')
+    }
+
     cache.set(key, { at: Date.now(), value: json.data })
     return json.data
   }).finally(() => inFlight.delete(key))
@@ -97,13 +137,16 @@ type SnapshotKey =
   | 'topRated'
   | 'upcoming'
   | 'airing'
+
 const snap = snapshot as unknown as Record<SnapshotKey, Anime[]>
 
 const seasonNow = () => {
   const month = new Date().getMonth() + 1
+
   if (month <= 3) return 'WINTER'
   if (month <= 6) return 'SPRING'
   if (month <= 9) return 'SUMMER'
+
   return 'FALL'
 }
 
@@ -123,30 +166,68 @@ const LIST_QUERY: Record<ListKind, string> = {
 export async function getFeatured(): Promise<Anime[]> {
   try {
     const data = await gql<{ Page: { media: Anime[] } }>(
-      `query { Page(perPage: 10) { media(type: ANIME, isAdult: false, id_in: [${FEATURED_IDS.join(',')}]) { ${MEDIA_FIELDS} } } }`,
+      `query {
+        Page(perPage: 10) {
+          media(
+            type: ANIME,
+            isAdult: false,
+            id_in: [${FEATURED_IDS.join(',')}]
+          ) {
+            ${MEDIA_FIELDS}
+          }
+        }
+      }`,
     )
+
     const byId = new Map(data.Page.media.map((m) => [m.id, m]))
-    const ordered = FEATURED_IDS.map((id) => byId.get(id)).filter((m): m is Anime => Boolean(m))
+
+    const ordered = FEATURED_IDS
+      .map((id) => byId.get(id))
+      .filter((m): m is Anime => Boolean(m))
+
     return ordered.length ? ordered : snap.featured
   } catch {
     return snap.featured
   }
 }
 
-export async function getList(kind: Exclude<ListKind, 'featured'>): Promise<Anime[]> {
+export async function getList(
+  kind: Exclude<ListKind, 'featured'>,
+): Promise<Anime[]> {
   try {
     const data = await gql<{ Page: { media: Anime[] } }>(
-      `query { Page(perPage: 24) { media(type: ANIME, isAdult: false, ${LIST_QUERY[kind]}) { ${MEDIA_FIELDS} } } }`,
+      `query {
+        Page(perPage: 24) {
+          media(type: ANIME, isAdult: false, ${LIST_QUERY[kind]}) {
+            ${MEDIA_FIELDS}
+          }
+        }
+      }`,
     )
+
     return data.Page.media.filter((m) => m.coverImage.extraLarge)
   } catch {
     return snap[kind] ?? []
   }
 }
 
-export type SortOption = 'POPULARITY_DESC' | 'SCORE_DESC' | 'TRENDING_DESC' | 'START_DATE_DESC'
-export type StatusFilter = 'RELEASING' | 'FINISHED' | 'NOT_YET_RELEASED'
-export type FormatFilter = 'TV' | 'MOVIE' | 'OVA' | 'ONA' | 'SPECIAL'
+export type SortOption =
+  | 'POPULARITY_DESC'
+  | 'SCORE_DESC'
+  | 'TRENDING_DESC'
+  | 'START_DATE_DESC'
+
+export type StatusFilter =
+  | 'RELEASING'
+  | 'FINISHED'
+  | 'NOT_YET_RELEASED'
+
+export type FormatFilter =
+  | 'TV'
+  | 'MOVIE'
+  | 'OVA'
+  | 'ONA'
+  | 'SPECIAL'
 
 export interface SearchParams {
   q?: string
@@ -161,12 +242,18 @@ export interface SearchParams {
 }
 
 const clampYear = (year: number | null | undefined) =>
-  year && Number.isFinite(year) ? Math.min(2100, Math.max(1940, Math.round(year))) : null
+  year && Number.isFinite(year)
+    ? Math.min(2100, Math.max(1940, Math.round(year)))
+    : null
 
 const clampScore = (score: number | null | undefined) =>
-  score && Number.isFinite(score) ? Math.min(100, Math.max(0, Math.round(score))) : null
+  score && Number.isFinite(score)
+    ? Math.min(100, Math.max(0, Math.round(score)))
+    : null
 
-export async function searchAnime(params: SearchParams): Promise<MediaPage> {
+export async function searchAnime(
+  params: SearchParams,
+): Promise<MediaPage> {
   const {
     q,
     genre,
@@ -199,10 +286,26 @@ export async function searchAnime(params: SearchParams): Promise<MediaPage> {
 
   try {
     const data = await gql<{
-      Page: { media: Anime[]; pageInfo: MediaPage['pageInfo'] }
+      Page: {
+        media: Anime[]
+        pageInfo: MediaPage['pageInfo']
+      }
     }>(
-      `query { Page(page: ${page}, perPage: ${perPage}) { pageInfo { total currentPage lastPage hasNextPage } media(${args}) { ${MEDIA_FIELDS} } } }`,
+      `query {
+        Page(page: ${page}, perPage: ${perPage}) {
+          pageInfo {
+            total
+            currentPage
+            lastPage
+            hasNextPage
+          }
+          media(${args}) {
+            ${MEDIA_FIELDS}
+          }
+        }
+      }`,
     )
+
     return {
       media: data.Page.media.filter((m) => m.coverImage.extraLarge),
       pageInfo: data.Page.pageInfo,
@@ -212,12 +315,17 @@ export async function searchAnime(params: SearchParams): Promise<MediaPage> {
     const pool = Object.values(snap)
       .flat()
       .filter(Boolean)
+
     const seen = new Set<number>()
+
     const filtered = pool
       .filter((m) => {
         if (seen.has(m.id)) return false
         seen.add(m.id)
-        const title = `${m.title.english ?? ''} ${m.title.romaji}`.toLowerCase()
+
+        const title =
+          `${m.title.english ?? ''} ${m.title.romaji}`.toLowerCase()
+
         return (
           (!term || title.includes(term.toLowerCase())) &&
           (!genre || m.genres.includes(genre)) &&
@@ -228,6 +336,7 @@ export async function searchAnime(params: SearchParams): Promise<MediaPage> {
         )
       })
       .slice((page - 1) * perPage, page * perPage)
+
     return {
       media: filtered,
       pageInfo: {
@@ -240,32 +349,69 @@ export async function searchAnime(params: SearchParams): Promise<MediaPage> {
   }
 }
 
-export async function getAnime(id: number): Promise<AnimeDetail | null> {
+/* ------------------------------------------------------------------ */
+/* Anime details + character data                                      */
+/* ------------------------------------------------------------------ */
+
+export async function getAnime(
+  id: number,
+): Promise<AnimeDetail | null> {
   try {
     const data = await gql<{ Media: AnimeDetail }>(
       `query ($id: Int) {
         Media(id: $id, type: ANIME) {
           ${MEDIA_FIELDS}
-          relations { edges { relationType node { ${RELATION_FIELDS} } } }
-          recommendations(perPage: 12, sort: RATING_DESC) { nodes { mediaRecommendation { ${RELATION_FIELDS} } } }
-          streamingEpisodes { title thumbnail url site }
+
+          relations {
+            edges {
+              relationType
+              node {
+                ${RELATION_FIELDS}
+              }
+            }
+          }
+
+          recommendations(perPage: 12, sort: RATING_DESC) {
+            nodes {
+              mediaRecommendation {
+                ${RELATION_FIELDS}
+              }
+            }
+          }
+
+          streamingEpisodes {
+            title
+            thumbnail
+            url
+            site
+          }
+
+          ${CHARACTER_FIELDS}
         }
       }`,
       { id },
     )
+
     return data.Media
   } catch {
     const pool = Object.values(snap).flat() as Anime[]
     const base = pool.find((m) => m.id === id)
+
     if (!base) return null
+
     return {
       ...base,
       relations: null,
       recommendations: null,
       streamingEpisodes: null,
+      characters: null,
     }
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Genres                                                               */
+/* ------------------------------------------------------------------ */
 
 export const GENRE_FALLBACK = [
   'Action',
@@ -289,32 +435,56 @@ export const GENRE_FALLBACK = [
 
 export async function getGenres(): Promise<string[]> {
   try {
-    const data = await gql<{ GenreCollection: string[] }>('query { GenreCollection }')
+    const data = await gql<{ GenreCollection: string[] }>(
+      'query { GenreCollection }',
+    )
+
     return data.GenreCollection.filter(Boolean)
   } catch {
     return GENRE_FALLBACK
   }
 }
 
-export type MoodSort = 'SCORE_DESC' | 'POPULARITY_DESC' | 'TRENDING_DESC'
+export type MoodSort =
+  | 'SCORE_DESC'
+  | 'POPULARITY_DESC'
+  | 'TRENDING_DESC'
 
-/** Genre-led picks for the MoodMatch engine. */
+/* ------------------------------------------------------------------ */
+/* MoodMatch                                                            */
+/* ------------------------------------------------------------------ */
+
 export async function getMoodPicks(
   genres: string[],
   sort: MoodSort,
   limit = 8,
 ): Promise<Anime[]> {
   const genreList = genres.map((g) => JSON.stringify(g)).join(', ')
+
   try {
     const data = await gql<{ Page: { media: Anime[] } }>(
-      `query { Page(perPage: ${limit}) { media(type: ANIME, isAdult: false, genre_in: [${genreList}], sort: ${sort}) { ${MEDIA_FIELDS} } } }`,
+      `query {
+        Page(perPage: ${limit}) {
+          media(
+            type: ANIME,
+            isAdult: false,
+            genre_in: [${genreList}],
+            sort: ${sort}
+          ) {
+            ${MEDIA_FIELDS}
+          }
+        }
+      }`,
     )
+
     return data.Page.media.filter((m) => m.coverImage.extraLarge)
   } catch {
     const pool = Object.values(snap)
       .flat()
       .filter((m) => m && m.genres?.some((g) => genres.includes(g)))
+
     const seen = new Set<number>()
+
     return pool
       .filter((m) => {
         if (seen.has(m.id)) return false
@@ -325,6 +495,10 @@ export async function getMoodPicks(
   }
 }
 
+/* ------------------------------------------------------------------ */
+/* Recommendation engine                                                */
+/* ------------------------------------------------------------------ */
+
 export interface PoolParams {
   genres?: string[]
   format?: FormatFilter | null
@@ -334,11 +508,9 @@ export interface PoolParams {
   sort?: SortOption
 }
 
-/**
- * Broad candidate pool for the recommendation engine: one live genre query,
- * filtered to the reader's constraints, with the cached catalogue as fallback.
- */
-export async function getRecommendationPool(params: PoolParams = {}): Promise<Anime[]> {
+export async function getRecommendationPool(
+  params: PoolParams = {},
+): Promise<Anime[]> {
   const {
     genres = [],
     format,
@@ -347,8 +519,13 @@ export async function getRecommendationPool(params: PoolParams = {}): Promise<An
     limit = 40,
     sort = 'SCORE_DESC',
   } = params
+
   const safeScore = clampScore(minScore)
-  const genreList = genres.slice(0, 4).map((genre) => JSON.stringify(genre)).join(', ')
+  const genreList = genres
+    .slice(0, 4)
+    .map((genre) => JSON.stringify(genre))
+    .join(', ')
+
   const args = [
     'type: ANIME',
     'isAdult: false',
@@ -363,28 +540,47 @@ export async function getRecommendationPool(params: PoolParams = {}): Promise<An
 
   try {
     const data = await gql<{ Page: { media: Anime[] } }>(
-      `query { Page(perPage: ${Math.min(50, Math.max(10, limit))}) { media(${args}) { ${MEDIA_FIELDS} } } }`,
+      `query {
+        Page(perPage: ${Math.min(50, Math.max(10, limit))}) {
+          media(${args}) {
+            ${MEDIA_FIELDS}
+          }
+        }
+      }`,
     )
+
     return data.Page.media.filter((media) => media.coverImage.extraLarge)
   } catch {
     const genreSet = new Set(genres)
+
     return snapshotPool().filter((media) => {
-      if (genreSet.size && !media.genres.some((genre) => genreSet.has(genre))) return false
+      if (
+        genreSet.size &&
+        !media.genres.some((genre) => genreSet.has(genre))
+      ) {
+        return false
+      }
+
       if (safeScore && (media.averageScore ?? 0) < safeScore) return false
       if (format && media.format !== format) return false
       if (status && media.status !== status) return false
+
       return true
     })
   }
 }
 
-/** Synchronous snapshot data, used to paint instantly before the network settles. */
+/* ------------------------------------------------------------------ */
+/* Snapshot helpers                                                     */
+/* ------------------------------------------------------------------ */
+
 export function fallbackList(kind: SnapshotKey): Anime[] {
   return snap[kind] ?? []
 }
 
 export function snapshotPool(): Anime[] {
   const seen = new Set<number>()
+
   return Object.values(snap)
     .flat()
     .filter((m) => {

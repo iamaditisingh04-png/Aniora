@@ -119,7 +119,7 @@ export default function Stats() {
             <br />
             <span className="font-serif font-normal normal-case italic text-lav">actually became</span>
           </h1>
-          <p className="mt-5 max-w-lg text-sm leading-relaxed text-bone/45">
+          <p className="mt-5 max-w-lg text-sm leading-relaxed text-tertiary">
             Every number here is calculated from your own library — episodes logged, shelves moved,
             scores given. Nothing is decorative.
           </p>
@@ -131,13 +131,13 @@ export default function Stats() {
           <div className="relative overflow-hidden rounded-sm border border-white/[0.08] bg-charcoal/30 px-6 py-20 text-center">
             <div className="pointer-events-none absolute left-1/2 top-0 h-[260px] w-[400px] -translate-x-1/2 rounded-full bg-purple/15 blur-[100px]" />
             <div className="relative">
-              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-lav/25 text-lav/70">
+              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-lav/25 text-lav">
                 <Star size={20} />
               </span>
               <h2 className="mt-6 font-display text-2xl font-semibold text-bone">
                 Statistics need a shelf first.
               </h2>
-              <p className="mx-auto mt-2 max-w-sm text-xs leading-relaxed text-bone/40">
+              <p className="mx-auto mt-2 max-w-sm text-xs leading-relaxed text-tertiary">
                 Save a few titles and log an episode. This page fills itself from there — no sample
                 data, no invented hours.
               </p>
@@ -160,11 +160,11 @@ export default function Stats() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.05, ease: EASE }}
               >
-                <p className="text-[8px] uppercase tracking-[0.22em] text-bone/30">{item.label}</p>
-                <p className="mt-2 font-display text-[1.85rem] font-semibold leading-none text-bone/90">
+                <p className="text-[8px] uppercase tracking-[0.22em] text-label">{item.label}</p>
+                <p className="mt-2 font-display text-[1.85rem] font-semibold leading-none text-bone">
                   <AnimatedNumber value={item.value} decimals={item.decimals} />
                 </p>
-                <p className="mt-1.5 text-[8.5px] uppercase tracking-[0.14em] text-bone/25">{item.note}</p>
+                <p className="mt-1.5 text-[8.5px] uppercase tracking-[0.14em] text-label">{item.note}</p>
               </motion.div>
             ))}
           </div>
@@ -179,7 +179,7 @@ export default function Stats() {
                     Where the shelf sits
                   </h2>
                 </div>
-                <span className="text-[9px] uppercase tracking-[0.18em] text-bone/25">
+                <span className="text-[9px] uppercase tracking-[0.18em] text-label">
                   {stats.total} titles
                 </span>
               </div>
@@ -222,7 +222,7 @@ export default function Stats() {
                     <span className="font-display text-[2.1rem] font-semibold leading-none text-bone">
                       <AnimatedNumber value={stats.total} />
                     </span>
-                    <span className="mt-1.5 text-[8px] uppercase tracking-[0.22em] text-bone/30">
+                    <span className="mt-1.5 text-[8px] uppercase tracking-[0.22em] text-label">
                       titles tracked
                     </span>
                   </div>
@@ -238,11 +238,11 @@ export default function Stats() {
                           className="h-1.5 w-1.5 shrink-0 rounded-full"
                           style={{ background: STATUS_COLORS[status] }}
                         />
-                        <span className="flex-1 text-[10px] uppercase tracking-[0.14em] text-bone/45">
+                        <span className="flex-1 text-[10px] uppercase tracking-[0.14em] text-tertiary">
                           {STATUS_META[status].label}
                         </span>
-                        <span className="text-[10px] tabular-nums text-bone/60">{count}</span>
-                        <span className="w-9 text-right text-[9px] tabular-nums text-bone/25">
+                        <span className="text-[10px] tabular-nums text-secondary">{count}</span>
+                        <span className="w-9 text-right text-[9px] tabular-nums text-label">
                           {share}%
                         </span>
                       </li>
@@ -261,14 +261,14 @@ export default function Stats() {
                     The recurring weather
                   </h2>
                 </div>
-                <span className="text-[9px] uppercase tracking-[0.18em] text-bone/25">
+                <span className="text-[9px] uppercase tracking-[0.18em] text-label">
                   By saved titles
                 </span>
               </div>
 
               <div className="mt-6 space-y-4">
                 {stats.topGenres.length === 0 && (
-                  <p className="text-xs leading-relaxed text-bone/30">
+                  <p className="text-xs leading-relaxed text-label">
                     No genres recorded yet — saved titles carry their genres with them.
                   </p>
                 )}
@@ -276,17 +276,17 @@ export default function Stats() {
                   <div key={genre.genre}>
                     <div className="mb-2 flex items-baseline justify-between">
                       <span className="flex items-baseline gap-3">
-                        <span className="font-mono text-[9px] tracking-[0.16em] text-bone/25">
+                        <span className="font-mono text-[9px] tracking-[0.16em] text-label">
                           {String(index + 1).padStart(2, '0')}
                         </span>
                         <Link
                           to={`/discover?genre=${encodeURIComponent(genre.genre)}`}
-                          className="text-[12.5px] text-bone/75 transition hover:text-lav"
+                          className="text-[12.5px] text-secondary transition hover:text-lav"
                         >
                           {genre.genre}
                         </Link>
                       </span>
-                      <span className="text-[10px] tabular-nums text-bone/30">{genre.count}</span>
+                      <span className="text-[10px] tabular-nums text-label">{genre.count}</span>
                     </div>
                     <div className="h-[3px] w-full overflow-hidden rounded-full bg-white/[0.06]">
                       <motion.div
@@ -313,13 +313,13 @@ export default function Stats() {
                     How generous you have been
                   </h2>
                 </div>
-                <span className="text-[9px] uppercase tracking-[0.18em] text-bone/25">
+                <span className="text-[9px] uppercase tracking-[0.18em] text-label">
                   {stats.rated ? `mean ${stats.meanRating?.toFixed(1)}` : 'unrated'}
                 </span>
               </div>
 
               {stats.rated === 0 ? (
-                <p className="mt-6 text-xs leading-relaxed text-bone/30">
+                <p className="mt-6 text-xs leading-relaxed text-label">
                   No scores yet. Rate a title from its record and this chart starts filling.
                 </p>
               ) : (
@@ -341,11 +341,11 @@ export default function Stats() {
                           viewport={{ once: true }}
                           transition={{ duration: 0.7, delay: bucket.score * 0.04, ease: EASE }}
                         />
-                        <span className="text-[8px] tabular-nums text-bone/30">{bucket.score}</span>
+                        <span className="text-[8px] tabular-nums text-label">{bucket.score}</span>
                       </div>
                     ))}
                   </div>
-                  <p className="mt-4 text-[9px] uppercase tracking-[0.18em] text-bone/25">
+                  <p className="mt-4 text-[9px] uppercase tracking-[0.18em] text-label">
                     Score out of ten · {rated.length} rated titles
                   </p>
                 </div>
@@ -370,7 +370,7 @@ export default function Stats() {
               </div>
 
               {recent.length === 0 ? (
-                <p className="mt-6 flex items-center gap-2 text-xs text-bone/30">
+                <p className="mt-6 flex items-center gap-2 text-xs text-label">
                   <Trash size={12} /> Nothing logged yet.
                 </p>
               ) : (
@@ -387,17 +387,17 @@ export default function Stats() {
                           className="h-14 w-10 shrink-0 rounded-[2px]"
                         />
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-[12px] text-bone/75 transition group-hover:text-lav">
+                          <span className="block truncate text-[12px] text-secondary transition group-hover:text-lav">
                             {entry.title}
                           </span>
-                          <span className="mt-1 block text-[8.5px] uppercase tracking-[0.16em] text-bone/25">
+                          <span className="mt-1 block text-[8.5px] uppercase tracking-[0.16em] text-label">
                             {STATUS_META[entry.status].short} · {timeAgo(entry.lastEpisodeAt ?? entry.updatedAt)}
                           </span>
                           <span className="mt-1.5 block">
                             <ProgressBar current={entry.progress} total={entry.episodes} />
                           </span>
                         </span>
-                        <span className="shrink-0 text-[9px] tabular-nums text-bone/35">
+                        <span className="shrink-0 text-[9px] tabular-nums text-label">
                           {entry.progress}
                           {entry.episodes ? ` / ${entry.episodes}` : ''}
                         </span>
@@ -410,7 +410,7 @@ export default function Stats() {
           </div>
 
           <div className="mt-16 flex flex-col gap-4 border-t border-white/[0.07] pt-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-[9px] uppercase tracking-[0.2em] text-bone/25">
+            <p className="text-[9px] uppercase tracking-[0.2em] text-label">
               Calculated on this device from {stats.total} library titles · no sample data
             </p>
             <Link

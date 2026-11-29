@@ -34,7 +34,7 @@ export class ErrorBoundary extends Component<Props, State> {
         <h1 className="max-w-md font-display text-3xl font-semibold leading-tight text-bone">
           This page lost the thread.
         </h1>
-        <p className="mt-3 max-w-sm text-sm leading-relaxed text-bone/45">
+        <p className="mt-3 max-w-sm text-sm leading-relaxed text-tertiary">
           Nothing in your library was lost — it lives in this browser and syncs when you sign in.
           Reloading usually restores the page.
         </p>
@@ -48,7 +48,7 @@ export class ErrorBoundary extends Component<Props, State> {
           </button>
           <a
             href="/"
-            className="rounded-full border border-white/15 px-6 py-2.5 text-[10px] uppercase tracking-[0.18em] text-bone/70"
+            className="rounded-full border border-white/15 px-6 py-2.5 text-[10px] uppercase tracking-[0.18em] text-secondary"
           >
             Return home
           </a>

@@ -44,7 +44,7 @@ export function MoodResultCard({ rec, index }: { rec: Recommendation; index: num
               imgClassName="transition-transform duration-[1.2s] group-hover:scale-[1.06]"
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" />
-            <span className="absolute left-2 top-2 flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-ink/55 font-display text-[11px] font-semibold text-bone/90 backdrop-blur-md">
+            <span className="absolute left-2 top-2 flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-ink/55 font-display text-[11px] font-semibold text-bone backdrop-blur-md">
               {String(index + 1).padStart(2, '0')}
             </span>
           </div>
@@ -63,7 +63,7 @@ export function MoodResultCard({ rec, index }: { rec: Recommendation; index: num
             >
               {title}
             </Link>
-            <p className="mt-1 flex items-center gap-1.5 text-[9px] uppercase tracking-[0.16em] text-bone/35">
+            <p className="mt-1 flex items-center gap-1.5 text-[9px] uppercase tracking-[0.16em] text-label">
               {scoreOf(anime) && <Star size={9} className="text-ember" />}
               {meta}
             </p>
@@ -95,7 +95,7 @@ export function MoodResultCard({ rec, index }: { rec: Recommendation; index: num
             {anime.genres.slice(0, 4).map((genre) => (
               <span
                 key={genre}
-                className="rounded-full border border-white/10 px-2 py-0.5 text-[7.5px] uppercase tracking-[0.14em] text-bone/45"
+                className="rounded-full border border-white/10 px-2 py-0.5 text-[7.5px] uppercase tracking-[0.14em] text-tertiary"
               >
                 {genre}
               </span>
@@ -103,15 +103,15 @@ export function MoodResultCard({ rec, index }: { rec: Recommendation; index: num
           </div>
         )}
 
-        <p className="mt-2.5 line-clamp-3 text-[10.5px] leading-relaxed text-bone/45">
+        <p className="mt-2.5 line-clamp-3 text-[10.5px] leading-relaxed text-tertiary">
           {synopsis || 'The archive holds this one without a synopsis — open the record for the full story.'}
         </p>
 
         <div className="mt-3 space-y-1 border-t border-white/[0.07] pt-2.5">
           <p className="text-[7.5px] uppercase tracking-[0.22em] text-lav-dim">Why this matches</p>
           {rec.reasons.map((reason) => (
-            <p key={reason} className="flex gap-1.5 text-[10px] leading-snug text-bone/50">
-              <Check size={9} className="mt-0.5 shrink-0 text-lav/70" />
+            <p key={reason} className="flex gap-1.5 text-[10px] leading-snug text-tertiary">
+              <Check size={9} className="mt-0.5 shrink-0 text-lav" />
               {reason}
             </p>
           ))}
@@ -121,7 +121,7 @@ export function MoodResultCard({ rec, index }: { rec: Recommendation; index: num
           <SaveButton seed={seedFromAnime(anime)} withLabel />
           <Link
             to={`/anime/${anime.id}`}
-            className="group/btn inline-flex h-9 items-center gap-2 rounded-full px-3 text-[9px] uppercase tracking-[0.18em] text-bone/55 transition hover:text-bone"
+            className="group/btn inline-flex h-9 items-center gap-2 rounded-full px-3 text-[9px] uppercase tracking-[0.18em] text-tertiary transition hover:text-bone"
           >
             View details
             <ArrowRight size={11} className="transition-transform duration-300 group-hover/btn:translate-x-0.5" />

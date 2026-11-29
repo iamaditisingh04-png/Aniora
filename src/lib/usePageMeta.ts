@@ -51,7 +51,7 @@ export function usePageMeta({
 
     const origin = window.location.origin
     const url = `${origin}${window.location.pathname}`
-    const shareImage = image || `${origin}/og.jpg`
+    const shareImage = image || `${origin}/og.webp`
 
     setMeta('meta[name="description"]', 'name', 'description', description.slice(0, 300))
     setMeta('meta[name="robots"]', 'name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow')

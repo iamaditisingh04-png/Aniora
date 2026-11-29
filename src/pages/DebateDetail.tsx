@@ -26,7 +26,7 @@ const OPTION_ACTIVE = [
   'border-emerald-300/40 bg-emerald-300/[0.06]',
 ]
 const OPTION_GLOW = ['bg-ember/15', 'bg-grape/20', 'bg-sky-300/10', 'bg-emerald-300/10']
-const OPTION_TEXT = ['text-ember/70', 'text-lav/70', 'text-sky-200/70', 'text-emerald-200/70']
+const OPTION_TEXT = ['text-ember', 'text-lav', 'text-sky-200/70', 'text-emerald-200/70']
 const OPTION_BORDER = ['border-l-ember/50', 'border-l-lav/50', 'border-l-sky-300/50', 'border-l-emerald-300/50']
 
 function SideCard({
@@ -74,7 +74,7 @@ function SideCard({
           Option {String.fromCharCode(65 + index)}
         </span>
         {active && (
-          <span className="flex items-center gap-1 text-[8px] uppercase tracking-[0.14em] text-bone/60">
+          <span className="flex items-center gap-1 text-[8px] uppercase tracking-[0.14em] text-secondary">
             <Check size={9} /> your vote
           </span>
         )}
@@ -83,8 +83,8 @@ function SideCard({
         {label}
       </span>
       <span className="relative mt-4 flex items-baseline gap-1.5">
-        <span className="font-display text-3xl font-semibold tabular-nums text-bone/90">{percent}%</span>
-        <span className="text-[9px] uppercase tracking-[0.14em] text-bone/30">
+        <span className="font-display text-3xl font-semibold tabular-nums text-bone">{percent}%</span>
+        <span className="text-[9px] uppercase tracking-[0.14em] text-label">
           {votes} {votes === 1 ? 'vote' : 'votes'}
         </span>
       </span>
@@ -174,12 +174,12 @@ export default function DebateDetail() {
       <div className="shell flex min-h-[70vh] flex-col items-center justify-center py-24 text-center">
         <p className="eyebrow mb-3">Debate Arena</p>
         <h1 className="font-display text-4xl font-semibold text-bone">This debate is not on the board</h1>
-        <p className="mt-3 max-w-sm text-[12px] leading-relaxed text-bone/40">
+        <p className="mt-3 max-w-sm text-[12px] leading-relaxed text-tertiary">
           {error || 'It may have been removed, or the link is incomplete.'}
         </p>
         <Link
           to="/community/debates"
-          className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-[9px] uppercase tracking-[0.18em] text-bone/65 hover:border-lav/45"
+          className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-[9px] uppercase tracking-[0.18em] text-secondary hover:border-lav/45"
         >
           <ArrowLeft size={11} /> All debates
         </Link>
@@ -201,14 +201,14 @@ export default function DebateDetail() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             to="/community/debates"
-            className="inline-flex items-center gap-2 text-[9px] uppercase tracking-[0.18em] text-bone/35 transition hover:text-bone"
+            className="inline-flex items-center gap-2 text-[9px] uppercase tracking-[0.18em] text-label transition hover:text-bone"
           >
             <ArrowLeft size={12} /> Debate Arena
           </Link>
-          <p className="flex flex-wrap items-center gap-3 text-[8.5px] uppercase tracking-[0.16em] text-bone/25">
+          <p className="flex flex-wrap items-center gap-3 text-[8.5px] uppercase tracking-[0.16em] text-label">
             <span>{debate.category}</span>
-            {debate.official && <span className="text-lav/60">official topic</span>}
-            <span className={debate.closed ? 'text-ember/70' : 'text-lav/60'}>
+            {debate.official && <span className="text-lav">official topic</span>}
+            <span className={debate.closed ? 'text-ember' : 'text-lav'}>
               {debate.closed ? 'voting closed' : 'voting open'}
             </span>
             {closeDate && (
@@ -226,7 +226,7 @@ export default function DebateDetail() {
           className="mt-6 max-w-4xl"
         >
           {debate.featured && (
-            <p className="mb-3 flex items-center gap-2 text-[8px] uppercase tracking-[0.2em] text-ember/80">
+            <p className="mb-3 flex items-center gap-2 text-[8px] uppercase tracking-[0.2em] text-ember">
               <Star size={9} /> Featured
             </p>
           )}
@@ -234,9 +234,9 @@ export default function DebateDetail() {
             {debate.title}
           </h1>
           {debate.description && (
-            <p className="mt-4 max-w-2xl text-[12.5px] leading-relaxed text-bone/40">{debate.description}</p>
+            <p className="mt-4 max-w-2xl text-[12.5px] leading-relaxed text-tertiary">{debate.description}</p>
           )}
-          <p className="mt-4 text-[8.5px] uppercase tracking-[0.16em] text-bone/25">
+          <p className="mt-4 text-[8.5px] uppercase tracking-[0.16em] text-label">
             {debate.totalVotes} votes · {debate.argumentCount} arguments · {debate.commentCount} comments
           </p>
         </motion.header>
@@ -247,7 +247,7 @@ export default function DebateDetail() {
           </p>
         )}
         {notice && (
-          <p role="status" className="mt-5 rounded-sm border border-lav/25 bg-lav/[0.05] px-4 py-3 text-[11px] text-lav/85">
+          <p role="status" className="mt-5 rounded-sm border border-lav/25 bg-lav/[0.05] px-4 py-3 text-[11px] text-lav">
             {notice}
           </p>
         )}
@@ -269,19 +269,19 @@ export default function DebateDetail() {
           </div>
           <div className="mt-5">
             <VoteBar debate={debate} />
-            <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[8.5px] uppercase tracking-[0.14em] text-bone/25">
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[8.5px] uppercase tracking-[0.14em] text-label">
               {debate.options.map((option) => (
                 <span key={option.id}>{percent(option.votes)}% {option.label}</span>
               ))}
             </div>
           </div>
           {!user && (
-            <p className="mt-4 border-t border-white/[0.06] pt-3 text-[9.5px] uppercase tracking-[0.14em] text-bone/30">
+            <p className="mt-4 border-t border-white/[0.06] pt-3 text-[9.5px] uppercase tracking-[0.14em] text-label">
               <Link to="/login" className="text-lav hover:text-bone">Sign in</Link> to vote and add an argument.
             </p>
           )}
           {debate.closed && (
-            <p className="mt-4 border-t border-white/[0.06] pt-3 text-[9.5px] uppercase tracking-[0.14em] text-ember/60">
+            <p className="mt-4 border-t border-white/[0.06] pt-3 text-[9.5px] uppercase tracking-[0.14em] text-ember">
               Voting is closed. The final count is community opinion, not a fact.
             </p>
           )}
@@ -310,7 +310,7 @@ export default function DebateDetail() {
                     onClick={() => setFilter(item.key)}
                     className={cn(
                       'rounded-full px-2.5 py-1 text-[8px] uppercase tracking-[0.14em] transition',
-                      filter === item.key ? 'bg-white/[0.08] text-bone' : 'text-bone/30',
+                      filter === item.key ? 'bg-white/[0.08] text-bone' : 'text-label',
                     )}
                   >
                     {item.label}
@@ -331,7 +331,7 @@ export default function DebateDetail() {
                         onClick={() => setSide(letter)}
                         className={cn(
                           'rounded-full border px-3 py-1.5 text-[8.5px] uppercase tracking-[0.14em] transition',
-                          side === letter ? OPTION_ACTIVE[index % 4] : 'border-white/10 text-bone/35',
+                          side === letter ? OPTION_ACTIVE[index % 4] : 'border-white/10 text-label',
                         )}
                       >
                         For {option.label}
@@ -344,10 +344,10 @@ export default function DebateDetail() {
                   onChange={(event) => setArgument(event.target.value)}
                   rows={3}
                   placeholder="State the claim, then the evidence or reading behind it. Keep it about the work."
-                  className="mt-3 w-full resize-y rounded-sm border border-white/10 bg-[#0b0911] px-3 py-2.5 text-[12px] leading-relaxed text-bone/80 placeholder:text-bone/25 focus:border-lav/45 focus:outline-none"
+                  className="mt-3 w-full resize-y rounded-sm border border-white/10 bg-[#0b0911] px-3 py-2.5 text-[12px] leading-relaxed text-bone placeholder:text-label focus:border-lav/45 focus:outline-none"
                 />
                 <div className="mt-2 flex items-center justify-between gap-2">
-                  <span className="text-[8px] uppercase tracking-[0.12em] text-bone/20">{argument.length}/1500</span>
+                  <span className="text-[8px] uppercase tracking-[0.12em] text-label">{argument.length}/1500</span>
                   <Button
                     size="sm"
                     disabled={busy || argument.trim().length < 10}
@@ -358,7 +358,7 @@ export default function DebateDetail() {
                 </div>
               </div>
             ) : (
-              <p className="mt-4 rounded-sm border border-dashed border-white/10 p-4 text-[10.5px] leading-relaxed text-bone/30">
+              <p className="mt-4 rounded-sm border border-dashed border-white/10 p-4 text-[10.5px] leading-relaxed text-label">
                 {debate.closed
                   ? 'This debate is closed to new arguments. The record stays readable.'
                   : 'Sign in to add an argument to either side.'}
@@ -367,9 +367,9 @@ export default function DebateDetail() {
 
             {visibleArguments.length === 0 ? (
               <div className="mt-6 rounded-sm border border-dashed border-white/10 px-5 py-10 text-center">
-                <Quote size={18} className="mx-auto text-lav/35" />
-                <p className="mt-3 font-display text-lg text-bone/65">No argument here yet.</p>
-                <p className="mx-auto mt-1.5 max-w-sm text-[10.5px] leading-relaxed text-bone/30">
+                <Quote size={18} className="mx-auto text-lav" />
+                <p className="mt-3 font-display text-lg text-secondary">No argument here yet.</p>
+                <p className="mx-auto mt-1.5 max-w-sm text-[10.5px] leading-relaxed text-label">
                   The count above is a vote, not a case. Be the first to actually make one.
                 </p>
               </div>
@@ -397,7 +397,7 @@ export default function DebateDetail() {
                         </span>
                         <Link
                           to={`/community/u/${item.user.id}`}
-                          className="text-[10.5px] font-semibold text-bone/75 hover:text-lav"
+                          className="text-[10.5px] font-semibold text-secondary hover:text-lav"
                         >
                           {item.user.name}
                         </Link>
@@ -409,7 +409,7 @@ export default function DebateDetail() {
                         >
                           side {item.side.toUpperCase()}
                         </span>
-                        <span className="text-[8px] uppercase tracking-[0.14em] text-bone/20">
+                        <span className="text-[8px] uppercase tracking-[0.14em] text-label">
                           {timeAgo(Date.parse(item.createdAt))}
                         </span>
                       </div>
@@ -421,13 +421,13 @@ export default function DebateDetail() {
                               void communityApi.deleteArgument(item.id).then(load).catch(() => undefined)
                             }
                           }}
-                          className="flex items-center gap-1 text-[8px] uppercase tracking-[0.12em] text-bone/20 hover:text-red-300"
+                          className="flex items-center gap-1 text-[8px] uppercase tracking-[0.12em] text-label hover:text-red-300"
                         >
                           <Trash size={9} /> Delete
                         </button>
                       )}
                     </div>
-                    <p className="mt-2 whitespace-pre-wrap text-[12px] leading-relaxed text-bone/60">{item.body}</p>
+                    <p className="mt-2 whitespace-pre-wrap text-[12px] leading-relaxed text-secondary">{item.body}</p>
                   </motion.li>
                 ))}
               </ul>
@@ -437,17 +437,17 @@ export default function DebateDetail() {
           <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
             <div className="rounded-[5px] border border-white/[0.08] p-5">
               <p className="eyebrow mb-3">Arena notes</p>
-              <ul className="space-y-3 text-[10.5px] leading-relaxed text-bone/40">
+              <ul className="space-y-3 text-[10.5px] leading-relaxed text-tertiary">
                 <li className="flex gap-2">
-                  <Sparkle size={11} className="mt-0.5 shrink-0 text-lav/50" />
+                  <Sparkle size={11} className="mt-0.5 shrink-0 text-lav" />
                   Votes are editable while the debate is open. The bar shows live community counts.
                 </li>
                 <li className="flex gap-2">
-                  <Sparkle size={11} className="mt-0.5 shrink-0 text-lav/50" />
+                  <Sparkle size={11} className="mt-0.5 shrink-0 text-lav" />
                   Arguments are public and attributed. Edit by deleting and reposting.
                 </li>
                 <li className="flex gap-2">
-                  <Sparkle size={11} className="mt-0.5 shrink-0 text-lav/50" />
+                  <Sparkle size={11} className="mt-0.5 shrink-0 text-lav" />
                   No harassment, no unmarked spoilers, no pretending an opinion is canon.
                 </li>
               </ul>
@@ -460,14 +460,14 @@ export default function DebateDetail() {
                     void communityApi.closeDebate(debate.slug).then(load).catch(() => undefined)
                   }
                 }}
-                className="w-full rounded-full border border-white/12 py-2.5 text-[8.5px] uppercase tracking-[0.16em] text-bone/40 hover:border-ember/35 hover:text-ember"
+                className="w-full rounded-full border border-white/12 py-2.5 text-[8.5px] uppercase tracking-[0.16em] text-tertiary hover:border-ember/35 hover:text-ember"
               >
                 Close this debate
               </button>
             )}
             <div className="rounded-[5px] border border-white/[0.08] p-5">
-              <p className="text-[8px] uppercase tracking-[0.2em] text-bone/25">Community opinion</p>
-              <p className="mt-2 font-serif text-sm italic leading-relaxed text-bone/40">
+              <p className="text-[8px] uppercase tracking-[0.2em] text-label">Community opinion</p>
+              <p className="mt-2 font-serif text-sm italic leading-relaxed text-tertiary">
                 The count records what readers chose today. It does not settle canon, quality or
                 power scaling.
               </p>

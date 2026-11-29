@@ -18,10 +18,10 @@ function Unavailable({ title, message, demo }: { title: string; message: string;
   return (
     <div className="relative flex aspect-video w-full flex-col items-center justify-center overflow-hidden rounded-[6px] border border-white/10 bg-charcoal/40 px-6 text-center">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(500px_220px_at_50%_0%,rgba(139,95,181,0.2),transparent_70%)]" />
-      <Sparkle size={22} className="relative text-lav/50" />
-      <p className="relative mt-4 font-display text-lg font-semibold text-bone/80">{title}</p>
-      <p className="relative mt-2 max-w-md text-xs leading-relaxed text-bone/45">{message}</p>
-      <p className="relative mt-4 max-w-md rounded-sm border border-white/10 bg-ink/60 px-3 py-2 text-[9px] uppercase tracking-[0.16em] text-bone/35">
+      <Sparkle size={22} className="relative text-lav" />
+      <p className="relative mt-4 font-display text-lg font-semibold text-bone">{title}</p>
+      <p className="relative mt-2 max-w-md text-xs leading-relaxed text-tertiary">{message}</p>
+      <p className="relative mt-4 max-w-md rounded-sm border border-white/10 bg-ink/60 px-3 py-2 text-[9px] uppercase tracking-[0.16em] text-label">
         {demo
           ? 'Engineering preview · the stream is a public test pattern, not anime'
           : 'ANIORA only streams titles it owns or is licensed to distribute'}
@@ -159,12 +159,12 @@ export default function Watch() {
         <div className="mx-auto max-w-lg text-center">
           <p className="eyebrow mb-3">Watch</p>
           <h1 className="font-display text-4xl font-semibold text-bone">Nothing to play yet</h1>
-          <p className="mt-3 text-sm leading-relaxed text-bone/45">
+          <p className="mt-3 text-sm leading-relaxed text-tertiary">
             {notFound || 'This title is not published for playback.'}
           </p>
           <Link
             to="/discover"
-            className="mt-7 inline-flex rounded-full border border-white/15 px-6 py-2.5 text-[10px] uppercase tracking-[0.2em] text-bone/75 hover:border-lav/50 hover:text-bone"
+            className="mt-7 inline-flex rounded-full border border-white/15 px-6 py-2.5 text-[10px] uppercase tracking-[0.2em] text-secondary hover:border-lav/50 hover:text-bone"
           >
             Back to discovery
           </Link>
@@ -203,7 +203,7 @@ export default function Watch() {
             <h1 className="font-display text-[clamp(1.8rem,4vw,3rem)] font-extrabold uppercase leading-[0.98] tracking-[-0.03em] text-bone">
               {title}
             </h1>
-            <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[9.5px] uppercase tracking-[0.18em] text-bone/40">
+            <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[9.5px] uppercase tracking-[0.18em] text-tertiary">
               {anime.year && <span>{anime.year}</span>}
               {anime.studio && <span>{anime.studio}</span>}
               {anime.genres.slice(0, 3).map((genre) => (
@@ -214,7 +214,7 @@ export default function Watch() {
                   'rounded-full border px-2 py-0.5',
                   anime.licenseStatus === 'cleared' || anime.licenseStatus === 'owned' || anime.licenseStatus === 'demo'
                     ? 'border-lav/40 text-lav'
-                    : 'border-white/15 text-bone/40',
+                    : 'border-white/15 text-tertiary',
                 )}
               >
                 {anime.licenseStatus === 'demo'
@@ -228,13 +228,13 @@ export default function Watch() {
           <div className="flex items-center gap-2">
             <Link
               to={anime.sourceId ? `/anime/${anime.sourceId}` : '/discover'}
-              className="rounded-full border border-white/15 px-4 py-2 text-[9px] uppercase tracking-[0.18em] text-bone/65 transition hover:border-lav/45 hover:text-bone"
+              className="rounded-full border border-white/15 px-4 py-2 text-[9px] uppercase tracking-[0.18em] text-secondary transition hover:border-lav/45 hover:text-bone"
             >
               Full record
             </Link>
             <Link
               to="/library"
-              className="rounded-full border border-white/15 px-4 py-2 text-[9px] uppercase tracking-[0.18em] text-bone/65 transition hover:border-lav/45 hover:text-bone"
+              className="rounded-full border border-white/15 px-4 py-2 text-[9px] uppercase tracking-[0.18em] text-secondary transition hover:border-lav/45 hover:text-bone"
             >
               My library
             </Link>
@@ -297,11 +297,11 @@ export default function Watch() {
                   </p>
                   <h2 className="font-display text-xl font-semibold text-bone">{episode.title}</h2>
                   {episode.description && (
-                    <p className="mt-2 max-w-2xl text-[13px] leading-relaxed text-bone/45">
+                    <p className="mt-2 max-w-2xl text-[13px] leading-relaxed text-tertiary">
                       {episode.description}
                     </p>
                   )}
-                  <p className="mt-3 flex flex-wrap items-center gap-3 text-[9px] uppercase tracking-[0.16em] text-bone/30">
+                  <p className="mt-3 flex flex-wrap items-center gap-3 text-[9px] uppercase tracking-[0.16em] text-label">
                     <span className="flex items-center gap-1.5">
                       <Clock size={11} /> {episode.duration ? `${episode.duration} min` : 'Duration unknown'}
                     </span>
@@ -316,7 +316,7 @@ export default function Watch() {
                     type="button"
                     disabled={episodeIndex === 0}
                     onClick={() => selectEpisode(episodeIndex - 1)}
-                    className="flex h-9 items-center gap-2 rounded-full border border-white/12 px-4 text-[9px] uppercase tracking-[0.16em] text-bone/60 disabled:opacity-30"
+                    className="flex h-9 items-center gap-2 rounded-full border border-white/12 px-4 text-[9px] uppercase tracking-[0.16em] text-secondary disabled:opacity-50"
                   >
                     <ArrowLeft size={12} /> Previous
                   </button>
@@ -324,7 +324,7 @@ export default function Watch() {
                     type="button"
                     disabled={episodeIndex >= episodes.length - 1}
                     onClick={() => selectEpisode(episodeIndex + 1)}
-                    className="flex h-9 items-center gap-2 rounded-full border border-white/12 px-4 text-[9px] uppercase tracking-[0.16em] text-bone/60 disabled:opacity-30"
+                    className="flex h-9 items-center gap-2 rounded-full border border-white/12 px-4 text-[9px] uppercase tracking-[0.16em] text-secondary disabled:opacity-50"
                   >
                     Next <ArrowRight size={12} />
                   </button>
@@ -333,7 +333,7 @@ export default function Watch() {
             )}
 
             <div className="mt-6 rounded-sm border border-white/[0.07] bg-white/[0.02] p-4">
-              <p className="text-[11px] leading-relaxed text-bone/35">
+              <p className="text-[11px] leading-relaxed text-label">
                 {anime.demo
                   ? 'This is a public engineering test stream used to exercise HLS playback, subtitles, resume and telemetry. It is not anime and carries no anime rights. Real episodes only play when an administrator attaches a source ANIORA owns or is licensed to distribute.'
                   : 'Playback is gated on distribution rights recorded by the Admin Studio. If an episode is unlicensed, unpublished or has no source, the player refuses to load instead of embedding a third-party stream.'}
@@ -352,7 +352,7 @@ export default function Watch() {
                     setSeasonIndex(Number(event.target.value))
                     setParams(new URLSearchParams(), { replace: true })
                   }}
-                  className="w-full cursor-pointer rounded-sm border border-white/12 bg-[#0c0912] px-3 py-2.5 text-[11px] text-bone/75"
+                  className="w-full cursor-pointer rounded-sm border border-white/12 bg-[#0c0912] px-3 py-2.5 text-[11px] text-secondary"
                 >
                   {anime.seasons.map((item, index) => (
                     <option key={item.id} value={index}>
@@ -365,13 +365,13 @@ export default function Watch() {
 
             <div className="mb-3 flex items-center justify-between">
               <p className="eyebrow">Episodes</p>
-              <span className="text-[9px] uppercase tracking-[0.16em] text-bone/25">
+              <span className="text-[9px] uppercase tracking-[0.16em] text-label">
                 {episodes.length} published
               </span>
             </div>
 
             {episodes.length === 0 ? (
-              <p className="rounded-sm border border-white/[0.07] p-4 text-[11px] leading-relaxed text-bone/35">
+              <p className="rounded-sm border border-white/[0.07] p-4 text-[11px] leading-relaxed text-label">
                 No published episodes yet.
               </p>
             ) : (
@@ -388,12 +388,12 @@ export default function Watch() {
                           : 'border-transparent hover:border-white/10 hover:bg-white/[0.03]',
                       )}
                     >
-                      <span className="mt-0.5 font-mono text-[10px] text-bone/30">
+                      <span className="mt-0.5 font-mono text-[10px] text-label">
                         {String(item.number).padStart(2, '0')}
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-[12px] text-bone/80">{item.title}</span>
-                        <span className="mt-0.5 block text-[9px] uppercase tracking-[0.14em] text-bone/30">
+                        <span className="block truncate text-[12px] text-bone">{item.title}</span>
+                        <span className="mt-0.5 block text-[9px] uppercase tracking-[0.14em] text-label">
                           {item.available ? 'available' : 'unavailable'}
                           {item.subtitles.length ? ` · ${item.subtitles.length} subs` : ''}
                         </span>
@@ -405,7 +405,7 @@ export default function Watch() {
             )}
 
             {anime.synopsis && (
-              <p className="mt-6 border-t border-white/[0.07] pt-4 text-[11.5px] leading-relaxed text-bone/40">
+              <p className="mt-6 border-t border-white/[0.07] pt-4 text-[11.5px] leading-relaxed text-tertiary">
                 {anime.synopsis.slice(0, 320)}
                 {anime.synopsis.length > 320 ? '…' : ''}
               </p>

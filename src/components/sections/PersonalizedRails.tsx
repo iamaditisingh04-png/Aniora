@@ -53,7 +53,7 @@ export function RecommendationSection({
               <StaggerItem key={rec.anime.id}>
                 <AnimeCard anime={rec.anime} className="w-full" />
                 {showReason && (
-                  <p className="mt-1.5 line-clamp-2 text-[8.5px] leading-relaxed text-bone/30">
+                  <p className="mt-1.5 line-clamp-2 text-[8.5px] leading-relaxed text-label">
                     {rec.reasons[0]}
                   </p>
                 )}
@@ -67,7 +67,7 @@ export function RecommendationSection({
                 <StaggerItem key={rec.anime.id} className={CARD_WIDTH}>
                   <AnimeCard anime={rec.anime} className="w-full" />
                   {showReason && (
-                    <p className="mt-1.5 line-clamp-2 text-[8.5px] leading-relaxed text-bone/30">
+                    <p className="mt-1.5 line-clamp-2 text-[8.5px] leading-relaxed text-label">
                       {rec.reasons[0]}
                     </p>
                   )}
