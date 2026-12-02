@@ -6,6 +6,23 @@ import { useAuth } from '../lib/auth'
 import { usePageTitle } from '../lib/usePageTitle'
 import { Logo } from '../components/layout/Logo'
 
+/**
+ * Whether Google sign-in is configured changes at most once per deployment, so
+ * the answer is requested once per page load rather than on every visit to
+ * /login, /register or /reset.
+ */
+let providersRequest: Promise<{ google?: boolean }> | null = null
+
+function loadProviders(): Promise<{ google?: boolean }> {
+  if (!providersRequest) {
+    providersRequest = fetch('/api/auth/providers')
+      .then((response) => (response.ok ? response.json() : null))
+      .then((payload: { google?: boolean } | null) => ({ google: Boolean(payload?.google) }))
+      .catch(() => ({ google: false }))
+  }
+  return providersRequest
+}
+
 type Mode = 'login' | 'register' | 'reset'
 
 const COPY: Record<Mode, { eyebrow: string; title: string; line: string }> = {
@@ -48,10 +65,13 @@ export default function Auth({ mode }: { mode: Mode }) {
   const [googleAvailable, setGoogleAvailable] = useState(false)
 
   useEffect(() => {
-    fetch('/api/auth/providers')
-      .then((response) => response.json())
-      .then((payload: { google?: boolean }) => setGoogleAvailable(Boolean(payload.google)))
-      .catch(() => setGoogleAvailable(false))
+    let cancelled = false
+    void loadProviders().then((payload) => {
+      if (!cancelled) setGoogleAvailable(Boolean(payload.google))
+    })
+    return () => {
+      cancelled = true
+    }
   }, [])
 
   useEffect(() => {

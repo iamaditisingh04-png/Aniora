@@ -42,21 +42,27 @@ const unique = (items: Anime[]): Anime[] => {
 export default function Home() {
   usePageTitle('Your anime universe. Your story.')
 
-  const featuredQuery = useAsync(getFeatured)
-  const trendingQuery = useAsync(() => getList('trending'))
-  const popularQuery = useAsync(() => getList('popular'))
-  const seasonalQuery = useAsync(() => getList('seasonal'))
-  const recentQuery = useAsync(() => getList('recent'))
-  const editorsQuery = useAsync(() => getAnime(1735))
+  /* Cached per key, so returning to Home paints instantly instead of refetching. */
+  const featuredQuery = useAsync(getFeatured, [], { cacheKey: 'home:featured' })
+  const trendingQuery = useAsync(() => getList('trending'), [], { cacheKey: 'home:trending' })
+  const popularQuery = useAsync(() => getList('popular'), [], { cacheKey: 'home:popular' })
+  const seasonalQuery = useAsync(() => getList('seasonal'), [], { cacheKey: 'home:seasonal' })
+  const recentQuery = useAsync(() => getList('recent'), [], { cacheKey: 'home:recent' })
+  const editorsQuery = useAsync(() => getAnime(1735), [], { cacheKey: 'home:editors' })
 
   const { entries, continueWatching, stats } = useLibrary()
   const { prefs } = usePreferences()
 
+  /*
+   * The bundled catalogue renders the rails on the first paint, so Home is
+   * complete before a single network response lands. Live AniList data then
+   * replaces it in place — no skeleton flash, no layout shift.
+   */
   const featured = featuredQuery.data ?? fallbackList('featured')
-  const trending = trendingQuery.data ?? []
-  const popular = popularQuery.data ?? []
-  const seasonal = seasonalQuery.data ?? []
-  const recent = recentQuery.data ?? []
+  const trending = trendingQuery.data ?? fallbackList('trending')
+  const popular = popularQuery.data ?? fallbackList('popular')
+  const seasonal = seasonalQuery.data ?? fallbackList('seasonal')
+  const recent = recentQuery.data ?? fallbackList('recent')
   const editors = editorsQuery.data ?? fallbackList('featured')[0] ?? null
 
   const orbitItems = useMemo(
@@ -64,7 +70,7 @@ export default function Home() {
     [trending, featured],
   )
 
-  const suggestions = popularQuery.data ?? fallbackList('popular')
+  const suggestions = popular
 
   /** Live lists plus the cached catalogue — the engine's candidate pool. */
   const pool = useMemo(

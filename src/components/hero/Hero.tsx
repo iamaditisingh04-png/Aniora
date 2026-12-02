@@ -259,6 +259,7 @@ export function Hero({ featured }: { featured: Anime[] }) {
             src={fallbackArt}
             alt=""
             aria-hidden
+            decoding="async"
             style={{ x: bgX, y: bgY, scale: 1.06 }}
             className="h-full w-full object-cover object-center"
           />

@@ -1,11 +1,12 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useEffect, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { cn } from '../../lib/cn'
 import { useLibrary } from '../../lib/library'
 import { useAuth } from '../../lib/auth'
 import { useLockBodyScroll } from '../../lib/useLockBodyScroll'
-import { Bookmark, Close, Gear, Menu, Search, Sparkle } from '../ui/Icons'
+import { Bookmark, Close, Gear, Logout, Menu, Search, Sparkle, User } from '../ui/Icons'
+import { AccountMenu } from './AccountMenu'
 import { Logo } from './Logo'
 
 const LINKS = [
@@ -22,9 +23,24 @@ export function Navbar({ onSearch }: { onSearch: () => void }) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const location = useLocation()
-  const { entries, profile } = useLibrary()
-  const { user } = useAuth()
+  const { entries } = useLibrary()
+  const { user, loading, signOut } = useAuth()
+  const navigate = useNavigate()
+  const [signingOut, setSigningOut] = useState(false)
   const reduce = useReducedMotion()
+
+  /** Sign out from the mobile drawer, then return to the homepage. */
+  const handleSignOut = async () => {
+    if (signingOut) return
+    setSigningOut(true)
+    try {
+      await signOut()
+    } finally {
+      setSigningOut(false)
+      setMenuOpen(false)
+      navigate('/', { replace: true })
+    }
+  }
 
   useLockBodyScroll(menuOpen)
   useEffect(() => setMenuOpen(false), [location.pathname])
@@ -119,13 +135,35 @@ export function Navbar({ onSearch }: { onSearch: () => void }) {
                 <Gear size={15} />
               </Link>
 
-              {!user && (
-                <Link
-                  to="/login"
-                  className="hidden h-9 items-center rounded-full border border-lav/35 bg-lav/[0.08] px-4 text-[9px] font-semibold uppercase tracking-[0.16em] text-lav transition hover:border-lav/60 hover:text-bone sm:flex"
-                >
-                  Sign in
-                </Link>
+              {/*
+                Exactly one auth control at a time: a placeholder while the
+                session is being restored, then either the account menu or the
+                Sign in link — never both, never neither.
+              */}
+              {loading ? (
+                <span
+                  aria-hidden
+                  className="hidden h-9 w-9 animate-pulse rounded-full border border-white/12 bg-white/[0.05] sm:block"
+                />
+              ) : user ? (
+                <AccountMenu />
+              ) : (
+                <>
+                  {/* Compact sign-in for narrow screens, where the pill is hidden. */}
+                  <Link
+                    to="/login"
+                    aria-label="Sign in"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-lav/35 bg-lav/[0.08] text-lav transition hover:border-lav/60 hover:text-bone sm:hidden"
+                  >
+                    <User size={14} />
+                  </Link>
+                  <Link
+                    to="/login"
+                    className="hidden h-9 items-center rounded-full border border-lav/35 bg-lav/[0.08] px-4 text-[9px] font-semibold uppercase tracking-[0.16em] text-lav transition hover:border-lav/60 hover:text-bone sm:flex"
+                  >
+                    Sign in
+                  </Link>
+                </>
               )}
 
               <Link
@@ -139,14 +177,6 @@ export function Navbar({ onSearch }: { onSearch: () => void }) {
                     {entries.length}
                   </span>
                 )}
-              </Link>
-
-              <Link
-                to="/profile"
-                className="hidden h-9 w-9 items-center justify-center rounded-full border border-lav/30 bg-gradient-to-br from-purple/60 to-plum-deep text-[10px] font-bold uppercase text-lav transition hover:border-lav/70 sm:flex"
-                aria-label="Profile"
-              >
-                {profile.name.slice(0, 1)}
               </Link>
 
               <button
@@ -235,6 +265,37 @@ export function Navbar({ onSearch }: { onSearch: () => void }) {
                     <Gear size={12} /> Settings
                   </Link>
                 </div>
+
+                {!loading && (
+                  <div className="mt-2 border-t border-white/[0.08] pt-5">
+                    {user ? (
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className="truncate text-[12px] text-bone">{user.name || 'Reader'}</p>
+                          <p className="truncate text-[9px] uppercase tracking-[0.16em] text-label">
+                            {user.email}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => void handleSignOut()}
+                          disabled={signingOut}
+                          className="flex shrink-0 items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-secondary transition hover:border-lav/45 hover:text-bone disabled:opacity-55"
+                        >
+                          <Logout size={12} /> {signingOut ? 'Signing out…' : 'Sign out'}
+                        </button>
+                      </div>
+                    ) : (
+                      <Link
+                        to="/login"
+                        onClick={() => setMenuOpen(false)}
+                        className="flex h-11 items-center justify-center rounded-full border border-lav/40 bg-lav/[0.1] text-[10px] font-semibold uppercase tracking-[0.18em] text-lav transition hover:border-lav/70 hover:text-bone"
+                      >
+                        Sign in
+                      </Link>
+                    )}
+                  </div>
+                )}
               </motion.div>
             </div>
           </motion.div>

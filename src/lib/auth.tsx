@@ -127,17 +127,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let cancelled = false
-    json<{ authenticated: boolean; user?: AccountUser }>('/api/auth/session')
-      .then(async (session) => {
-        if (cancelled) return
-        if (!session.authenticated || !session.user) {
-          setLoading(false)
-          return
-        }
-        const payload = await json<BootstrapPayload>('/api/me/bootstrap')
+    /*
+     * `/api/me/bootstrap` already answers with the session user, so a single
+     * request restores state. Guests get a 401, which simply means "no session"
+     * — previously this took two sequential round trips before the navbar knew
+     * whether it should show Sign in or the account menu.
+     */
+    json<BootstrapPayload>('/api/me/bootstrap')
+      .then(async (payload) => {
         if (cancelled) return
         await hydrate(payload)
-        setLoading(false)
+        if (!cancelled) setLoading(false)
       })
       .catch(() => {
         if (cancelled) return
@@ -236,9 +236,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [hydrate],
   )
 
+  /**
+   * Ends the server session and clears account state in the UI. The local
+   * library, favorites and preferences stay untouched: signing out never
+   * deletes saved data, on the server or in this browser.
+   */
   const signOut = useCallback(async () => {
-    await json('/api/auth/logout', { method: 'POST' }).catch(() => undefined)
+    setError('')
+    try {
+      await json('/api/auth/logout', { method: 'POST' })
+    } catch {
+      // The cookie may already be gone, or the network may be down. Either way
+      // the UI must not stay stuck in a signed-in state.
+      setError('Signed out on this device, but the server could not be reached.')
+    }
+    ready.current = false
     setUser(null)
+    setSyncing(false)
     setLastSyncedAt(null)
     lastLib.current = ''
     lastPrefs.current = ''

@@ -72,7 +72,7 @@ function AnimatedPublicRoutes() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        transition={{ duration: 0.28, ease: 'easeOut' }}
+        transition={{ duration: 0.16, ease: 'easeOut' }}
       >
         <Routes location={location}>
           <Route path="/" element={<Home />} />
@@ -129,17 +129,26 @@ export default function App() {
                 element={
                   <AppLayout>
                     <ScrollManager />
-                    <Watch />
+                    <Suspense fallback={<RouteFallback />}>
+                      <Watch />
+                    </Suspense>
                   </AppLayout>
                 }
               />
 
+              {/*
+                The suspense boundary sits inside AppLayout, so lazy routes
+                stream in while the navbar, footer and background stay put
+                instead of the whole shell being replaced by a spinner.
+              */}
               <Route
                 path="*"
                 element={
                   <AppLayout>
                     <ScrollManager />
-                    <AnimatedPublicRoutes />
+                    <Suspense fallback={<RouteFallback />}>
+                      <AnimatedPublicRoutes />
+                    </Suspense>
                   </AppLayout>
                 }
               />

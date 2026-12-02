@@ -173,6 +173,13 @@ export const User = (p: IconProps) => (
   </Icon>
 )
 
+export const Logout = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M15 8V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v11A2.5 2.5 0 0 0 6.5 20h6a2.5 2.5 0 0 0 2.5-2.5V16" />
+    <path d="M10 12h10M17 8.5l3.5 3.5L17 15.5" />
+  </Icon>
+)
+
 export const Layers = (p: IconProps) => (
   <Icon {...p}>
     <path d="m12 3 9 5-9 5-9-5z" />
